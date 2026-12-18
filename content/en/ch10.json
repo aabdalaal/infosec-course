@@ -1,0 +1,102 @@
+{
+ "n": 10, "part": 3, "icon": "🚨", "bg": "#F6E7E7",
+ "short_ar": "الاستجابة والتعافي", "short_en": "Response and Recovery",
+ "title_en": "Incident Response, Recovery and Digital Forensics",
+ "desc_ar": "من الحدث إلى الحادثة، ودورة الاستجابة وفريقها، وأدلة التشغيل، والنسخ الاحتياطي وقاعدة 3-2-1، والتعافي، والتحليل الجنائي الرقمي، وتمارين الطاولة.",
+ "desc_en": "From event to incident, the response cycle and team, playbooks, backups and the 3-2-1 rule, recovery, digital forensics, and tabletop exercises.",
+ "outcomes_en": [
+  "Distinguish an event from an adverse event and from an incident, rate an incident's severity with an impact matrix, and identify the sources alerts come from.",
+  "Describe the incident response cycle in NIST SP 800-61r3 and link it to the six functions of NIST CSF 2.0, and assign the roles of the incident response team to its members.",
+  "Apply a playbook to a ransomware, business email compromise or data leak incident, choosing a containment strategy that balances preserving evidence against restoring service, and write a communication and notification plan.",
+  "Design a backup policy that meets the recovery point and recovery time objectives, choosing backup types and calculating their size and restore time, and applying the 3-2-1 rule and immutable backups.",
+  "Collect digital evidence in order of volatility, preserve its integrity with hashing and the chain of custody, and explain what makes it admissible to an investigating body or a court.",
+  "Design a tabletop exercise and measure readiness from its results, and analyse a real organisation's response to a large-scale incident."
+ ],
+ "opening_title_en": "A Friday without a tested plan",
+ "opening_en": [
+  "Shortly after one o'clock on the afternoon of Friday 12 May 2017, the computer emergency response team at NHS Digital received reports from four hospital trusts in England: red screens demanding a ransom in Bitcoin, and files that would not open. By four o'clock the number had reached sixteen trusts, and NHS England declared a “major incident” and activated its emergency plans. The WannaCry malware was spreading on its own from machine to machine through a Windows vulnerability patched two months earlier (Section 3.5).",
+  "The Department of Health had a response plan setting out national and local roles, but it had never been tested locally. In the first hours it was unclear who was leading the response. Many trusts cut off their email and external links as a precaution, cutting off the main coordination channel with them. National bodies phoned trust chief executives, and staff shared information on their personal phones and over WhatsApp. Hospitals received repeated requests for the same information from different bodies.",
+  "Even so, 22 of the 27 infected acute trusts kept treating urgent cases throughout the weekend, on paper and by phone. Patients were diverted from five emergency departments to other hospitals. That evening a British researcher triggered a “kill switch” in the malware's code, and its spread stopped. When the count was finished, 81 of 236 trusts had been affected, along with 595 GP practices, and more than 19,000 appointments had been cancelled.",
+  "This chapter asks the question the incident raises: if a breach happens despite every control, what determines the size of the damage? The answer lies in what the organisation prepared before day one: who decides, who is notified and through which channel, where data is restored from, and whether all of this has been tried before. We return to the incident in detail in the case study at the end of the chapter."
+ ],
+ "sections_en": {
+  "10.1": ["From event to incident", "Response does not begin when the attack happens but when what happened is declared an incident. Whoever does not know when an event becomes an incident, or how severe it is, responds late or mobilises everyone over something small."],
+  "10.2": ["Incident response", "Good response is written before the incident and carried out during it. The first hours have no room for forming a team, looking for a phone number or agreeing who decides, only for carrying out what was agreed."],
+  "10.3": ["Playbooks for common incidents", "A playbook is the response plan brought down to a specific type of incident: it says what people do in the first hour, so the most important decisions are not left to improvisation under pressure."],
+  "10.4": ["Backups", "A backup is the last line of defence in depth, and it is worth something only under three conditions: it is as recent as the organisation can afford to lose, the attacker cannot reach it, and restoring it has been tried."],
+  "10.5": ["Recovery in practice", "A disaster recovery plan is written for an expected situation, and disasters rarely arrive as the plan expected. The team responds to the disaster in front of it, not to the plan in its hands; the plan gives it priorities, resources and authority."],
+  "10.6": ["Digital forensics", "Digital evidence is fragile and changes the moment it is looked at the wrong way. Digital forensics is a method that collects and examines evidence while proving it has not changed, so it remains valid before anyone who doubts it."],
+  "10.7": ["Tabletop exercises and continuous improvement", "An untested plan is a hypothesis, and the cheapest place to discover its flaws is a meeting table on a quiet day, not a crisis room on the day of an attack."]
+ },
+ "boxes": [
+  {"i": 3, "title_en": "Switching off protects the machine and erases the evidence", "text_en": "Switching off an infected machine seems the fastest containment. But it wipes the memory, which holds the running processes, the open connections and sometimes the encryption keys the ransomware used. It is therefore usually better to isolate the machine from the network while keeping it running, then take an image of its memory before any other step (Section 10.6). The exception is when keeping the machine running is more dangerous, as with malware that wipes data as it runs."},
+  {"i": 5, "title_en": "Never restore into an environment that has not been cleaned", "text_en": "Whoever restores data into a network the attacker is still inside hands them a new victim. Restoration does not begin until the entry point is closed and the credentials the attacker used are changed, however long that takes."},
+  {"i": 8, "title_en": "A backup never restored is not a backup", "text_en": "The backup job succeeds every night in the report, then on the day it is needed it turns out it did not include the new database, or the key to decrypt it was lost, or restoring it takes a week while the recovery time objective is one day. The metric that matters is not successful backup but successful restore within the required time."}
+ ],
+ "acts_en": {
+  "10.1": "The lab page has eight alerts from a training SIEM platform for a fictional college network: (1) classify each alert as an event, an adverse event that needs analysis, or an incident, and justify your classification in one line. (2) Rate each incident on the three dimensions and give it a level from P1 to P4 using the scale above. (3) For each alert, decide whether it is a precursor or an indicator, and identify its source.",
+  "10.2": "The lab page has three days of logs from a training network: firewall, authentication and web server logs, and alerts. (1) Build a timeline of the incident from the attacker's first trace to the last, normalising times to UTC. (2) Identify the entry point, the affected accounts and machines, and a point at which detection could have come earlier. (3) Write a one-page incident record: summary, severity, proposed containment actions, and who must be notified.",
+  "10.3": "Choose one of the three playbooks and adapt it for the finance or admissions department at your university: (1) write the triggers in the department's language. (2) Assign each step to a named role and a deputy. (3) Add at least one decision point, and a three-line message template for staff. (4) Define the criterion for closing the incident.",
+  "10.4": "On an Ubuntu virtual machine in the lab, which has a folder of training data: (1) take a full backup with tar using the --listed-incremental option, and save the SHA-256 hash of every file in the folder with sha256sum. (2) Modify five files and delete two, then take an incremental backup and compare its size with the full one. (3) Restore the two backups in order to a new folder, verify with the hashes that the files match their latest state, and record the restore time.",
+  "10.5": "The lab has a small virtual disk with some deleted files: (1) take a forensic image of the disk with dc3dd or dd, compute the SHA-256 hash of the original and of the image, and compare them. (2) Open a copy of the image in the open-source tool Autopsy, recover a deleted file, and build a timeline of five events. (3) Fill in the chain of custody form with the seven fields above, then recompute the hash at the end of the activity to prove the image has not changed.",
+  "10.6": "In groups of six students, each student plays a role from the table of roles in Section 10.2, and the instructor runs the exercise with the four injects above or a scenario from Exercise in a Box: (1) make the decisions and record them with their times. (2) Write a one-page after-action report: three strengths, three gaps, and for each gap a recommendation with an owner and a date. (3) Calculate the time to the first decision."
+ },
+ "cards": [
+  {"en": "Incident", "def_en": "An occurrence that threatens confidentiality, integrity or availability, or breaches policy or the law."},
+  {"en": "Incident Commander", "def_en": "The person who leads the response and from whom operational decisions come."},
+  {"en": "Incremental Backup", "def_en": "Backing up what has changed since the last backup of any type."},
+  {"en": "3-2-1 Rule", "def_en": "Three copies on two different media, one of them off-site."},
+  {"en": "Immutable Backup", "def_en": "A backup that cannot be changed or deleted before its retention period ends."},
+  {"en": "Forensic Image", "def_en": "A bit-by-bit copy of an entire medium, including deleted data."},
+  {"en": "Chain of Custody", "def_en": "A record that follows the evidence and who received it, from collection to presentation."},
+  {"en": "Order of Volatility", "def_en": "Collecting evidence from the most to the least likely to be lost."}
+ ],
+ "mcq_en": [
+  {"q": "A lecturer's account signed in successfully from a country the lecturer never visits, then exported the entire mailbox, and the lecturer confirmed it was not them. What is this occurrence?", "o": ["An event.", "An adverse event that needs no analysis.", "An incident.", "A precursor."], "why": "Unauthorised access confirmed by the account owner, together with data export, actually threatens confidentiality, so it is an incident (Section 10.1)."},
+  {"q": "The firewall detected a port scan of the university's servers from an external address, with no access at all. What kind of warning is this?", "o": ["An indicator of a compromise that has happened.", "A precursor to a possible attack.", "A P1 incident.", "A personal data breach."], "why": "A scan without access is a sign of an attack that may happen, not one that has happened (Section 10.1)."},
+  {"q": "In the NIST SP 800-61r3 model, which functions make up the incident response layer?", "o": ["Govern, identify and protect.", "Detect, respond and recover.", "Identify, detect and respond.", "Protect, respond and recover."], "why": "Govern, identify and protect form the preparation layer, while detect, respond and recover form the response layer (Section 10.2)."},
+  {"q": "A ransom note has appeared on a workstation in the admissions office, and files are still being encrypted. What is usually the most appropriate first action?", "o": ["Switch the machine off immediately.", "Disconnect it from the network while keeping it running.", "Reinstall the operating system.", "Restore its files from backup."], "why": "Isolation stops the spread and preserves the memory with its evidence and keys; switching off erases them, and restoring before eradication hands the system back to the attacker (Sections 10.2 and 10.3)."},
+  {"q": "An hour ago the finance department transferred £40,000 to a “supplier” account changed by email, and it turned out to be fraud. What is the first step?", "o": ["Change the employee's password.", "Call the bank immediately to request a recall or freeze of the transfer.", "Delete the suspicious mailbox rules.", "Notify the Information Commissioner's Office within 72 hours."], "why": "The chances of recovering the money fall with every hour; the other steps are necessary but come afterwards (Section 10.3)."},
+  {"q": "Which type of backup needs the last full backup and every backup after it, in order, to restore?", "o": ["Full.", "Differential.", "Incremental.", "Replication between two servers."], "why": "An incremental backup copies what changed since the last backup of any type, so restoring it needs the whole chain (Section 10.4)."},
+  {"q": "According to the order of volatility in RFC 3227, which of these sources is collected first from a running server?", "o": ["The disk.", "Archival media.", "Main memory.", "Remote logs."], "why": "Memory is lost on power-off, and the rest last longer (Section 10.6)."},
+  {"q": "Role holders gather around a hypothetical scenario, and each describes what they would do without touching any system. What is this activity called?", "o": ["A parallel test.", "A tabletop exercise.", "A full interruption test.", "A red team exercise."], "why": "A tabletop exercise is a discussion that touches no systems, whereas a parallel test and a full interruption actually run the systems (Section 10.7)."}
+ ],
+ "fill_en": [
+  {"q": "A bit-by-bit copy of an entire medium, including empty space and deleted files, is called a ______.", "a": "Forensic Image"},
+  {"q": "The written record that follows evidence from collection to presentation, showing who took it, who received it and when, is called the ______.", "a": "Chain of Custody"},
+  {"q": "The events revealed in batches during a tabletop exercise, which change the situation and force a new decision, are called ______.", "a": "Injects"},
+  {"q": "Returning services from the alternate site to the original site after a disaster is called ______.", "a": "Failback"},
+  {"q": "Backups that cannot be changed or deleted before the retention period ends, even by an administrator account, are called ______.", "a": "Immutable Backups"}
+ ],
+ "case": {
+  "teaser_ar": "هجوم WannaCry على هيئة الخدمات الصحية الوطنية البريطانية (NHS) عام 2017.",
+  "teaser_en": "The 2017 WannaCry attack on the UK's National Health Service (NHS)."
+ },
+ "labs": [
+  {"type": "sim", "ids": ["ir"]},
+  {"type": "order", "id": "volatility",
+   "title_ar": "رتّب الأدلة بحسب التطاير", "title_en": "Order the evidence by volatility",
+   "intro_ar": "رتّب مصادر الأدلة في خادم يعمل كما في RFC 3227، من الأكثر عرضة للضياع إلى الأقل.", "intro_en": "Order the evidence sources on a running server as in RFC 3227, from most to least likely to be lost.",
+   "items": [
+    {"ar": "سجلات المعالج وذاكرته المؤقتة", "en": "CPU registers and cache", "why_ar": "أجزاء من الثانية.", "why_en": "Fractions of a second."},
+    {"ar": "جدول التوجيه وذاكرة ARP وجدول العمليات والذاكرة الرئيسية", "en": "Routing table, ARP cache, process table and main memory", "why_ar": "ثوانٍ إلى أن يُطفأ الجهاز.", "why_en": "Seconds until the machine is switched off."},
+    {"ar": "أنظمة الملفات المؤقتة", "en": "Temporary file systems", "why_ar": "حتى إعادة التشغيل.", "why_en": "Until reboot."},
+    {"ar": "القرص", "en": "The disk", "why_ar": "أيام إلى سنوات، وقد يُكتب فوق المحذوف.", "why_en": "Days to years, and deleted data may be overwritten."},
+    {"ar": "السجلات البعيدة وبيانات المراقبة", "en": "Remote logs and monitoring data", "why_ar": "بحسب مدة الاحتفاظ.", "why_en": "According to the retention period."},
+    {"ar": "التهيئة المادية وطوبولوجيا الشبكة", "en": "Physical configuration and network topology", "why_ar": "أشهر.", "why_en": "Months."},
+    {"ar": "وسائط الأرشيف", "en": "Archival media", "why_ar": "سنوات.", "why_en": "Years."}
+   ]},
+  {"type": "sort", "id": "csf",
+   "title_ar": "أيّ وظيفة من وظائف CSF 2.0؟", "title_en": "Which CSF 2.0 function?",
+   "intro_ar": "صنّف كل نشاط في وظيفته من وظائف إطار NIST CSF 2.0 الست.", "intro_en": "Classify each activity under one of the six functions of NIST CSF 2.0.",
+   "cats": [{"k": "GV", "ar": "الحوكمة", "en": "Govern"}, {"k": "ID", "ar": "التحديد", "en": "Identify"}, {"k": "PR", "ar": "الحماية", "en": "Protect"}, {"k": "DE", "ar": "الكشف", "en": "Detect"}, {"k": "RS", "ar": "الاستجابة", "en": "Respond"}, {"k": "RC", "ar": "التعافي", "en": "Recover"}],
+   "items": [
+    {"k": "GV", "ar": "اعتماد سياسة الاستجابة للحوادث وتسمية قائد الحادثة", "en": "Approving the incident response policy and naming the incident commander", "why_ar": "الأدوار والمسؤوليات والسياسة من الحوكمة.", "why_en": "Roles, responsibilities and policy belong to governance."},
+    {"k": "ID", "ar": "جرد الأصول وتحديد الوظائف الحرجة", "en": "Inventorying assets and identifying critical functions", "why_ar": "معرفة ما نملك وما يهمّ.", "why_en": "Knowing what we have and what matters."},
+    {"k": "PR", "ar": "تفعيل المصادقة متعدّدة العوامل وأخذ نسخ غير قابلة للتعديل", "en": "Enabling MFA and taking immutable backups", "why_ar": "تدابير تمنع الحادثة أو تحدّ منها.", "why_en": "Controls that prevent or limit the incident."},
+    {"k": "DE", "ar": "فرز تنبيهات منصة SIEM ورصد الشذوذ", "en": "Triaging SIEM alerts and spotting anomalies", "why_ar": "اكتشاف الحادثة وتحليلها.", "why_en": "Discovering and analysing the incident."},
+    {"k": "RS", "ar": "عزل الجهاز المصاب وإبلاغ الجهات المعنية", "en": "Isolating the infected machine and notifying the relevant parties", "why_ar": "الاحتواء والتواصل من الاستجابة.", "why_en": "Containment and communication belong to response."},
+    {"k": "RC", "ar": "الاستعادة من النسخ والتحقق من سلامتها ثم العودة إلى العمل", "en": "Restoring from backups, verifying them, then returning to normal operation", "why_ar": "إعادة القدرات والخدمات.", "why_en": "Restoring capabilities and services."}
+   ]}
+ ]
+}

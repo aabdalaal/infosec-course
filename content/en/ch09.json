@@ -1,0 +1,335 @@
+{
+ "n": 9,
+ "part": 3,
+ "icon": "🛰️",
+ "bg": "#E3EAF3",
+ "short_ar": "عمليات الأمن",
+ "short_en": "Security Operations",
+ "title_en": "Security Operations: Monitoring, Auditing and Testing",
+ "desc_ar": "مركز العمليات الأمنية، وإدارة الأصول والتهيئة والتغيير، والمراقبة بالسجلات وSIEM، وإدارة الثغرات بـCVSS وEPSS وKEV، والاختبار والتدقيق والمقاييس.",
+ "desc_en": "The SOC, asset, configuration and change management, monitoring with logs and SIEM, vulnerability management with CVSS, EPSS and KEV, testing, auditing and metrics.",
+ "outcomes_en": [
+  "Describe the tasks of security management, how a security operations centre is organised and its analyst tiers, and compare running it in-house with outsourcing it to a managed security service provider.",
+  "Build an asset register and a secure configuration baseline for a small system, and measure its drift against a CIS benchmark.",
+  "Apply the change management cycle to a real change request, classifying it, assessing its impact, and setting a test plan and a back-out plan.",
+  "Specify what is logged and how it is collected and analysed in a SIEM platform, and propose an alert rule that balances false positives against false negatives.",
+  "Prioritise vulnerability remediation with CVSS, EPSS and the KEV catalogue, distinguish vulnerability scanning, penetration testing and red, blue and purple team exercises, and plan a security audit from its scope to its remediation plan.",
+  "Calculate security performance metrics and interpret them for management, choose the right media sanitisation method, and analyse a real breach in which day-to-day operations, not technology, failed."
+ ],
+ "opening_title_en": "A message that never reached its owner",
+ "opening_en": [
+  "On 7 March 2017 a critical vulnerability was announced in the Apache Struts framework, used to build many web applications, and its fix was released the same day. The next day the US Computer Emergency Readiness Team (US-CERT) alerted Equifax, one of the three largest credit reporting agencies in the United States, to the vulnerability. On 9 March the company's vulnerability management team emailed about 430 employees and a mailing list, saying patching was required within 48 hours under its security policy.",
+  "But the manager responsible for the consumer dispute portal, a legacy system built in the 1970s and running on Apache Struts, did not pass the message on to his team. On 15 March the company scanned its systems for the flawed version and did not find it, because the scanning tool was run on the root directory rather than the directory where the framework was installed. The portal stayed unpatched, and on 13 May the attackers began pulling data from it.",
+  "The company had a device that inspected encrypted traffic leaving the portal, but its digital certificate had expired months earlier, so it passed the traffic through without seeing it. The attackers stayed for 76 days and ran about 9,000 queries against 51 databases. On 29 July the certificate was renewed, staff immediately saw suspicious traffic, and the portal was shut down the next day. When the company announced the breach on 7 September, it emerged that the data of about 148 million Americans had been stolen, along with millions of Britons.",
+  "This chapter asks the question the incident raises: the fix was published, the policy written, the scanning tool in place and the monitoring device installed, so why did none of them work? The answer lies in what happens after controls are bought: who owns each system, who patches it, who monitors the monitor, and who audits that all of this actually happens. We return to the incident in detail in the case study at the end of the chapter."
+ ],
+ "sections_en": {
+  "9.1": [
+   "Security management and organisation",
+   "A security control that no one owns fails silently. Security management begins by giving every asset, every control and every alert a named owner who knows their duties and answers for them."
+  ],
+  "9.2": [
+   "Asset management and secure configuration",
+   "An organisation cannot protect what it does not know it owns, nor know that a system has drifted from security unless it knows how the system should be. The inventory answers “what do we have?”, and the baseline answers “how should it be?”."
+  ],
+  "9.3": [
+   "Change management",
+   "Most outages are caused not by an attacker but by a well-meaning change made by an authorised employee. Change management does not prevent change; it makes change intentional, tested, recorded and reversible."
+  ],
+  "9.4": [
+   "Security monitoring",
+   "What is not logged cannot be investigated, and what is logged but read by no one might as well not have been logged. Monitoring is a chain of four links: correct logging, collection in one place, analysis that separates the dangerous from the normal, and a human who reads and acts."
+  ],
+  "9.5": [
+   "Vulnerability management",
+   "No organisation can patch every vulnerability the moment it is announced, since thousands are announced every month. Vulnerability management is not a race to close them all but a smart ordering that closes first what attackers will actually exploit, in the systems that matter."
+  ],
+  "9.6": [
+   "Security testing",
+   "Security testing is an attack an organisation requests on itself, to see what an attacker would see before the attacker does. The only difference between it and a crime is written permission setting out what is tested, how, when, and who authorises it."
+  ],
+  "9.7": [
+   "Security auditing",
+   "An audit asks a question testing does not: not “can we get in?” but “does the organisation do what it says it does?”. It is the bridge between written policy and what actually happens."
+  ],
+  "9.8": [
+   "Security performance metrics",
+   "What is not measured cannot be managed, and what is measured wrongly is managed wrongly. A good metric measures what changes the decision, not what is easy to count."
+  ],
+  "9.9": [
+   "Media sanitisation and secure disposal",
+   "Deleting a file does not erase the data, and a device that leaves the organisation takes with it everything written on it unless it is sanitised. The last stage of an asset's life is no less risky than the first."
+  ]
+ },
+ "boxes": [
+  {
+   "i": 7,
+   "title_en": "A rule that is 99% accurate can be wrong in most of its alerts",
+   "text_en": "Suppose a college network produces a million events a day, only ten of them malicious, and a detection rule catches 99% of malicious events while misfiring on 1% of normal ones. The rule will catch about 9.9 malicious events and raise 0.01 × 999,990 ≈ 10,000 false alarms alongside them, so roughly one alert in a thousand is genuine. High accuracy is not enough when attacks are rare, which is why tuning and correlating events matter so much."
+  },
+  {
+   "i": 5,
+   "title_en": "One time for every device",
+   "text_en": "If the firewall's clock differs from the server's by three minutes, correlating events between them becomes guesswork and may be thrown out in court. All devices are therefore synchronised with a trusted time source using the Network Time Protocol (NTP), and time is logged in Coordinated Universal Time (UTC) with the time zone, as control 8.17 of ISO/IEC 27002:2022 requires."
+  },
+  {
+   "i": 14,
+   "title_en": "The median, not the mean",
+   "text_en": "Global reports publish the median rather than the mean, and for a reason. If the dwell times in five incidents were 2, 3, 4, 5 and 400 days, the mean would be 82.8 days and the median 4 days: one long incident distorts the mean and leaves the median untouched. An honest report shows both, because that long incident may be the most important thing management needs to see."
+  }
+ ],
+ "acts_en": {
+  "9.1": "The isolated lab has a small network of four virtual machines, with an incomplete asset register prepared by the instructor: (1) scan the network with nmap -sn and then nmap -sV over the range 192.0.2.0/24, and document the devices, services and their versions. (2) Compare the results with the register, and identify the device missing from it and the service it did not mention. (3) Complete the register with the seven fields in the table above, and propose an owner for each device.",
+  "9.2": "On an Ubuntu virtual machine in the lab: (1) run the open-source auditing tool Lynis with lynis audit system, and record the hardening index it gives and the first five warnings. (2) Choose three recommendations and apply them, such as stopping an unneeded service and disabling root login over SSH. (3) Run the scan again and compare the index, then write one line for each change as it would be written in a change request (Section 9.3).",
+  "9.3": "In Section 9.2 you hardened an Ubuntu machine with three changes. Now write a complete change request to apply them to twenty machines in a computer lab: (1) classify the change, stating its type, priority and impact, with your reasoning. (2) Write a three-step test plan, and a back-out plan that can be carried out if SSH connectivity to the machines is lost. (3) Swap requests with a classmate and review theirs as a board member: do you approve, and why?",
+  "9.4": "The lab holds a week of authentication logs from a Linux server: (1) extract the failed SSH sign-in attempts and count them by source address. (2) Write a detection rule first in your own words and then in the lab tool's syntax: “ten or more failed attempts from one address within five minutes, followed by a successful attempt”. (3) Apply the rule to the log and classify each alert as a true or false positive; then adjust the threshold and observe its effect on both types.",
+  "9.5": "The isolated lab has a deliberately flawed virtual machine, such as Metasploitable: (1) scan it with Greenbone, first unauthenticated and then authenticated, compare the number of vulnerabilities in each case and explain the difference. (2) Choose the ten vulnerabilities with the highest CVSS scores, and look up each one's EPSS score on FIRST's website and whether it is in the KEV catalogue. (3) Re-rank them by risk rather than score, and write a decision for each: emergency patch, maintenance window, alternative control or documented acceptance, with one line of reasoning.",
+  "9.6": "Audit the wireless router in your home, with its owner's consent: (1) write a two-line policy, such as only household members' devices connect to the router and only one person configures it. (2) Turn it into testable criteria: WPA2 or WPA3 encryption (Section 6.6), a non-default admin password, a single admin account, and up-to-date firmware. (3) Check the router's settings and its list of connected devices, and write a one-page report with the findings, the risk level of each, the recommendations and a date to implement them. If the list shows more devices than there are in the house, that is a high-risk finding."
+ },
+ "cards": [
+  {
+   "en": "Security Operations Centre (SOC)",
+   "def_en": "A team and facility that monitors the organisation's systems around the clock and responds to what it detects."
+  },
+  {
+   "en": "Configuration Drift",
+   "def_en": "A system gradually moving away from its baseline through undocumented changes."
+  },
+  {
+   "en": "Security Information and Event Management (SIEM)",
+   "def_en": "A platform that collects, normalises and correlates logs and raises alerts."
+  },
+  {
+   "en": "Exploit Prediction Scoring System (EPSS)",
+   "def_en": "The probability that a vulnerability will be exploited in the next thirty days."
+  },
+  {
+   "en": "Known Exploited Vulnerabilities (KEV)",
+   "def_en": "CISA's list of vulnerabilities proven to be actually exploited."
+  },
+  {
+   "en": "Red / Blue / Purple Team",
+   "def_en": "The simulated attacker / the defender / the two together in joint sessions."
+  },
+  {
+   "en": "Dwell Time",
+   "def_en": "The time between the start of a compromise and its discovery."
+  },
+  {
+   "en": "Clear / Purge / Destroy",
+   "def_en": "The three sanitisation methods in NIST SP 800-88, in increasing strength."
+  }
+ ],
+ "mcq_en": [
+  {
+   "q": "An analyst in the university's security operations centre receives alerts first, triages them, closes false alarms and escalates the rest. At which tier does the analyst work?",
+   "o": [
+    "Tier 1.",
+    "Tier 2.",
+    "Tier 3.",
+    "Management tier."
+   ],
+   "why": "First triage, closing false alarms and escalating are Tier 1 work. Tier 2 investigates escalated incidents, and Tier 3 hunts threats and analyses advanced ones (Section 9.1)."
+  },
+  {
+   "q": "The IT team's list has two vulnerabilities. The first has a CVSS score of 9.1, is not in the KEV catalogue, and has an EPSS exploitation probability of 0.02. The second has a score of 7.5, is in the KEV catalogue, and has an exploitation probability of 0.94. Both are on an Internet-facing server. Which is treated first?",
+   "o": [
+    "The first, because its CVSS score is higher.",
+    "The second, because it is actually being exploited and its likelihood of exploitation is high.",
+    "No difference, both are critical.",
+    "The first, because its absence from the catalogue means it is new."
+   ],
+   "why": "Actual exploitation and a high probability of exploitation put the second first, and the CVSS score measures severity, not likelihood. Being in the KEV catalogue is reason enough on its own to put it first (Section 9.5)."
+  },
+  {
+   "q": "On Thursday evening a fix was released for a critical, actively exploited vulnerability in the university's registration portal, and the change advisory board does not meet until Sunday. What type of change is this?",
+   "o": [
+    "Standard.",
+    "Minor.",
+    "Major.",
+    "Emergency."
+   ],
+   "why": "An urgent fix for an exploited vulnerability in an exposed system does not wait for the board to meet; it follows the emergency route with expedited approval, and is documented and reviewed after deployment (Section 9.3)."
+  },
+  {
+   "q": "Hundreds of events with ID 4625 for a single account appeared in a Windows server's security log within two minutes. What do they mean?",
+   "o": [
+    "Successful sign-ins.",
+    "Failed sign-in attempts.",
+    "A new account being created.",
+    "The audit log being cleared."
+   ],
+   "why": "Event 4625 is a failed sign-in, and repeating at this density is a sign of password guessing. The other options are events 4624, 4720 and 1102 (Section 9.4)."
+  },
+  {
+   "q": "Which document sets out a penetration test's scope, timing and prohibited techniques, and is signed by the system owner before the test begins?",
+   "o": [
+    "The service level agreement.",
+    "The audit report.",
+    "The rules of engagement.",
+    "The back-out plan."
+   ],
+   "why": "The rules of engagement are the written authorisation that separates testing from attack (Section 9.6)."
+  },
+  {
+   "q": "A college will sell an old server whose solid-state drive holds student grades. What is the appropriate way to sanitise it?",
+   "o": [
+    "Delete the files, then empty the recycle bin.",
+    "A quick format of the drive.",
+    "Purge it with the drive's built-in sanitise command or cryptographic erase, with verification and a certificate of sanitisation.",
+    "Overwrite the drive seven times with a tool designed for magnetic disks."
+   ],
+   "why": "The medium is leaving the organisation's control with sensitive data on it, so purging is required. Repeated overwriting does not reach an SSD's spare cells, and deleting or quick formatting does not erase the data (Section 9.9)."
+  },
+  {
+   "q": "Response times for six incidents, in days, were 1, 2, 2, 3, 3 and 90. Which figure better represents the typical incident?",
+   "o": [
+    "The mean, about 16.8 days.",
+    "The median, 2.5 days.",
+    "The largest value, 90 days.",
+    "The smallest value, one day."
+   ],
+   "why": "The mean is 101 ÷ 6 ≈ 16.8, inflated by a single outlier. The median is the average of the two middle values, (2 + 3) ÷ 2 = 2.5, which is closer to the typical case (Section 9.8)."
+  },
+  {
+   "q": "What root cause ties together Equifax's failures in 2017?",
+   "o": [
+    "The lack of a patching policy.",
+    "The absence of a vulnerability scanning tool.",
+    "A breakdown in the processes connecting the tools to one another: inventory, ownership, verification, and monitoring of the monitoring devices.",
+    "A vulnerability with no fix at the time of the attack."
+   ],
+   "why": "The policy, the fix, the scanner and the inspection device all existed. What failed were the processes connecting them (case study)."
+  }
+ ],
+ "fill_en": [
+  {
+   "q": "A system's configuration gradually moving away from its approved baseline through small undocumented changes is called ______.",
+   "a": "Configuration Drift"
+  },
+  {
+   "q": "The team that brings attackers and defenders together in joint sessions, where the attacker launches a technique and the defender immediately checks whether it was detected, is called the ______.",
+   "a": "Purple Team"
+  },
+  {
+   "q": "The trace left on a medium after its data is deleted or it is formatted, which allows the data to be recovered, is called ______.",
+   "a": "Data Remanence"
+  },
+  {
+   "q": "The time between the start of a compromise and its discovery is called ______.",
+   "a": "Dwell Time"
+  },
+  {
+   "q": "The document setting out how a system is returned to its pre-change state if the change fails is called the ______.",
+   "a": "Back-out Plan"
+  }
+ ],
+ "case": {
+  "teaser_ar": "اختراق Equifax عام 2017 عبر ثغرة معروفة في Apache Struts لم تُرقَّع.",
+  "teaser_en": "The 2017 Equifax breach through a known, unpatched Apache Struts vulnerability."
+ },
+ "labs": [
+  {
+   "type": "sim",
+   "ids": [
+    "soc"
+   ]
+  },
+  {
+   "type": "order",
+   "id": "vulnprio",
+   "title_ar": "رتّب الثغرات بحسب الخطر لا الدرجة",
+   "title_en": "Rank the vulnerabilities by risk, not score",
+   "intro_ar": "رتّب ثغرات الجدول من الأولى بالمعالجة إلى الأخيرة، جامعاً درجة CVSS إلى احتمال EPSS وفهرس KEV ومعلومات سجل الأصول.",
+   "intro_en": "Rank the vulnerabilities from first to treat to last, combining the CVSS score with the EPSS probability, the KEV catalogue and the asset register.",
+   "items": [
+    {
+     "ar": "أ · CVSS 9.8 · EPSS 0.94 · في KEV · بوابة الطلبة المكشوفة للإنترنت",
+     "en": "A · CVSS 9.8 · EPSS 0.94 · in KEV · Internet-facing student portal",
+     "why_ar": "طارئ: خلال أيام، بتغيير طارئ.",
+     "why_en": "Emergency: within days, via an emergency change."
+    },
+    {
+     "ar": "ج · CVSS 6.5 · EPSS 0.71 · في KEV · محطات العاملين",
+     "en": "C · CVSS 6.5 · EPSS 0.71 · in KEV · staff workstations",
+     "why_ar": "الدورة القادمة بأولوية عالية: تُستغل الآن على أجهزة يفتح عليها العاملون بريدهم.",
+     "why_en": "Next cycle, high priority: it is being exploited now on machines staff read email on."
+    },
+    {
+     "ar": "ب · CVSS 9.1 · EPSS 0.02 · ليست في KEV · خادم داخلي في مختبر معزول",
+     "en": "B · CVSS 9.1 · EPSS 0.02 · not in KEV · internal server in an isolated lab",
+     "why_ar": "نافذة الصيانة الشهرية: درجة عالية لكن لا يصل إليه أحد من الخارج.",
+     "why_en": "Monthly maintenance window: a high score, but no one reaches it from outside."
+    },
+    {
+     "ar": "د · CVSS 7.5 · EPSS 0.01 · ليست في KEV · نظام سيُستبدل الشهر القادم",
+     "en": "D · CVSS 7.5 · EPSS 0.01 · not in KEV · system being replaced next month",
+     "why_ar": "قبول موثَّق للخطر حتى الاستبدال.",
+     "why_en": "Documented risk acceptance until replacement."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "id": "sanitise",
+   "title_ar": "مسح أم تطهير أم إتلاف؟",
+   "title_en": "Clear, purge or destroy?",
+   "intro_ar": "اختر طريقة التعقيم المناسبة وفق NIST SP 800-88 لكل حالة.",
+   "intro_en": "Choose the right sanitisation method under NIST SP 800-88 for each case.",
+   "cats": [
+    {
+     "k": "C",
+     "ar": "المسح",
+     "en": "Clear"
+    },
+    {
+     "k": "P",
+     "ar": "التطهير",
+     "en": "Purge"
+    },
+    {
+     "k": "D",
+     "ar": "الإتلاف",
+     "en": "Destroy"
+    }
+   ],
+   "items": [
+    {
+     "k": "C",
+     "ar": "حاسوب ينتقل من قسم إلى قسم داخل الكلية نفسها",
+     "en": "A computer moving between departments within the same college",
+     "why_ar": "يبقى الوسيط تحت سيطرة المؤسسة، فيكفي المسح.",
+     "why_en": "The medium stays under the organisation's control, so clearing is enough."
+    },
+    {
+     "k": "P",
+     "ar": "قرص حالة صلبة فيه درجات الطلبة سيُباع مع خادم قديم",
+     "en": "An SSD holding student grades that will be sold with an old server",
+     "why_ar": "يغادر الوسيط المؤسسة وعليه بيانات حساسة.",
+     "why_en": "The medium leaves the organisation with sensitive data on it."
+    },
+    {
+     "k": "D",
+     "ar": "قرص معطّل لا يستجيب لأوامر التعقيم، وفيه سجلات طبية",
+     "en": "A failed drive that does not respond to sanitise commands, holding medical records",
+     "why_ar": "لا يقبل التطهير، والبيانات بالغة الحساسية.",
+     "why_en": "It cannot be purged, and the data is highly sensitive."
+    },
+    {
+     "k": "P",
+     "ar": "هاتف مُشفَّر يُعاد إلى المورّد بعد انتهاء العقد",
+     "en": "An encrypted phone returned to the supplier at the end of the contract",
+     "why_ar": "المحو التشفيري من صور التطهير.",
+     "why_en": "Cryptographic erase is a form of purging."
+    },
+    {
+     "k": "D",
+     "ar": "شرائط نسخ احتياطي قديمة لبيانات مقيّدة لم تعد مطلوبة",
+     "en": "Old backup tapes of restricted data that is no longer needed",
+     "why_ar": "بيانات بالغة الحساسية، والوسيط لا يعود إلى الاستعمال.",
+     "why_en": "Highly sensitive data, and the medium will not be reused."
+    }
+   ]
+  }
+ ]
+}

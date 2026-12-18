@@ -1,0 +1,112 @@
+{
+ "n": 1, "part": 1, "icon": "🛡️", "bg": "#E3EAF3",
+ "short_ar": "أمن نظم المعلومات", "short_en": "Information Systems Security",
+ "title_en": "Information Systems Security: Concepts, Principles and the Policy Framework",
+ "desc_ar": "ثالوث CIA ومفردات الخطر، ومبادئ تصميم الأمن، والمجالات السبعة، وإطار السياسات وتصنيف البيانات.",
+ "desc_en": "The CIA triad and the vocabulary of risk, security design principles, the seven domains, and the policy framework with data classification.",
+ "outcomes_en": [
+  "Define cyberspace and the attack surface, and explain why information systems need protection.",
+  "Distinguish between asset, threat, vulnerability, risk and control, and between an event and an incident.",
+  "Compare information security, cybersecurity and information systems security, and identify the six components of an information system.",
+  "Explain the pillars of the CIA triad and its complementary properties, and calculate availability from reliability metrics.",
+  "Apply the security design principles and the seven domains to analyse an organisation's infrastructure.",
+  "Propose a policy framework and a data classification standard suited to a small organisation."
+ ],
+ "opening_title_en": "A back door called “the HVAC vendor”",
+ "opening_en": [
+  "In mid-November 2013 attackers slipped into the network of Target, one of America's largest retail chains, not through its front door but with credentials stolen from a small refrigeration and air-conditioning company that connected to the network for electronic billing and contract management. About two weeks later, malware they had planted on point-of-sale terminals began harvesting shoppers' card data at the height of the holiday season, until the haul reached some 40 million credit and debit cards and personal data on up to 70 million customers.",
+  "There was no super-weapon and no unknown vulnerability in the story, only a chain of weak links: a supplier infected by email-borne malware, a network that allowed movement from the vendor portal to sensitive systems, and alerts raised by detection tools that no one acted upon.",
+  "This chapter asks the question the incident raises: what exactly do we protect when we speak of information systems security, and how does an organisation build protection that does not collapse at its weakest link? We return to the incident in detail in the case study at the end of the chapter."
+ ],
+ "sections_en": {
+  "1.1": ["Cyberspace and why it needs protection", "The Internet was not designed to be secure; every device, service or supplier added to it widens the attack surface, and protection is built around it with added controls."],
+  "1.2": ["Core vocabulary", "Risk is born when a threat meets a vulnerability in a valuable asset; every control breaks that meeting, detects it, or limits its impact."],
+  "1.3": ["What is information systems security?", "An information system is people and procedures as much as hardware and software, so its security is never complete through technology alone."],
+  "1.4": ["Principles of information security: the CIA triad", "Every security control is measured by the confidentiality, integrity and availability it preserves; availability is a number written into the contract and held to account."],
+  "1.5": ["Security design principles", "Design principles prevent a vulnerability before it is born, chiefly by giving every party the least it needs and denying whatever is not explicitly allowed; defence in depth then stacks controls in layers that no single mistake can bring down."],
+  "1.6": ["The seven domains of IT infrastructure", "Each of the seven domains has its own assets, threats, controls and owner; the human is the weakest link among them, and the one most able to become a line of defence."],
+  "1.7": ["The information security policy framework", "A policy says what and why; standards, baselines and procedures say how; and what is not written down is neither applied nor enforced."],
+  "1.8": ["Data classification", "Classification scales protection to the potential harm, tying each level to handling rules for storage, transmission and destruction."]
+ },
+ "boxes": [
+  {"i": 0, "title_en": "Risk never reaches zero", "text_en": "However many controls are applied, residual risk always remains, so the right question is not “how do we eliminate risk?” but “how much of it do we accept?”. That decision belongs to management, not the technical team: accept the residual risk, reduce it with an additional control, transfer it to another party such as an insurer, or avoid it by abandoning the activity that creates it (Chapter 4)."},
+  {"i": 1, "title_en": "Publishing increases security", "text_en": "Hiding how a system works seems to make it safer, but the open-design principle says the opposite: a published design is examined by experts, so its flaws are found and fixed before an attacker finds them, and only the key or password stays secret. That is why standard encryption algorithms such as AES are published for everyone to scrutinise (Chapter 5)."},
+  {"i": 2, "title_en": "No asset without an owner", "text_en": "Every information asset has an owner known by name or position. An asset without an owner is never classified, its permissions are never reviewed, and no one is held accountable for it."}
+ ],
+ "acts_en": {
+  "1.1": "Choose a system you use every day, such as your university's student portal. Identify three principles from the table that it applies and one you think it violates, then propose a change that fixes the violation without hurting ease of use.",
+  "1.2": "Draw the infrastructure of your college or of an organisation you know, distribute its assets across the seven domains, then write one threat and one control for each domain.",
+  "1.3": "Read your university's acceptable use policy, such as the University of Westminster's, and extract the assets it protects, the prohibited behaviours, the sanctions, and where violations are reported. Then classify each clause: is it a policy, a standard, a procedure or a guideline?"
+ },
+ "cards": [
+  {"en": "Attack Surface", "def_en": "The sum of entry points from which an attacker can try to breach a system or extract its data."},
+  {"en": "Threat", "def_en": "A potential actor or event that could exploit a vulnerability and harm an asset."},
+  {"en": "Vulnerability", "def_en": "A weakness in a system, procedure or behaviour that can be exploited to breach security."},
+  {"en": "Risk", "def_en": "The likelihood that a threat exploits a vulnerability, multiplied by the impact of that happening."},
+  {"en": "Incident", "def_en": "An event that actually threatens the confidentiality, integrity or availability of information, or violates security policy."},
+  {"en": "Non-repudiation", "def_en": "Preventing a party from denying an action or message that came from it."},
+  {"en": "Least Privilege", "def_en": "Every user or process works with the fewest permissions sufficient to perform its task."},
+  {"en": "Defence in Depth", "def_en": "Multiple layers of controls, so the system does not fall when one of them fails."}
+ ],
+ "mcq_en": [
+  {"q": "Which statement describes a vulnerability?", "o": ["A potential actor or event that could harm an asset.", "A weakness in a system, procedure or behaviour that can be exploited to breach security.", "The combination of the likelihood of exploitation and the size of the impact if it occurs.", "A procedure, tool or policy that reduces risk."], "why": "Option (A) defines a threat, (C) defines risk, and (D) defines a control."},
+  {"q": "A system has a mean time between failures (MTBF) of 1,000 hours and a mean time to repair (MTTR) of 2 hours. What is its approximate availability?", "o": ["98%", "99%", "99.8%", "99.98%"], "why": "1000 ÷ (1000 + 2) = 1000 ÷ 1002 ≈ 0.998, i.e. about 99.8%."},
+  {"q": "An HR employee mistakenly emailed the staff payroll to a mailing list that includes every employee. Which pillar of the CIA triad was violated?", "o": ["Integrity", "Confidentiality", "Availability", "None, because the recipients work for the same organisation"], "why": "Salaries were disclosed to employees who are not entitled to see them; confidentiality does not mean hiding information from outsiders only, but restricting it to those entitled to see it."},
+  {"q": "A document states “the minimum security settings with which every web server is configured before it goes live”. What type of document is it?", "o": ["Policy", "Guideline", "Baseline", "Procedure"], "why": "The document sets the minimum security configuration for a specific type of system, which is the definition of a baseline."},
+  {"q": "When an application cannot reach its authorisation server, it denies all access requests instead of allowing them. Which design principle does it apply?", "o": ["Fail-safe defaults", "Open design", "Economy of mechanism", "Psychological acceptability"], "why": "The request did not obtain explicit permission, so it is denied by default."},
+  {"q": "In which of the seven domains does the firewall that separates the organisation's internal network from the Internet sit?", "o": ["User domain", "LAN domain", "LAN-to-WAN domain", "Remote access domain"], "why": "The external firewall sits on the boundary between the internal network and the Internet."},
+  {"q": "Who determines the classification level of a data set and who may access it, and is accountable for it?", "o": ["Data custodian", "Data user", "Data owner", "Network administrator"], "why": "The owner decides, the custodian implements, and the user complies with the handling rules."},
+  {"q": "Which statement is correct?", "o": ["Information security and cybersecurity are exact synonyms.", "Information security is broader, because it protects information in all its forms: digital, paper and spoken.", "Cybersecurity is broader, because it covers paper files in locked drawers.", "Information security is limited to encrypting data."], "why": "Cybersecurity focuses on cyberspace, whereas information security covers information in all its forms."}
+ ],
+ "fill_en": [
+  {"q": "The sum of entry points an attacker can exploit to reach a system is called ______.", "a": "Attack Surface"},
+  {"q": "An event that actually threatens the confidentiality, integrity or availability of information, or violates security policy, is called ______.", "a": "Incident"},
+  {"q": "One of the main tools that provides non-repudiation is the ______.", "a": "Digital Signature"},
+  {"q": "The principle of ______ requires every user or process to work with the smallest set of permissions sufficient to complete the task.", "a": "Least Privilege"},
+  {"q": "Replacing sensitive data with realistic substitute values in development and test environments, while preserving its format, is called ______.", "a": "Data Masking"}
+ ],
+ "case": {
+  "teaser_ar": "اختراق Target عام 2013، من حساب مورّد خارجي إلى أنظمة نقاط البيع، عبر المجالات السبعة.",
+  "teaser_en": "The 2013 Target breach: from an external supplier's account to the point-of-sale systems, across the seven domains."
+ },
+ "labs": [
+  {"type": "calc", "id": "avail"},
+  {"type": "sort", "id": "cia",
+   "title_ar": "أيّ ركن من ثالوث CIA؟", "title_en": "Which CIA pillar?",
+   "intro_ar": "صنّف كل حادثة بحسب الركن الذي انتُهك أولاً.", "intro_en": "Classify each incident by the pillar it violates first.",
+   "cats": [{"k": "C", "ar": "السريّة", "en": "Confidentiality"}, {"k": "I", "ar": "السلامة", "en": "Integrity"}, {"k": "A", "ar": "التوافر", "en": "Availability"}],
+   "items": [
+    {"k": "C", "ar": "نُشرت سجلات مرضى مستشفى خطأً على موقع عام.", "en": "A hospital's patient records were published by mistake on a public website.", "why_ar": "كُشفت بيانات لمن لا يحق له الاطّلاع عليها.", "why_en": "Data was disclosed to people not entitled to see it."},
+    {"k": "I", "ar": "عدّل مهاجم درجات امتحانات في نظام معلومات الطلاب.", "en": "An attacker altered exam grades in the student information system.", "why_ar": "تغيّرت البيانات تغييراً غير مصرَّح به.", "why_en": "The data was changed without authorisation."},
+    {"k": "A", "ar": "تعطّلت بوابة التسجيل ساعات تحت سيل من الطلبات في أسبوع التسجيل.", "en": "The registration portal was down for hours under a flood of requests during enrolment week.", "why_ar": "لم تعد الخدمة متاحة لمن يحتاجها عند الطلب.", "why_en": "The service was no longer available to those who needed it."},
+    {"k": "C", "ar": "سُرق من سيارة حاسوب محمول يحمل بيانات عملاء غير مشفّرة.", "en": "A laptop holding unencrypted customer data was stolen from a car.", "why_ar": "صارت البيانات في يد من لا يحق له الاطّلاع عليها؛ وكان تشفير القرص سيحفظ السريّة.", "why_en": "The data is now in unauthorised hands; full-disk encryption would have preserved confidentiality."},
+    {"k": "I", "ar": "تغيّر مبلغ حوالة أثناء انتقالها بين نظامين مصرفيين.", "en": "A transfer amount was changed in transit between two banking systems.", "why_ar": "فقدت الرسالة صحتها واكتمالها في الطريق.", "why_en": "The message lost its accuracy and completeness on the way."},
+    {"k": "A", "ar": "انقطعت الكهرباء عن غرفة الخوادم فتوقفت الخدمات كلها.", "en": "A power cut in the server room stopped every service.", "why_ar": "التوافر يُنتهك بلا مهاجم أيضاً، بالأعطال والكوارث.", "why_en": "Availability can be violated without any attacker, by failures and disasters."}
+   ]},
+  {"type": "sort", "id": "policydocs",
+   "title_ar": "سياسة أم معيار أم إجراء؟", "title_en": "Policy, standard or procedure?",
+   "intro_ar": "حدّد مستوى كل عبارة في إطار السياسات.", "intro_en": "Place each statement at its level in the policy framework.",
+   "cats": [{"k": "P", "ar": "سياسة", "en": "Policy"}, {"k": "S", "ar": "معيار", "en": "Standard"}, {"k": "B", "ar": "خط أساس", "en": "Baseline"}, {"k": "R", "ar": "إجراء", "en": "Procedure"}, {"k": "G", "ar": "إرشاد", "en": "Guideline"}],
+   "items": [
+    {"k": "P", "ar": "تحمي الجامعة سريّة بيانات طلابها، وتُسائل من يخالف ذلك.", "en": "The university protects the confidentiality of its students' data and holds violators to account.", "why_ar": "بيان عام إلزامي بما تريده المؤسسة ولماذا.", "why_en": "A general, mandatory statement of what the organisation wants and why."},
+    {"k": "S", "ar": "تُشفَّر أقراص الحواسيب المحمولة كلها تشفيراً كاملاً.", "en": "All laptop disks must use full-disk encryption.", "why_ar": "متطلب إلزامي محدد يطبّق السياسة.", "why_en": "A specific mandatory requirement that implements the policy."},
+    {"k": "B", "ar": "خوادم الويب: TLS 1.2 فأحدث فقط، وتعطيل عرض محتوى المجلدات، وإغلاق منفذ الإدارة.", "en": "Web servers: TLS 1.2 or later only, directory listing disabled, administration port closed.", "why_ar": "الحد الأدنى من الإعدادات لنوع معيّن من الأنظمة.", "why_en": "The minimum settings for a specific type of system."},
+    {"k": "R", "ar": "لإعادة تعيين كلمة المرور: تحقّق من الهوية، ثم أرسل رابطاً لمرة واحدة، ثم أجبر المستخدم على تغييرها عند أول دخول.", "en": "To reset a password: verify identity, send a one-time link, then force a change at first sign-in.", "why_ar": "خطوات تفصيلية إلزامية بترتيب محدد.", "why_en": "Detailed mandatory steps in a set order."},
+    {"k": "G", "ar": "يُستحسن أن يستعمل الموظفون مديراً لكلمات المرور.", "en": "Staff are encouraged to use a password manager.", "why_ar": "توصية اختيارية، وهي الوحيدة غير الإلزامية في الإطار.", "why_en": "An optional recommendation, the only non-mandatory level of the framework."},
+    {"k": "S", "ar": "يُقفل الحساب خمس عشرة دقيقة بعد خمس محاولات دخول فاشلة.", "en": "An account is locked for fifteen minutes after five failed sign-in attempts.", "why_ar": "متطلب إلزامي محدد قابل للقياس.", "why_en": "A specific, measurable mandatory requirement."}
+   ]},
+  {"type": "sort", "id": "domains",
+   "title_ar": "في أيّ المجالات السبعة؟", "title_en": "Which of the seven domains?",
+   "intro_ar": "ضع كل أصل أو تدبير في مجاله من البنية التحتية.", "intro_en": "Place each asset or control in its infrastructure domain.",
+   "cats": [{"k": "U", "ar": "المستخدم", "en": "User"}, {"k": "W", "ar": "محطة العمل", "en": "Workstation"}, {"k": "L", "ar": "الشبكة المحلية", "en": "LAN"}, {"k": "LW", "ar": "الانتقال إلى الشبكة الواسعة", "en": "LAN-to-WAN"}, {"k": "WAN", "ar": "الشبكة الواسعة", "en": "WAN"}, {"k": "R", "ar": "الوصول عن بُعد", "en": "Remote access"}, {"k": "S", "ar": "الأنظمة والتطبيقات", "en": "System/Application"}],
+   "items": [
+    {"k": "U", "ar": "تدريب الموظفين على كشف رسائل التصيّد", "en": "Training staff to spot phishing emails", "why_ar": "يقع على الإنسان نفسه، أضعف الحلقات وأقدرها على الدفاع.", "why_en": "It targets the person, the weakest link and the most able defender."},
+    {"k": "W", "ar": "برنامج مكافحة البرمجيات الخبيثة على حاسوب الموظف", "en": "Anti-malware software on a staff computer", "why_ar": "يحمي جهاز المستخدم النهائي.", "why_en": "It protects the end user's device."},
+    {"k": "L", "ar": "المبدّلات ونقاط الوصول اللاسلكية داخل الحرم", "en": "Switches and wireless access points on campus", "why_ar": "عتاد الشبكة الداخلية للمؤسسة.", "why_en": "The organisation's internal network equipment."},
+    {"k": "LW", "ar": "جدار الحماية بين شبكة الجامعة والإنترنت", "en": "The firewall between the university network and the Internet", "why_ar": "يقع على الحدّ الفاصل بين الشبكة الداخلية والإنترنت.", "why_en": "It sits on the boundary between the internal network and the Internet."},
+    {"k": "WAN", "ar": "خط مستأجَر يصل بين فرعين عبر مزوّد خدمة", "en": "A leased line linking two campuses through a service provider", "why_ar": "اتصال يمر عبر شبكة واسعة لا تملكها المؤسسة.", "why_en": "A connection across a wide-area network the organisation does not own."},
+    {"k": "R", "ar": "الشبكة الخاصة الافتراضية للموظفين العاملين من بيوتهم", "en": "The VPN for staff working from home", "why_ar": "يصل المستخدمين البعيدين بموارد المؤسسة.", "why_en": "It connects remote users to the organisation's resources."},
+    {"k": "S", "ar": "خادم قاعدة البيانات الذي يشغّل نظام معلومات الطلاب", "en": "The database server running the student information system", "why_ar": "الأنظمة والتطبيقات التي تعالج البيانات وتخزّنها.", "why_en": "The systems and applications that process and store data."}
+   ]}
+ ]
+}

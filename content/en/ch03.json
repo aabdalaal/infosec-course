@@ -1,0 +1,114 @@
+{
+ "n": 3, "part": 1, "icon": "🦠", "bg": "#F6E7E7",
+ "short_ar": "التهديدات والهجمات", "short_en": "Threats and Attacks",
+ "title_en": "Threats, Attacks and Malware",
+ "desc_ar": "المعتدون ودوافعهم، والهجمات الخبيثة والهندسة الاجتماعية، والبرمجيات الخبيثة وبرمجيات الفدية، وتشريح الهجوم.",
+ "desc_en": "Attackers and their motives, malicious attacks and social engineering, malware and ransomware, and the anatomy of an attack.",
+ "outcomes_en": [
+  "Classify attackers by authorisation, intent and capability, and link each category to its typical motives.",
+  "Identify what threats target across the seven domains, and link each type to the CIA pillar it affects.",
+  "Explain how common malicious attacks work, from password attacks to denial of service, and propose a control for each.",
+  "Analyse a phishing or social engineering attempt, identifying its persuasion technique and the signs of deception.",
+  "Classify a malware sample by its life cycle, classification dimensions and payload, choose prevention and remediation controls for it, and evaluate the decision to pay a ransom.",
+  "Analyse a real attack with the phases of the Cyber Kill Chain and the MITRE ATT&CK framework, and identify where controls could have broken it."
+ ],
+ "opening_title_en": "A national library without a catalogue",
+ "opening_en": [
+  "On the morning of Saturday 28 October 2023, a member of the IT staff at the British Library, the UK's national library, could not log in to its network. The investigation later revealed that attackers had been inside since the night of 25 October, had copied about 600 gigabytes of files, and had then encrypted or destroyed a large part of its servers. The library's website vanished, the catalogue that guides researchers to millions of items stopped, and the electronic resources and the EThOS theses service went offline. On 20 November the Rhysida ransomware group claimed responsibility and put the stolen data up for auction starting at twenty bitcoin, about £600,000 at the time.",
+  "The library did not pay, so the attackers published most of the data on the dark web, including personal data of staff and users. The attack needed no new weapon: according to the library's review published in March 2024, the attackers most likely got in with stolen credentials for a privileged account, through a remote access server that was not covered by multi-factor authentication (MFA). They then found legacy systems that were hard to defend and hard to restore, and a new catalogue was not launched until December 2025.",
+  "This chapter asks the question the incident raises: who are the attackers, with what methods and software do they get into systems and stay there, and how do we cut them off at every phase of the attack? We return to the incident in detail in the case study at the end of the chapter."
+ ],
+ "sections_en": {
+  "3.1": ["Attackers and their motives", "A malicious hacker differs from a penetration tester not in the tool but in authorisation and intent; knowing the attacker and the motive reveals what they target, how patient they will be, and which controls stop them."],
+  "3.2": ["Threats and their targets", "Every threat has a target and an impact: a target in one of the seven domains through which the attacker enters, and an impact on one or more CIA pillars; whoever knows both knows where to place the control."],
+  "3.3": ["Malicious attacks", "Most attacks neither break encryption nor invent a new vulnerability; they exploit the system's trust, in a reused password, in an address its sender claims, or in a session opened a moment ago."],
+  "3.4": ["Social engineering", "An attacker need not break the system if the key holder can be persuaded to open it; social engineering exploits people's good habits, such as wanting to help and respecting authority, not only their ignorance."],
+  "3.5": ["Malware", "Malware names change every day, but the questions we ask of any sample stay the same: how did it get in, where did it settle, when does it run, whom does it contact, and what does it do? Whoever answers them knows the right countermeasure, even without knowing the sample's name."],
+  "3.6": ["Ransomware", "Ransomware does not steal money from the organisation's account; it takes what the organisation needs in order to work and offers it back for sale. Defence therefore rests on never having to buy: sound backups, encrypted data that is useless to a thief, and a plan that works while systems are down."],
+  "3.7": ["Fighting malware", "No program detects every piece of malware, so defence never rests on a single tool but on successive layers: stop the malware arriving, stop it running if it arrives, detect it if it runs, and limit its impact if it succeeds."],
+  "3.8": ["Supply chain attacks", "An organisation trusts its suppliers as it trusts no one else: it installs their updates without question, hands them its data and opens its network to them. An attacker who breaches one supplier inherits that trust at all its customers at once."],
+  "3.9": ["Anatomy of an attack", "An attacker never succeeds in one step but through a chain of steps that must all succeed, while the defender need only break one link, and the earlier it breaks, the smaller the loss. That is why defenders study the anatomy of an attack as a physician studies the course of a disease."],
+  "3.10": ["A brief timeline of malicious code threats", "The history of malware is not a list of names to memorise but a story of changing motives, means and payloads; whoever understands its earlier chapters is better placed to anticipate the next one."]
+ },
+ "boxes": [
+  {"i": 3, "title_en": "One attack can hit all three pillars", "text_en": "Modern ransomware does not stop at one pillar: it exfiltrates data before encrypting it, violating confidentiality; it alters files, violating integrity; and it locks them away from their owners, violating availability. That is what happened at the British Library: impact is measured across all three pillars, not by the most visible one."},
+  {"i": 9, "title_en": "A backup restores the file, not the secret", "text_en": "Sound backups were a sufficient answer to early ransomware: wipe the machines, restore the files, and there is no need to pay. Then double extortion changed the question. A backup restores availability, but it cannot restore confidentiality for data already in the attacker's hands. Today's defence therefore also needs encryption of stored data, network segmentation, and monitoring for large data flows leaving the network."},
+  {"i": 5, "title_en": "Verify through a second channel", "text_en": "Every request that moves money, changes a permission or resets an account, even if it comes from the manager's own email, is verified through another channel known in advance: a phone number from the internal directory, not from the message, or a face-to-face meeting. The attacker controls the channel the request came through, but usually not the second one."}
+ ],
+ "acts_en": {
+  "3.1": "On the lab virtual machine, hash five passwords of your choice, some common and some long passphrases, with a fast function such as SHA-256, then run a dictionary attack on them with John the Ripper and a published word list. Record what was cracked and how long it took, then repeat the experiment after hashing them with a slow salted function such as bcrypt, and compare the two results.",
+  "3.2": "From the phishing archive on the lab page, analyse three messages: identify the persuasion technique in each and the signs of deception in the sender's address, the link and the language. Then open the headers of one of them, trace its route and its SPF and DKIM results, and finish with a five-line awareness note for your classmates.",
+  "3.3": "On the lab virtual machine: (1) create the standard EICAR test file, a harmless 68-byte file developed by EICAR and CARO for testing anti-malware programs, and watch how the anti-malware program detects and quarantines it. (2) Compute the SHA-256 hash of a file from the lab samples and look it up on VirusTotal by hash rather than by uploading the file, because uploaded files may be shared with the service's premium customers. (3) Change one character in a text file, compute its hash before and after the change, then write a paragraph explaining why polymorphic viruses evade first-generation anti-malware.",
+  "3.4": "Open the ATT&CK Navigator in your browser and create a new layer for the Enterprise matrix. Then read the British Library's review of its incident (March 2024) and the joint CISA advisory on Rhysida (AA23-319A), colour every technique for which you find evidence, and note the evidence and its source in its comment. Use a different colour for what the library confirms and what it only considers likely. Finish with three techniques that, had they been detected early, would have broken the chain, and compare your layer with your classmates'."
+ },
+ "cards": [
+  {"en": "Insider Threat", "def_en": "The possibility that someone with authorised access harms the organisation through that access, deliberately or not."},
+  {"en": "Pharming", "def_en": "Corrupting domain-name resolution so that the correct name leads to a fake site."},
+  {"en": "Worm", "def_en": "Standalone malware that copies itself and spreads on its own across the network."},
+  {"en": "Rootkit", "def_en": "Software that modifies the operating system to hide a compromise and keep administrator privileges for the attacker."},
+  {"en": "Double Extortion", "def_en": "Stealing data before encrypting it, and threatening to publish it unless the ransom is paid."},
+  {"en": "Living off the Land (LOTL)", "def_en": "An attacker using the victim network's legitimate administration tools instead of their own."},
+  {"en": "Supply Chain Attack", "def_en": "Breaching a party the victim trusts, such as a supplier or a software component, to reach the victim through it."},
+  {"en": "Cyber Kill Chain", "def_en": "A seven-link model of the phases of an intrusion; the defender needs to break only one of them."}
+ ],
+ "mcq_en": [
+  {"q": "What distinguishes a white-hat hacker from a black-hat hacker?", "o": ["The tools each of them uses.", "Written permission from the system owner, and intent.", "The level of technical skill.", "The type of systems targeted."], "why": "Both sides use the same tools; the difference lies in the owner's written permission and in intent."},
+  {"q": "An employee sent work files to a personal email account to finish them at home, and they leaked when that account was compromised. How is this threat classified?", "o": ["A deliberate external threat.", "An unintentional insider threat.", "An advanced persistent threat.", "A supply chain attack."], "why": "The employee acted with legitimate access, seeking convenience rather than harm, so it is an unintentional insider threat."},
+  {"q": "An attacker recorded a valid money-transfer request, then resent it unchanged an hour later, and it was executed a second time. What is the attack, and what stops it?", "o": ["Session hijacking, stopped by changing the password.", "Replay, stopped by a nonce or a timestamp in every message.", "Sniffing, stopped by network segmentation.", "Spoofing, stopped by a firewall."], "why": "A valid message was resent as it was; a nonce or a timestamp makes it valid only once."},
+  {"q": "A student typed the learning platform's address into the browser and still reached a fake page, because an attacker had changed the DNS server on the home router. What is this attack called?", "o": ["Spear phishing", "Pharming", "Smishing", "Malvertising"], "why": "The flaw is in name resolution, not in the link: the student did not click a fake link."},
+  {"q": "Which standalone malware spreads by itself across the network by exploiting an unpatched vulnerability, without anyone opening a file?", "o": ["Macro virus", "Trojan horse", "Worm", "Logic bomb"], "why": "A worm is standalone and spreads on its own; a virus needs a host, and a Trojan waits for someone to run it."},
+  {"q": "Which generation of anti-malware watches what programs do while they run, detecting new malware by its behaviour rather than its appearance?", "o": ["Simple scanner", "Heuristic scanner", "Activity traps", "No generation detects it"], "why": "Activity traps watch programs' actions, not their form; a simple scanner needs a known signature, and a heuristic scanner looks for suspicious traits in the code."},
+  {"q": "Attackers slipped a backdoor into the build process of a network management product, and it reached customers in an update signed with the company's own certificate. Which incident does this describe?", "o": ["MOVEit", "XZ Utils", "SolarWinds", "WannaCry"], "why": "SUNBURST was inserted into the build process before signing, so the update shipped signed with SolarWinds' certificate."},
+  {"q": "David Bianco ranked indicators in the “Pyramid of Pain”. Which is hardest for an attacker to change once a defender detects it?", "o": ["Hash values of malicious files", "IP addresses", "Domain names", "TTPs, i.e. the attacker's way of working"], "why": "A hash value changes when a single byte changes, whereas changing one's way of working is the hardest thing for an attacker."}
+ ],
+ "fill_en": [
+  {"q": "An attack whose aim is to take over a system and use it as a springboard to others, such as adding a device to a botnet, is called a ______.", "a": "Launch Point"},
+  {"q": "The part of malware that decides when it runs, such as a date arriving or a condition being met, is called the ______.", "a": "Trigger"},
+  {"q": "The business model in which developers rent ransomware to affiliates who breach organisations in return for a share of the ransom is called ______.", "a": "Ransomware as a Service (RaaS)"},
+  {"q": "An attacker using the legitimate administration tools in the victim's network instead of bringing their own is called ______.", "a": "Living off the Land (LOTL)"},
+  {"q": "The list that inventories a program's components, libraries and their versions, so an organisation knows what its software is made of, is called a ______.", "a": "Software Bill of Materials (SBOM)"}
+ ],
+ "case": {
+  "teaser_ar": "هجوم برمجية الفدية على المكتبة البريطانية عام 2023.",
+  "teaser_en": "The 2023 ransomware attack on the British Library."
+ },
+ "labs": [
+  {"type": "sim", "ids": ["malware"]},
+  {"type": "order", "id": "killchain",
+   "title_ar": "رتّب حلقات سلسلة القتل السيبراني", "title_en": "Order the links of the Cyber Kill Chain",
+   "intro_ar": "رتّب الحلقات السبع من أول الهجوم إلى غايته. تذكّر أن كسر حلقة واحدة يكفي المدافع.", "intro_en": "Put the seven links in order, from the start of the attack to its goal. Remember that breaking one link is enough for the defender.",
+   "items": [
+    {"ar": "الاستطلاع: جمع عناوين بريد موظفي الكلية من موقعها", "en": "Reconnaissance: collecting staff email addresses from the college website"},
+    {"ar": "التسليح: مستند Word بماكرو خبيث", "en": "Weaponization: a Word document with a malicious macro"},
+    {"ar": "الإيصال: رسالة تصيّد موجّه تحمل المستند", "en": "Delivery: a spear-phishing email carrying the document"},
+    {"ar": "الاستغلال: يفتح الموظف المستند ويفعّل الماكرو", "en": "Exploitation: the employee opens the document and enables the macro"},
+    {"ar": "التثبيت: حصان طروادة للوصول عن بُعد", "en": "Installation: a remote-access Trojan"},
+    {"ar": "التحكّم والسيطرة: اتصال دوري بخادم C&C", "en": "Command and Control: periodic beacons to a C&C server"},
+    {"ar": "تنفيذ الأهداف: سرقة البيانات أو تشفيرها", "en": "Actions on Objectives: stealing or encrypting the data"}
+   ]},
+  {"type": "sort", "id": "persuasion",
+   "title_ar": "ما أسلوب الإقناع؟", "title_en": "Which persuasion technique?",
+   "intro_ar": "حدّد أسلوب الإقناع الذي تعتمد عليه كل رسالة.", "intro_en": "Identify the persuasion technique each message relies on.",
+   "cats": [{"k": "AU", "ar": "السلطة", "en": "Authority"}, {"k": "UR", "ar": "الإلحاح", "en": "Urgency"}, {"k": "SC", "ar": "الندرة", "en": "Scarcity"}, {"k": "TR", "ar": "الثقة", "en": "Trust"}],
+   "items": [
+    {"k": "AU", "ar": "«من مكتب رئيس الجامعة: ثبّت هذا التحديث الأمني فوراً بتوجيه منه.»", "en": "“From the President's office: install this security update now, as instructed.”", "why_ar": "تستعير الرسالة هيبة منصب رفيع لتمنع السؤال.", "why_en": "The message borrows the weight of a senior position to discourage questions."},
+    {"k": "UR", "ar": "«سيُغلق حسابك خلال ساعتين إن لم تؤكّد كلمة مرورك.»", "en": "“Your account will be closed within two hours unless you confirm your password.”", "why_ar": "مهلة قصيرة تدفع إلى الفعل قبل التفكير.", "why_en": "A short deadline pushes action before thought."},
+    {"k": "SC", "ar": "«بقيت عشرون رخصة مجانية للطلبة فقط، سجّل الآن.»", "en": "“Only twenty free student licences left: register now.”", "why_ar": "الإيحاء بقلّة المعروض يعطّل التحقق.", "why_en": "Suggesting short supply switches off verification."},
+    {"k": "TR", "ar": "«مرحباً، أنا سارة من مجموعة الدراسة، هذه الملاحظات التي طلبتها.»", "en": "“Hi, it's Sara from your study group: here are the notes you asked for.”", "why_ar": "انتحال شخص مألوف يستغل الثقة القائمة.", "why_en": "Impersonating a familiar person exploits existing trust."},
+    {"k": "AU", "ar": "«فريق الدعم الفني: نحتاج رمز التحقق الذي وصلك لإكمال الصيانة.»", "en": "“IT support team: we need the verification code you just received to finish maintenance.”", "why_ar": "صفة الدعم الفني سلطة يصدّقها الموظف؛ ولا يطلب الدعم الحقيقي رمز تحقق.", "why_en": "The IT-support title is an authority staff believe; real support never asks for a verification code."},
+    {"k": "UR", "ar": "«فاتورة متأخرة: ادفع اليوم تجنّباً لغرامة وإيقاف الخدمة.»", "en": "“Overdue invoice: pay today to avoid a penalty and suspension of service.”", "why_ar": "التهديد بعقوبة قريبة يستعجل الضحية.", "why_en": "The threat of an imminent penalty rushes the victim."}
+   ]},
+  {"type": "sort", "id": "malwaretypes",
+   "title_ar": "ما نوع البرمجية الخبيثة؟", "title_en": "Which type of malware?",
+   "intro_ar": "صنّف كل وصف بحسب نوع البرمجية الخبيثة.", "intro_en": "Classify each description by malware type.",
+   "cats": [{"k": "V", "ar": "فيروس", "en": "Virus"}, {"k": "W", "ar": "دودة", "en": "Worm"}, {"k": "T", "ar": "حصان طروادة", "en": "Trojan horse"}, {"k": "R", "ar": "جذر خفي", "en": "Rootkit"}, {"k": "L", "ar": "قنبلة منطقية", "en": "Logic bomb"}, {"k": "X", "ar": "برمجية فدية", "en": "Ransomware"}],
+   "items": [
+    {"k": "V", "ar": "تلصق نفسها بملف مضيف ولا تنتشر حتى يشغّله أحد", "en": "Attaches itself to a host file and spreads only when someone runs it", "why_ar": "الفيروس يحتاج إلى مضيف وتشغيل.", "why_en": "A virus needs a host and execution."},
+    {"k": "W", "ar": "تنتقل وحدها بين الأجهزة باستغلال ثغرة غير مرقّعة", "en": "Moves between machines on its own by exploiting an unpatched flaw", "why_ar": "الدودة مستقلة تنتشر بلا تدخّل بشري.", "why_en": "A worm is standalone and spreads without human action."},
+    {"k": "T", "ar": "أداة «مجانية» لتحويل الملفات تفتح في الخلفية وصولاً عن بُعد للمهاجم", "en": "A “free” file-converter tool that quietly opens remote access for the attacker", "why_ar": "حصان طروادة يتنكّر في برنامج نافع.", "why_en": "A Trojan disguises itself as a useful program."},
+    {"k": "R", "ar": "تعدّل نواة نظام التشغيل فتخفي ملفات المهاجم وعملياته عن الأدوات", "en": "Modifies the operating system kernel to hide the attacker's files and processes from tools", "why_ar": "الجذر الخفي يخفي الاختراق ويحفظ الامتيازات.", "why_en": "A rootkit hides the compromise and keeps privileges."},
+    {"k": "L", "ar": "شيفرة دسّها مبرمج تحذف السجلات إذا حُذف اسمه من كشف الرواتب", "en": "Code planted by a programmer that deletes records if his name is removed from the payroll", "why_ar": "القنبلة المنطقية تنتظر شرطاً يحفّزها.", "why_en": "A logic bomb waits for a triggering condition."},
+    {"k": "X", "ar": "تشفّر ملفات الخادم المشترك وتعرض مفتاح فكّها مقابل مبلغ", "en": "Encrypts the shared server's files and offers the decryption key for a payment", "why_ar": "برمجية الفدية تأخذ ما تحتاجه المؤسسة ثم تبيعه لها.", "why_en": "Ransomware takes what the organisation needs and sells it back."}
+   ]}
+ ]
+}

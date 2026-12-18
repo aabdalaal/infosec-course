@@ -1,0 +1,686 @@
+{
+ "1": {
+  "acts": {
+   "1.1": "ac0c65a2a22d",
+   "1.2": "857eb76492e0",
+   "1.3": "c87850071a2b"
+  },
+  "boxes": {
+   "0": "fff91b08c822",
+   "1": "335480c0cf4b",
+   "2": "c51c69720dc1"
+  },
+  "cards": {
+   "Attack Surface": "12a68d46c0ef",
+   "Defence in Depth": "f7c79c0a7f07",
+   "Incident": "15399988dd7c",
+   "Least Privilege": "3ca616708647",
+   "Non-repudiation": "2d57c257ce5c",
+   "Risk": "c99b6c5af791",
+   "Threat": "9614bf63f7a6",
+   "Vulnerability": "50bb0a32a3ee"
+  },
+  "case": "66ab651d17da",
+  "fill": [
+   "0e00e188cb93",
+   "5ff269f2f470",
+   "0ed9a68a7c91",
+   "626454ac62e4",
+   "02bf858cf461"
+  ],
+  "mcq": [
+   "6f9ac31866cb",
+   "de9356db48aa",
+   "e60e807c6225",
+   "3debe03b9769",
+   "542425cf541a",
+   "e7f1abebe599",
+   "ad7d15809e47",
+   "b411ffb71a06"
+  ],
+  "opening": "331e2fff082e",
+  "outcomes": [
+   "a70a0fdc787e",
+   "f8892890ce73",
+   "43fbcdb10203",
+   "5880c279d702",
+   "48178ab5c537",
+   "4473fb489ffd"
+  ],
+  "sections": {
+   "1.1": "958261d5458a",
+   "1.2": "014ad02906fd",
+   "1.3": "fe7f308ea075",
+   "1.4": "44d8d3437e3a",
+   "1.5": "5cc4a1010978",
+   "1.6": "e634a95ed569",
+   "1.7": "e6667e9576f5",
+   "1.8": "c2a222bd6017"
+  },
+  "title": "a51fde84db9a"
+ },
+ "10": {
+  "acts": {
+   "10.1": "18be0d488c54",
+   "10.2": "ba82a1709c1f",
+   "10.3": "d5148396a12e",
+   "10.4": "1e74da7d6947",
+   "10.5": "df2c8a0fb460",
+   "10.6": "39d37c29593c"
+  },
+  "boxes": {
+   "3": "b06ca7ad3fd7",
+   "5": "8974eeb7acd9",
+   "8": "1037464bde6e"
+  },
+  "cards": {
+   "3-2-1 Rule": "b01901541c0d",
+   "Chain of Custody": "391d99db7f59",
+   "Forensic Image": "79e4721e41c1",
+   "Immutable Backup": "97e075ef4ed1",
+   "Incident": "b6c4440fd2ca",
+   "Incident Commander": "e6df3a9d0e12",
+   "Incremental Backup": "2257da76ca44",
+   "Order of Volatility": "c886a7440363"
+  },
+  "case": "8e20aebb6c8b",
+  "fill": [
+   "fa8ff3463390",
+   "5892f0777391",
+   "58dbdd62ab5a",
+   "8be7f20a986a",
+   "6306ba2a3c27"
+  ],
+  "mcq": [
+   "aefa7f41f4ba",
+   "b00f7cd50410",
+   "542f6ceb7976",
+   "58ad58b90e78",
+   "5bdda367a064",
+   "358115a4da6d",
+   "c06cdc0ec872",
+   "8e7bc85408c3"
+  ],
+  "opening": "3ca4b014aef0",
+  "outcomes": [
+   "cfd684e5ed04",
+   "d783ad7e28ee",
+   "d984a51e1213",
+   "c6a5ed4e3acc",
+   "88b76aea7a79",
+   "1a24281ddaba"
+  ],
+  "sections": {
+   "10.1": "478c4c0a1982",
+   "10.2": "d07b674c2b2b",
+   "10.3": "472b7df11c32",
+   "10.4": "faaf5a24f7bf",
+   "10.5": "3d7d63256316",
+   "10.6": "d475f3501502",
+   "10.7": "2235af1695e1"
+  },
+  "title": "32c1f5064e8b"
+ },
+ "11": {
+  "acts": {
+   "11.1": "e5cb496c83bb",
+   "11.2": "a8f4be335e9c",
+   "11.3": "4add3c5f80bb",
+   "11.4": "d372a5e8a8ab",
+   "11.5": "9200337ef93c",
+   "11.6": "2cddbc75f7b9"
+  },
+  "boxes": {
+   "0": "d15318c9e947",
+   "5": "44aa0f68153e",
+   "6": "ff5b2186ddb7"
+  },
+  "cards": {
+   "Adequacy Decision": "40b3de52acb9",
+   "Controller": "c09c8d4fc77d",
+   "Coordinated Vulnerability Disclosure (CVD)": "18229c108443",
+   "Data Protection Impact Assessment (DPIA)": "8c819b6f6e48",
+   "Processor": "8d65823085c9",
+   "Pseudonymisation": "0ab6019951c1",
+   "Statement of Applicability (SoA)": "793f1fa76768",
+   "Three Lines Model": "6d3dcd2e79e8"
+  },
+  "case": "0a267145a147",
+  "fill": [
+   "aa7ddc5f25e7",
+   "f7a1bf808919",
+   "664fc49c555a",
+   "6784934fa817",
+   "262ceef3aa7e"
+  ],
+  "mcq": [
+   "c42ce4aeb731",
+   "06f723f529c1",
+   "471bb78baffb",
+   "b8218861bb21",
+   "eef392e2e9a5",
+   "701034060e96",
+   "8d580b8fa04e",
+   "06025cbf5458"
+  ],
+  "opening": "081fde78dc17",
+  "outcomes": [
+   "f56a3e67c9f6",
+   "5f3316d36d27",
+   "e0e70f023d12",
+   "45c485f98b2c",
+   "03e7a736b4ea",
+   "c080cc4cd7bf"
+  ],
+  "sections": {
+   "11.1": "b5504b9e7d6f",
+   "11.2": "881a6b56c0a5",
+   "11.3": "9982bab4c241",
+   "11.4": "41d76b1382ee",
+   "11.5": "4d8050cb7894",
+   "11.6": "6442859ec871"
+  },
+  "title": "9004d535b702"
+ },
+ "2": {
+  "acts": {
+   "2.1": "bce118e54d16",
+   "2.2": "7d2a38cb8ace",
+   "2.3": "c00cbb6c763d",
+   "2.4": "15481b5322c8"
+  },
+  "boxes": {
+   "0": "4f9e723a6a4a",
+   "1": "29fb74269def",
+   "2": "d4c19ac79001"
+  },
+  "cards": {
+   "Botnet": "9d0d0eb27a36",
+   "Bring Your Own Device (BYOD)": "1d494aa4d436",
+   "Data Poisoning": "370cee509554",
+   "Misconfiguration": "e86085c2fee8",
+   "Mobile Device Management (MDM)": "5a9b4ab77ebf",
+   "Operational Technology (OT)": "df3a5d8edc48",
+   "Prompt Injection": "782410fc8493",
+   "Shared Responsibility Model": "a5a5b813a8f0"
+  },
+  "case": "28030fc7a9de",
+  "fill": [
+   "78101494a452",
+   "4d4f92f89aac",
+   "6fad06d2b517",
+   "48bc15bd3072",
+   "401f95f5fcf5"
+  ],
+  "mcq": [
+   "f7903391e7d6",
+   "faa27b9db439",
+   "2d07eabcea0f",
+   "98e2e32003f0",
+   "70fb8820177f",
+   "30c96e7b1038",
+   "7ad73b78ace2",
+   "f2e5d39430ff"
+  ],
+  "opening": "75f5c3594894",
+  "outcomes": [
+   "ab3a2f5bcc20",
+   "0ffb27061615",
+   "a59b6cc39628",
+   "1104274e2e84",
+   "f6925cf02616",
+   "32ac81634b62"
+  ],
+  "sections": {
+   "2.1": "900d4b1b5797",
+   "2.2": "f7c6d204cd12",
+   "2.3": "d57fe14bc0d3",
+   "2.4": "e0feb6dcab24",
+   "2.5": "43beb83ba97c",
+   "2.6": "8626d617f5bd",
+   "2.7": "bda83fa96c57"
+  },
+  "title": "7dace80e691c"
+ },
+ "3": {
+  "acts": {
+   "3.1": "6a3ae52753de",
+   "3.2": "ab87c85cc63d",
+   "3.3": "79b02c8de802",
+   "3.4": "118d697b576f"
+  },
+  "boxes": {
+   "3": "962c69f60a16",
+   "5": "552601435c4c",
+   "9": "22a2ca98dca4"
+  },
+  "cards": {
+   "Cyber Kill Chain": "b86957b8625d",
+   "Double Extortion": "eed0763573a1",
+   "Insider Threat": "f1e38f8a0883",
+   "Living off the Land (LOTL)": "e593c1fd4bf8",
+   "Pharming": "56c1e6b1d588",
+   "Rootkit": "766b192ddfde",
+   "Supply Chain Attack": "9832a05b6ff8",
+   "Worm": "ede0b29ed808"
+  },
+  "case": "b46bcea290fd",
+  "fill": [
+   "70b59000e9b1",
+   "db1cf8e01d4d",
+   "d6c8bcb74351",
+   "9bf2b1d2683a",
+   "5ac45a6e92f3"
+  ],
+  "mcq": [
+   "2cfd38f3e1ac",
+   "def24ce4f825",
+   "a84c0429d3cf",
+   "fd8f871d5e00",
+   "eb5f85f8585f",
+   "c2bea3a71c02",
+   "392e2e4e945a",
+   "bcf7b8f09793"
+  ],
+  "opening": "954f065640b8",
+  "outcomes": [
+   "f49d25ccd84d",
+   "2f5a75fc75de",
+   "cb70b1c930e5",
+   "d1593fcb430e",
+   "470ec690bc4d",
+   "eff33de5b9a4"
+  ],
+  "sections": {
+   "3.1": "05d803a396e1",
+   "3.10": "91ed1e4e7262",
+   "3.2": "e38a28ef509d",
+   "3.3": "a23d44855a7d",
+   "3.4": "be7ff7368e2b",
+   "3.5": "3068ce5edb21",
+   "3.6": "30e57da50ea5",
+   "3.7": "8b62a9a37dc5",
+   "3.8": "c5524d4e51d6",
+   "3.9": "60d3411f0471"
+  },
+  "title": "332f08707962"
+ },
+ "4": {
+  "acts": {
+   "4.1": "ef64f0350a40",
+   "4.2": "2a67a972c662",
+   "4.3": "34b70e9bb8e6",
+   "4.4": "f540219324d5"
+  },
+  "boxes": {
+   "10": "2d281c1cfc11",
+   "4": "e7b077badeb4",
+   "5": "db7f95f3e39d"
+  },
+  "cards": {
+   "Annualized Loss Expectancy (ALE)": "4c69f4ba5171",
+   "Attack Tree": "dd0824a47385",
+   "Recovery Point Objective (RPO)": "917e738f0705",
+   "Recovery Time Objective (RTO)": "f203f4675c73",
+   "Residual Risk": "fccaea71ee30",
+   "Risk Appetite": "938378358f21",
+   "Risk Tolerance": "cda031e2fd97",
+   "Risk Transfer": "8b3dbd6f6352"
+  },
+  "case": "d822a7b35cf5",
+  "fill": [
+   "4dd681ff1847",
+   "5c14c3b27c20",
+   "eafb4e060e03",
+   "5b84e47eda77",
+   "f212d892c559"
+  ],
+  "mcq": [
+   "095909b04fb6",
+   "f9ebeaeb51bf",
+   "94596a00bc32",
+   "f44c80daa9ce",
+   "bd3d133a7dbb",
+   "56134e379d0f",
+   "ac5b4742851b",
+   "c825506c5bde"
+  ],
+  "opening": "c09d0c51b439",
+  "outcomes": [
+   "714599d0b972",
+   "439afeacc9ab",
+   "10219c4129e2",
+   "9bed2fa2626b",
+   "ea96e7eb656f",
+   "00581dfcea0f"
+  ],
+  "sections": {
+   "4.1": "018f2d550eea",
+   "4.10": "f3ad940e4864",
+   "4.2": "b8b77c0e9cd6",
+   "4.3": "d3bb22131365",
+   "4.4": "f9eac322b547",
+   "4.5": "94fac2e5aa3c",
+   "4.6": "66f9801d4435",
+   "4.7": "c2c206dba6fa",
+   "4.8": "12a8c349386d",
+   "4.9": "faefea8bb178"
+  },
+  "title": "77b900b14603"
+ },
+ "5": {
+  "acts": {
+   "5.1": "848bf0e5cac8",
+   "5.2": "e6164c99eed5",
+   "5.3": "823ee064a565",
+   "5.4": "0ebc1c462a1c",
+   "5.5": "68b1daf06fdb",
+   "5.6": "15d3ab621e57",
+   "5.7": "b462c353c188"
+  },
+  "boxes": {
+   "0": "e54febbf4747",
+   "4": "bc4f11a0fee6",
+   "5": "da4f9eecae2f"
+  },
+  "cards": {
+   "Digital Signature": "20c899e65594",
+   "ECB Mode": "d6f949eb6fb0",
+   "Harvest Now, Decrypt Later": "4401bf9d7941",
+   "Hybrid Encryption": "52cc65a9113e",
+   "Kerckhoffs's Principle": "0b566d2f2f7e",
+   "One-Time Pad": "8b00f8b011a6",
+   "Public Key Infrastructure (PKI)": "6548b499023b",
+   "Salt": "2074f893c1ca"
+  },
+  "case": "3e9f3f0fd83d",
+  "fill": [
+   "81f8568583ea",
+   "d2148dabe48b",
+   "77f6a05143a2",
+   "f9632dc25c36",
+   "00458edd53c1"
+  ],
+  "mcq": [
+   "a84a51c12a36",
+   "a503e962effe",
+   "c7f638236956",
+   "2c09448c8ace",
+   "47a1e3679577",
+   "efe313ca8276",
+   "144cec99af47",
+   "ef1da2cc54d4"
+  ],
+  "opening": "5b1ff9651bea",
+  "outcomes": [
+   "a6c39eae01b1",
+   "a08a62094162",
+   "6542cae4c86d",
+   "714e21152229",
+   "6f73648b919a",
+   "0bf08bc40ff1"
+  ],
+  "sections": {
+   "5.1": "4f1369da9d7e",
+   "5.10": "5ae06c5c7013",
+   "5.2": "6b30c006907d",
+   "5.3": "91b272198554",
+   "5.4": "d2e30f4aaf3c",
+   "5.5": "4aecc5ad26e3",
+   "5.6": "461b23c3d10b",
+   "5.7": "bc1872254814",
+   "5.8": "725a63ea013b",
+   "5.9": "e5498921d88e"
+  },
+  "title": "67468a7bd0bb"
+ },
+ "6": {
+  "acts": {
+   "6.1": "9d1c8c79cc78",
+   "6.2": "92052bcf4272",
+   "6.3": "f9de1e697e2c",
+   "6.4": "cd897280a533",
+   "6.5": "f1e65537d2a8",
+   "6.6": "d14e709d2c3a"
+  },
+  "boxes": {
+   "0": "56030b096dab",
+   "10": "14d7229580ab",
+   "3": "5a9cf0712e89"
+  },
+  "cards": {
+   "ARP Poisoning": "d977a5f3d6e3",
+   "Demilitarized Zone – DMZ": "d47c7b6226c4",
+   "Domain-based Message Authentication, Reporting and Conformance – DMARC": "6bd9055e6a4c",
+   "Evil Twin": "1f607d8e5f9b",
+   "False Positive / False Negative": "103ca0852cb4",
+   "Reflection and Amplification": "e74f18b49823",
+   "Three-way Handshake": "962dcf26c4a4",
+   "Zero Trust Architecture": "14f788347999"
+  },
+  "case": "62e37db06abf",
+  "fill": [
+   "69f87740b0c6",
+   "d1679bab1b81",
+   "d170bc3da2b1",
+   "7fe5a59cc135",
+   "7a27a3c7e697"
+  ],
+  "mcq": [
+   "d4833b7df3ef",
+   "1a0a16351baa",
+   "f4534913c909",
+   "1689171ba224",
+   "a1439d4a9264",
+   "8a8b7d9efe2d",
+   "63259dabbd30",
+   "263c38814a5c"
+  ],
+  "opening": "725f1fb2c318",
+  "outcomes": [
+   "78979842c1a0",
+   "3f3517b69fdd",
+   "920ca24da650",
+   "d650c1667c5d",
+   "7ae2b9178e1c",
+   "e49ca3a74dda"
+  ],
+  "sections": {
+   "6.1": "7332d68e4726",
+   "6.2": "f65fbe559225",
+   "6.3": "ab33b45aabab",
+   "6.4": "bead1043b57c",
+   "6.5": "ec39153839b8",
+   "6.6": "449f64646703",
+   "6.7": "8a4b80bd60d0"
+  },
+  "title": "aca2af474da6"
+ },
+ "7": {
+  "acts": {
+   "7.1": "222e37754da3",
+   "7.2": "9b2d117ceff5",
+   "7.3": "6778f5f44499",
+   "7.4": "b2fbfafc080f",
+   "7.5": "0af7121b8c54"
+  },
+  "boxes": {
+   "0": "b4a7d0dbf93f",
+   "2": "ecdda27c0e7d",
+   "5": "3dd98831bea4"
+  },
+  "cards": {
+   "Crossover Error Rate – CER": "996e97ea49f1",
+   "Implicit Deny": "eb0c52229c51",
+   "Multi-Factor Authentication – MFA": "a5285e0ac178",
+   "Orphaned Account": "df65b42c7dc4",
+   "Passkey": "e3c855c0ab13",
+   "RBAC": "c9884d276442",
+   "Separation of Duties": "34ef8340198c",
+   "Single Sign-On – SSO": "c9f6d514c292"
+  },
+  "case": "3e469bb45763",
+  "fill": [
+   "68cec488a3bb",
+   "268232876f6a",
+   "25662e2e40d4",
+   "c6afa9928fda",
+   "846c07e124d2"
+  ],
+  "mcq": [
+   "5c82ed423be0",
+   "4474f51e1865",
+   "c263ca4dc934",
+   "c615eeaf92c6",
+   "840cd1f8be58",
+   "ee13c71ac0f3",
+   "266d3caed0bf",
+   "45b2f566cb80"
+  ],
+  "opening": "7f58932cd276",
+  "outcomes": [
+   "73b6d03bbdee",
+   "0e1587acb569",
+   "0416b34aa2e0",
+   "12c5e85aad28",
+   "6abeb1f7dbe4",
+   "103e6be3a20d"
+  ],
+  "sections": {
+   "7.1": "747d1a0005c2",
+   "7.2": "407b4385a08c",
+   "7.3": "453d445de666",
+   "7.4": "02e3b01f3bb9",
+   "7.5": "5e98e4e48337",
+   "7.6": "6837dfcc14dc",
+   "7.7": "88068612b2c6"
+  },
+  "title": "41bd0fe61159"
+ },
+ "8": {
+  "acts": {
+   "8.1": "17b700439ccc",
+   "8.2": "712c6bd68ad2",
+   "8.3": "3ba7d25c1237",
+   "8.4": "8bb7b94febca",
+   "8.5": "81001a7a87ed"
+  },
+  "boxes": {
+   "1": "4be8d36294e3",
+   "2": "fc6d428d743f",
+   "3": "17ef89ae6c8e"
+  },
+  "cards": {
+   "Broken Object Level Authorization (BOLA)": "35f760f46e19",
+   "CSRF": "fb29426fd99a",
+   "Cross-Site Scripting": "b3092b6bb647",
+   "Parameterised Query": "8dceff83510d",
+   "SQL Injection": "b36fbe620742",
+   "Software Bill of Materials (SBOM)": "948978f76a67",
+   "Software Composition Analysis (SCA)": "abc4b03ae73f",
+   "Virtual Patching": "7124e2a631c5"
+  },
+  "case": "c029a5d247c2",
+  "fill": [
+   "8b13b1ccb85c",
+   "c8ec4afc8cbf",
+   "fd7a5c1bd08d",
+   "9cc4f1028995",
+   "c18a78eda05e"
+  ],
+  "mcq": [
+   "54f6cc7f258a",
+   "4758a7d54bc4",
+   "80d416e0f801",
+   "dc8b9efe93a0",
+   "b840c7a3d6c9",
+   "0cc6c72ca048",
+   "e9e1e0855f50",
+   "3b40c90297d5"
+  ],
+  "opening": "1b5a5234f6e1",
+  "outcomes": [
+   "045c438ffbe7",
+   "b2058d50354c",
+   "f168655f164a",
+   "62c93ba5c2ef",
+   "8d4216a22271",
+   "a7739797ac38"
+  ],
+  "sections": {
+   "8.1": "87e9aef37e39",
+   "8.2": "dc86a116f0b7",
+   "8.3": "8bd210909a91",
+   "8.4": "c86f4ea4ba1e",
+   "8.5": "f5226febade8",
+   "8.6": "92fd8964b4d8",
+   "8.7": "08f40fd4b059",
+   "8.8": "094c9b27f6cd"
+  },
+  "title": "c1c1ac09db65"
+ },
+ "9": {
+  "acts": {
+   "9.1": "79411b092832",
+   "9.2": "b817d86c1b81",
+   "9.3": "534d65b563bd",
+   "9.4": "575d9af5db2d",
+   "9.5": "0a5a850670c7",
+   "9.6": "209575483c79"
+  },
+  "boxes": {
+   "14": "4b3c2922352c",
+   "5": "a2ac6819aa12",
+   "7": "5feef27ce05b"
+  },
+  "cards": {
+   "Clear / Purge / Destroy": "eff8a55cdd85",
+   "Configuration Drift": "e56b12f3c185",
+   "Dwell Time": "ae804e920c99",
+   "Exploit Prediction Scoring System (EPSS)": "d50ae387f4d5",
+   "Known Exploited Vulnerabilities (KEV)": "34db845a1619",
+   "Red / Blue / Purple Team": "de86fc0cf4f4",
+   "Security Information and Event Management (SIEM)": "2d5e950f88d8",
+   "Security Operations Centre (SOC)": "8faacd06c7b6"
+  },
+  "case": "8f47ee7bc951",
+  "fill": [
+   "32b9595f99fe",
+   "21ec174d4533",
+   "59cf4689f744",
+   "87e5b279a66f",
+   "2d1343fe25c1"
+  ],
+  "mcq": [
+   "419a1330a015",
+   "c3d257b60c4c",
+   "e19a56935678",
+   "a96df9b5a83a",
+   "75ca5527f6ed",
+   "03f205c72896",
+   "dfe70aced074",
+   "84c338da5531"
+  ],
+  "opening": "b8df4ffa9084",
+  "outcomes": [
+   "88883ee9d4b8",
+   "4c1bc7b0dee4",
+   "a00f2ed232ad",
+   "a61f9202664a",
+   "04993dec3c43",
+   "98bbe08a6abc"
+  ],
+  "sections": {
+   "9.1": "72129a8689de",
+   "9.2": "3323fb47064d",
+   "9.3": "bd7008cc3d41",
+   "9.4": "f27076057480",
+   "9.5": "5df653bcfa15",
+   "9.6": "0e50992f4cfd",
+   "9.7": "d1827dedfa93",
+   "9.8": "5736d2154ef6",
+   "9.9": "458b0be272e3"
+  },
+  "title": "8b5359a150e8"
+ }
+}

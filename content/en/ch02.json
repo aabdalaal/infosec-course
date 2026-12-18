@@ -1,0 +1,100 @@
+{
+ "n": 2, "part": 1, "icon": "📱", "bg": "#E2F1F0",
+ "short_ar": "التقنيات الناشئة", "short_en": "Emerging Technologies",
+ "title_en": "Emerging Technologies and the Expanding Attack Surface",
+ "desc_ar": "الأجهزة المحمولة وإنترنت الأشياء والتكنولوجيا التشغيلية، والحوسبة السحابية ونموذج المسؤولية المشتركة، والذكاء الاصطناعي.",
+ "desc_en": "Mobile devices, the Internet of Things and operational technology, cloud computing and the shared responsibility model, and artificial intelligence.",
+ "outcomes_en": [
+  "Explain how the shift to a hyperconnected world has widened the attack surface for individuals and organisations.",
+  "Compare mobile device ownership models, and choose suitable endpoint security controls for each.",
+  "Analyse the security challenges of IoT devices and industrial control systems, and explain why security priorities differ in operational technology.",
+  "Apply the shared responsibility model to the cloud service models, and identify the controls that fall to the customer organisation.",
+  "Classify AI risks by its role: a tool for the defender, a tool for the attacker, and a target of attack.",
+  "Propose governance measures for emerging technologies that respect privacy and legal requirements in an organisation they know."
+ ],
+ "opening_title_en": "A firewall that opened the way",
+ "opening_en": [
+  "On 29 July 2019 the US bank Capital One announced that an outsider had obtained the data of about 100 million people in the United States and about 6 million in Canada, mostly from credit card applications submitted between 2005 and early 2019. No one broke into the bank's data centre: the data sat in a public cloud environment the bank rented, and it was copied out on 22 and 23 March 2019. According to the US Department of Justice, access was gained through a misconfigured web application firewall (WAF), which exposed the data.",
+  "The operation needed no unknown vulnerability and no deceived employee. According to the indictment, the flaw lay in a firewall running on servers the customer rented from the cloud provider, that is, in a part whose configuration is the customer's job, not the provider's. Nor did the bank detect the incident with its own tools: on 17 July someone who had seen the intruder's post on GitHub alerted it.",
+  "This chapter asks the question the incident raises: when our assets move to the cloud, to mobile devices, to IoT devices and to AI tools, where does the new attack surface lie, and who is responsible for protecting each part of it? We return to the incident in detail in the case study at the end of the chapter."
+ ],
+ "sections_en": {
+  "2.1": ["From connected computers to a hyperconnected world", "Every new wave of connectivity moves onto the Internet an activity that used to be outside it, adding new assets to the attack surface; benefit and risk grow together."],
+  "2.2": ["Mobile devices and “Bring Your Own Device”", "When employees carry the office in their pocket, the network boundary moves to the device itself; the organisation protects its data where it is, not where the network used to be."],
+  "2.3": ["The Internet of Things", "A cheap device with a default password can become a soldier in an army of compromised devices; IoT security starts at the factory, not with the user."],
+  "2.4": ["Industrial control systems and critical infrastructure", "In a factory, a power station or a hospital, impact is measured not only in stolen data but in a machine that stops or a person who is harmed; that is why availability and safety come before confidentiality there."],
+  "2.5": ["Cloud computing", "The cloud hands the running of hardware to the provider, but not accountability: data, identities and configuration stay with the customer, and most cloud incidents come from that part."],
+  "2.6": ["Artificial intelligence and security", "AI is a tool in the hands of defender and attacker alike, and a target in its own right; a system that accepts instructions in human language accepts them from the attacker too."],
+  "2.7": ["Shared challenges: privacy and the law", "Technology always outpaces the law; as long as the law has not settled “whose data is it?” and “who answers for the harm?”, responsibility stays with the organisation that collected the data and designed the system."]
+ },
+ "boxes": [
+  {"i": 0, "title_en": "No active scanning of a live operational network", "text_en": "An operating industrial or medical network is never probed with active scanning tools without prior coordination with the operations engineers: a packet an old controller did not expect may halt it, and with it a production line or a device connected to a patient. That is why Activity 2.2 runs on an isolated network."},
+  {"i": 1, "title_en": "Instructions and data in one channel", "text_en": "The cure for SQL injection is well known: separate user input from database commands (Chapter 8). A language model, however, receives instructions and content as a single text, so there is no separator to build on. We therefore limit what the model can do if it is fooled, rather than relying on filtering its input."},
+  {"i": 2, "title_en": "“Anonymous” data can reveal its owners", "text_en": "Organisations remove names from data before sharing it, believing it has become anonymous. Yet in 2000 Latanya Sweeney estimated that about 87% of the US population could be singled out by ZIP code, sex and date of birth alone, and a later study using 2000 census data put it at about 63%. De-identification does not prevent re-identification when the data is linked with other sources."}
+ ],
+ "acts_en": {
+  "2.1": "Check your phone's settings: does the screen have a strong lock code? Is encryption enabled? Are remote locate and wipe enabled? Then write a one-page BYOD policy for a dental clinic, setting out what a dentist's phone must meet before it can be used to view the appointment schedule.",
+  "2.2": "On the isolated lab network, use Nmap to scan the open ports of a cheap IoT device, such as a smart plug or a camera. Then search its manual and the manufacturer's website for the default password, the vulnerability disclosure route and the security support period, and compare what you find with the three requirements of the UK PSTI Act.",
+  "2.3": "In the lab, run a storage server compatible with the Amazon S3 API, such as MinIO, create a public bucket holding a test file, and confirm it opens without authentication. Then close public access, create a user with read-only permission, and record, for each step, which party would be responsible if the bucket were in a public cloud.",
+  "2.4": "In the lab, run a small local language model with a tool such as Ollama, ask it to summarise a document in which you have hidden a rogue instruction, and observe whether it follows it. Then write five clauses of a generative-AI acceptable use policy for your college, each tied to a data classification level."
+ },
+ "cards": [
+  {"en": "Bring Your Own Device (BYOD)", "def_en": "A policy that lets employees use their personal devices for work."},
+  {"en": "Mobile Device Management (MDM)", "def_en": "A platform that enrols devices and enforces security policies on them."},
+  {"en": "Botnet", "def_en": "Infected devices that an attacker directs remotely through a command-and-control server."},
+  {"en": "Operational Technology (OT)", "def_en": "Hardware and software that monitor and directly control physical processes."},
+  {"en": "Shared Responsibility Model", "def_en": "The division of security duties between the cloud provider and the customer according to the service model."},
+  {"en": "Misconfiguration", "def_en": "Wrong settings in a system or service that open a vulnerability."},
+  {"en": "Prompt Injection", "def_en": "Malicious instructions, direct or hidden in content the model reads, that change its behaviour."},
+  {"en": "Data Poisoning", "def_en": "Slipping malicious samples into training data to corrupt a model's behaviour."}
+ ],
+ "mcq_en": [
+  {"q": "What is meant by hyperconnectivity?", "o": ["The high speed of 5G networks.", "Individuals, devices and organisations staying connected at all times through multiple channels and devices.", "Linking two local networks with a wireless bridge.", "An organisation subscribing to more than one Internet provider."], "why": "Hyperconnectivity is a state of permanent connection through many channels and devices, not the speed of a particular network."},
+  {"q": "A company buys phones for its staff, and each employee chooses a phone from a list approved by the IT department. Which model does it apply?", "o": ["BYOD", "CYOD", "COBO", "MDM"], "why": "In CYOD the organisation owns the device and the employee chooses it from an approved list; in COBO the device is used for work only, and MDM is a management platform, not an ownership model."},
+  {"q": "An employee who used a personal phone for work under BYOD has left the organisation. What is the most appropriate action for the phone?", "o": ["Fully wipe the phone remotely.", "Selectively wipe the work profile only.", "Confiscate the phone until the investigation ends.", "Nothing, since the phone is the employee's property."], "why": "A selective wipe removes the work data while respecting the employee's ownership of the device and personal data."},
+  {"q": "Which vulnerability did IoT botnets such as Mirai exploit most widely?", "o": ["Zero-day vulnerabilities in server systems.", "Default passwords that were never changed.", "Weak encryption on home Wi-Fi networks.", "Phishing emails aimed at users."], "why": "These botnets scan the Internet and try the default passwords published in device manuals."},
+  {"q": "Which ordering of priorities suits the control system of a water treatment plant?", "o": ["Confidentiality first, then integrity, then availability.", "Availability and safety first.", "Confidentiality alone.", "Privacy first."], "why": "A stoppage or error at the plant threatens people's health, so availability and safety come before confidentiality."},
+  {"q": "A university uses a learning management system delivered as software as a service (SaaS). Who is responsible for setting access permissions to the courses?", "o": ["The provider alone.", "The university.", "The Internet service provider.", "The students."], "why": "In SaaS the provider runs the application, but its settings and user permissions remain with the customer."},
+  {"q": "An employee asked an AI assistant to summarise a web page, and the assistant found hidden text there ordering it to send the chat history to an external address. What is this attack called?", "o": ["Data poisoning", "Model theft", "Prompt injection", "Deepfakes"], "why": "Malicious instructions hidden in content the model reads; poisoning, by contrast, happens in the training data."},
+  {"q": "Which tool sits between an organisation's users and its cloud services, revealing services used without management's knowledge and enforcing data protection policies?", "o": ["CCM", "CASB", "MDM", "PLC"], "why": "CCM is a framework for assessing controls, MDM manages mobile devices, and a PLC is an industrial controller."}
+ ],
+ "fill_en": [
+  {"q": "The model that divides security duties between the cloud provider and the customer according to the service model is called the ______.", "a": "Shared Responsibility Model"},
+  {"q": "A set of infected devices that an attacker directs remotely through a command-and-control server is called a ______.", "a": "Botnet"},
+  {"q": "Hardware and software that monitor and directly control physical processes are called ______.", "a": "Operational Technology"},
+  {"q": "Slipping malicious samples into a model's training data to plant a backdoor or a bias is called ______.", "a": "Data Poisoning"},
+  {"q": "Deleting only the work profile from the phone of an employee who works under BYOD is called ______.", "a": "Selective Wipe"}
+ ],
+ "case": {
+  "teaser_ar": "اختراق Capital One عام 2019 بسبب سوء تهيئة في بيئة سحابية.",
+  "teaser_en": "The 2019 Capital One breach, caused by a misconfiguration in a cloud environment."
+ },
+ "labs": [
+  {"type": "sim", "ids": ["cloud"]},
+  {"type": "sort", "id": "shared",
+   "title_ar": "على المزوّد أم على العميل؟", "title_en": "Provider or customer?",
+   "intro_ar": "طبّق نموذج المسؤولية المشتركة: من المسؤول عن كل مهمة في نموذج الخدمة المذكور؟", "intro_en": "Apply the shared responsibility model: who is responsible for each task in the stated service model?",
+   "cats": [{"k": "P", "ar": "المزوّد", "en": "Provider"}, {"k": "C", "ar": "العميل", "en": "Customer"}],
+   "items": [
+    {"k": "P", "ar": "الأمن المادي لمركز البيانات (في كل النماذج)", "en": "Physical security of the data centre (all models)", "why_ar": "العتاد والمباني على المزوّد دائماً.", "why_en": "Hardware and buildings always belong to the provider."},
+    {"k": "C", "ar": "ترقيع نظام تشغيل الآلة الافتراضية (IaaS)", "en": "Patching the virtual machine's operating system (IaaS)", "why_ar": "في IaaS يدير العميل ما فوق المحاكاة الافتراضية، ومنه نظام التشغيل.", "why_en": "In IaaS the customer runs everything above virtualisation, including the operating system."},
+    {"k": "P", "ar": "ترقيع نظام التشغيل الذي تعمل عليه المنصة (PaaS)", "en": "Patching the operating system under the platform (PaaS)", "why_ar": "في PaaS يدير المزوّد نظام التشغيل وبيئة التشغيل.", "why_en": "In PaaS the provider manages the operating system and runtime."},
+    {"k": "C", "ar": "صلاحيات المستخدمين في نظام إدارة تعلّم يُقدَّم خدمةً (SaaS)", "en": "User permissions in a learning management system delivered as SaaS", "why_ar": "الإعدادات والهويات تبقى على العميل حتى في SaaS.", "why_en": "Settings and identities stay with the customer even in SaaS."},
+    {"k": "C", "ar": "سياسة الوصول إلى مجلّد تخزين في سحابة عامة", "en": "The access policy of a storage bucket in a public cloud", "why_ar": "التهيئة على العميل، ومنها جاءت حادثة Capital One.", "why_en": "Configuration is the customer's job, and that is where the Capital One incident came from."},
+    {"k": "P", "ar": "أمن برنامج المحاكاة الافتراضية (Hypervisor)", "en": "Security of the hypervisor", "why_ar": "طبقة المحاكاة الافتراضية من بنية المزوّد التحتية.", "why_en": "The virtualisation layer is part of the provider's infrastructure."},
+    {"k": "C", "ar": "تصنيف البيانات وتقرير ما يُشفَّر منها", "en": "Classifying data and deciding what to encrypt", "why_ar": "البيانات ومساءلتها لا تنتقل إلى المزوّد في أي نموذج.", "why_en": "Data and accountability for it never move to the provider, in any model."}
+   ]},
+  {"type": "sort", "id": "ai",
+   "title_ar": "أداة للمدافع أم للمهاجم أم هدف؟", "title_en": "Defender's tool, attacker's tool, or target?",
+   "intro_ar": "صنّف كل حالة بحسب دور الذكاء الاصطناعي فيها.", "intro_en": "Classify each case by the role AI plays in it.",
+   "cats": [{"k": "D", "ar": "أداة للمدافع", "en": "Defender's tool"}, {"k": "A", "ar": "أداة للمهاجم", "en": "Attacker's tool"}, {"k": "T", "ar": "هدف للهجوم", "en": "Target of attack"}],
+   "items": [
+    {"k": "D", "ar": "نموذج يرصد السلوك الشاذ في سجلات الدخول ويرتّب التنبيهات", "en": "A model that spots anomalous behaviour in sign-in logs and ranks alerts", "why_ar": "يسرّع الكشف ويخفّف عبء المحلّلين.", "why_en": "It speeds up detection and lightens the analysts' load."},
+    {"k": "A", "ar": "رسائل تصيّد مكتوبة آلياً بلغة سليمة تناسب كل ضحية", "en": "Phishing emails written automatically in fluent language tailored to each victim", "why_ar": "التصيّد المؤتمت يزيل علامات الرسائل الركيكة.", "why_en": "Automated phishing removes the tell-tale signs of clumsy emails."},
+    {"k": "A", "ar": "مكالمة بصوت مفبرك للمدير المالي تطلب تحويلاً عاجلاً", "en": "A call in the faked voice of the finance director asking for an urgent transfer", "why_ar": "الوسائط المفبركة أداة احتيال؛ والتدبير التحقق بقناة ثانية.", "why_en": "Deepfakes are a fraud tool; the control is verification through a second channel."},
+    {"k": "T", "ar": "نص مخفي في صفحة ويب يأمر المساعد الذكي بإرسال سجلّ المحادثة", "en": "Hidden text on a web page ordering an AI assistant to send the chat history", "why_ar": "حقن المطالبات يستهدف النموذج نفسه.", "why_en": "Prompt injection targets the model itself."},
+    {"k": "T", "ar": "دسّ عيّنات خبيثة في بيانات تدريب نموذج كشف الاحتيال", "en": "Slipping malicious samples into the training data of a fraud-detection model", "why_ar": "تسميم البيانات يفسد سلوك النموذج من داخله.", "why_en": "Data poisoning corrupts the model's behaviour from within."},
+    {"k": "T", "ar": "استنساخ نموذج تجاري بآلاف الاستعلامات المنظّمة", "en": "Cloning a commercial model through thousands of systematic queries", "why_ar": "سرقة النماذج تستهدف ملكية فكرية ثمينة.", "why_en": "Model theft targets valuable intellectual property."}
+   ]}
+ ]
+}

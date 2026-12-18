@@ -1,0 +1,102 @@
+{
+ "n": 11, "part": 3, "icon": "📜", "bg": "#E2F1F0",
+ "short_ar": "المعايير والقوانين", "short_en": "Standards and Law",
+ "title_en": "Standards, Law and Professional Ethics",
+ "desc_ar": "الحوكمة والامتثال، ومنظمات المعايير، وISO/IEC 27001 و27002 وNIST CSF 2.0 وPCI DSS وSOC 2، وحماية البيانات، والقانون المقارن، والأخلاقيات المهنية.",
+ "desc_en": "Governance and compliance, standards bodies, ISO/IEC 27001 and 27002, NIST CSF 2.0, PCI DSS and SOC 2, data protection, comparative law, and professional ethics.",
+ "outcomes_en": [
+  "Define governance, risk and compliance, distinguish regulatory from organisational compliance, and estimate the cost of non-compliance with examples of real fines.",
+  "Compare the major standards bodies and their types of documents, and explain how an international standard is prepared until it is adopted.",
+  "Choose a suitable framework or standard for a given organisation from ISO/IEC 27001, NIST CSF 2.0, the CIS Controls, PCI DSS, SOC 2 reports and ISO/IEC 42001, and justify the choice.",
+  "Apply data protection principles and data subjects' rights to an information system, and decide when a data protection impact assessment is required.",
+  "Compare the legal frameworks of the European Union, the United Kingdom, the Arab countries and the United States, and determine which law governs a given case, including cross-border data transfers.",
+  "Analyse an ethical dilemma in security work using professional codes of conduct, and apply the rules of responsible vulnerability disclosure."
+ ],
+ "opening_title_en": "A personality quiz that takes only minutes",
+ "opening_en": [
+  "In the summer of 2014 the psychology researcher Aleksandr Kogan published an app on Facebook called “thisisyourdigitallife”: a short personality quiz that paid respondents a small sum. Users had to sign in with their Facebook account to start the quiz. About 270,000 people took it, most of them in the United States.",
+  "But the app did not collect only their answers. The platform's programming interface at the time allowed any app to read the data of the user's friends too: their liked pages, their cities and their birthdays. The friends were not asked and did not know. The number grew from hundreds of thousands to tens of millions: Facebook later estimated that the data of up to 87 million users was transferred this way, about a million of them in the United Kingdom. Kogan then handed the data to a political consultancy called Cambridge Analytica, which built psychological profiles of voters from it for targeting political advertising.",
+  "Facebook learned of this in December 2015, asked for the data to be deleted, and settled for a written assurance that it had been. It did not verify, and it did not inform users. On 17 March 2018 The Observer and The New York Times published the testimony of a former employee of the consultancy, and the story broke. Facebook lost tens of billions in market value within days, its founder appeared before Congress, and Cambridge Analytica closed two months later.",
+  "No one breached a server and no password was cracked: every step was allowed, or tolerated, by the platform's rules. Even so, regulators on three continents imposed fines and settlements totalling billions of dollars. That is what this chapter asks: what makes the use of data legitimate? Which law governs the data of a person in one country, processed by a company in a second and stored in a third? And who is responsible when every part of the work is “allowed” but the result is harmful? We return to the case in detail in the case study at the end of the chapter."
+ ],
+ "sections_en": {
+  "11.1": ["Governance and compliance", "Security is a management decision before it is a technical one. Governance sets who decides and within what limits, risk management sets what deserves protection first, and compliance proves to others that the organisation meets what is required of it."],
+  "11.2": ["Standards bodies", "A standard is a written agreement on one way of doing something, and its value lies in many parties agreeing to it: the network works only if every device speaks the same protocol, and the auditor can judge only if everyone is measured with the same ruler."],
+  "11.3": ["The main frameworks and standards", "No single framework suits every organisation. Some are certified against, some are a common language for describing security, some are a priority list, and some are a contractual requirement. A mature organisation chooses what it needs, then maps the frameworks to one another so it never implements the same control twice."],
+  "11.4": ["Data protection and privacy", "Security asks: is the data protected? Privacy asks before that: were we entitled to collect it at all, for what purpose and for how long? Data can be encrypted with the strongest algorithms and still have been collected unlawfully."],
+  "11.5": ["Comparative law", "Data crosses borders in a fraction of a second; laws do not. An organisation serving students from several countries is subject to more than one law at once, and must know which applies, when, and with what deadlines."],
+  "11.6": ["Professional ethics", "The law sets the minimum; ethics sets what lies above it. Whoever holds administrator privileges can do much that no system prevents and no log reveals, and only professional conscience holds them back."]
+ },
+ "boxes": [
+  {"i": 0, "title_en": "Compliance is not security, and security is not compliance", "text_en": "An organisation may pass a PCI DSS audit in March and be breached in May. Compliance is a snapshot at one moment, measuring the minimum agreed by the standard's authors, whereas security is a changing state facing an attacker who does not read checklists. Conversely, an organisation may genuinely be secure yet unable to prove it to a client or a regulator, and so lose the contract or be fined. A mature organisation builds its security on its risks, then uses compliance to prove it, not the other way round."},
+  {"i": 5, "title_en": "Data that is never collected is never stolen", "text_en": "Before asking “how do we protect this data?”, ask “do we need it at all?”. Every extra field in a form is a permanent burden: it needs secure storage, it falls within access requests, and it increases the impact of any breach. Data minimisation is the cheapest security control in this book."},
+  {"i": 6, "title_en": "The law follows people, not servers", "text_en": "Many assume the applicable law is that of the country where the server sits. But the European regulation, the Saudi law and the Egyptian law all reach whoever processes, from abroad, the data of people on their territory. An online shop in Amman, with a server in Frankfurt, selling to customers in Riyadh, Cairo and Berlin is subject to at least four laws."}
+ ],
+ "acts_en": {
+  "11.1": "The lab page describes a fictional college that processes admission applications, accepts fees by card, hosts its email in the cloud and has students from the European Union. (1) Extract at least eight obligations from the laws, contracts and standards presented in this chapter. (2) Fill in a line for each obligation in the obligations register, with its five columns. (3) Classify each obligation as legal, contractual or voluntary, and identify the line that owns it in the three lines model.",
+  "11.2": "The lab page links three official pages: the ISO/IEC 27001 page on the ISO website, the RFC 8446 page on the RFC Editor website, and the FIPS 203 page on the NIST website. (1) From each page extract the issuing body, the publication date, the status (published, under review or withdrawn) and the document type. (2) On the RFC 8446 page, identify the documents it obsoletes or updates. (3) Write in two lines which of the three documents is binding on a UK organisation selling a cloud service, and why.",
+  "11.3": "The lab page lists twelve controls from ISO/IEC 27002:2022 with their attributes. (1) Map each control to a NIST CSF 2.0 function using the “cybersecurity concepts” attribute. (2) For three of them, identify the corresponding safeguard in CIS Controls 8.1 and the corresponding PCI DSS requirement. (3) Recommend which framework a small college that accepts fees by card should start with, and justify it in a paragraph.",
+  "11.4": "A fictional college wants a fingerprint system for recording student attendance in lecture halls, and the lab page holds a blank impact assessment template. (1) Describe the processing: what data, who can access it, where it is stored and for how long. (2) Assess necessity and proportionality, and name two less intrusive alternatives. (3) Name three risks to students and a control for each. (4) Write your recommendation, proceed, proceed with conditions, or do not proceed, and justify it.",
+  "11.5": "The lab page describes a training online shop registered in Jordan, hosting its site in Ireland, selling to customers in Saudi Arabia, Egypt, the United Kingdom and California, and accepting cards. (1) Build a matrix of the applicable laws and standards, with the reason each applies. (2) Identify the shortest notification deadline the response plan must be built on. (3) Propose a lawful transfer mechanism for Egyptian customers' data to the server in Ireland.",
+  "11.6": "The lab page presents four short cases: a student who found a link in the registration portal that reveals other students' data by changing a number in the page address; an IT support employee asked to recover a colleague's deleted emails; a researcher who has had no reply from a manufacturer after a hundred days; and a security manager asked to delete old logs before an audit. For each case: (1) name the conflicting duties. (2) Identify the applicable clause of RFC 1087 and of the BCS, ISC2 or ACM code. (3) Propose the right course of action and who should be involved."
+ },
+ "cards": [
+  {"en": "Three Lines Model", "def_en": "Allocating management, oversight and independent audit roles within the organisation."},
+  {"en": "Statement of Applicability (SoA)", "def_en": "A document showing which Annex A controls are applied and which are excluded, and why."},
+  {"en": "Controller", "def_en": "The party that determines the purposes and means of processing."},
+  {"en": "Processor", "def_en": "The party that processes data on the controller's behalf."},
+  {"en": "Pseudonymisation", "def_en": "Replacing identifiers with codes that can be linked back to the person with information kept separately."},
+  {"en": "Data Protection Impact Assessment (DPIA)", "def_en": "A prior assessment of the risks of high-risk processing and the measures to treat them."},
+  {"en": "Adequacy Decision", "def_en": "A decision that a third country provides equivalent protection for data transferred to it."},
+  {"en": "Coordinated Vulnerability Disclosure (CVD)", "def_en": "Reporting a vulnerability to the party responsible and giving it time to fix it before publication."}
+ ],
+ "mcq_en": [
+  {"q": "In the three lines model, to which line does internal audit at a university belong?", "o": ["The first line.", "The second line.", "The third line.", "It is not part of the model, because it is an external body."], "why": "Internal audit provides independent assurance to the governing body, which is the role of the third line (Section 11.1)."},
+  {"q": "How many controls does ISO/IEC 27002:2022 contain, and in how many themes?", "o": ["114 controls in 14 domains.", "93 controls in 4 themes.", "93 controls in 14 domains.", "153 controls in 18 themes."], "why": "The 2022 edition reduced the controls from 114 in 14 domains to 93 in four themes: organisational, people, physical and technological (Section 11.3)."},
+  {"q": "Which NIST CSF function was added in version 2.0?", "o": ["Identify.", "Govern.", "Recover.", "Detect."], "why": "Version 2.0 added the Govern function to the previous five functions (Sections 11.1 and 11.3)."},
+  {"q": "A bank asked a cloud service provider for evidence that its controls actually operated throughout the past year. Which report is appropriate?", "o": ["SOC 1 Type I.", "SOC 2 Type I.", "SOC 2 Type II.", "SOC 3."], "why": "Type II tests the effectiveness of controls over a period, Type I describes their design at a single date, SOC 1 is for financial reporting, and SOC 3 is a general summary (Section 11.3)."},
+  {"q": "A university in Amman offers an online course in which students living in Germany enrol. Is it subject to the GDPR when processing their data?", "o": ["No, because the university is not in the European Union.", "No, because its servers are in Jordan.", "Yes, because it offers a service to people located in the Union.", "Yes, but only if the students hold German citizenship."], "why": "The test in Article 3 is where the person is, not their nationality or where the server is (Section 11.5)."},
+  {"q": "A student logged in to the grades system with a classmate's password to view the classmate's grades, and changed nothing. What is the most accurate description under UK law?", "o": ["No offence, because nothing was changed.", "An offence under section 1 of the Computer Misuse Act.", "An offence under section 3 of the same Act.", "A breach of university policy only."], "why": "Section 1 criminalises unauthorised access even if nothing is changed; section 3 covers acts that impair a computer's operation (Section 11.5)."},
+  {"q": "A European company wants to transfer its employees' data to a US provider that has joined a framework adopted in July 2023. What is this framework?", "o": ["Safe Harbor.", "Privacy Shield.", "The EU–US Data Privacy Framework.", "The Budapest Convention."], "why": "The court struck down Safe Harbor in 2015 and Privacy Shield in 2020, and the Data Privacy Framework was adopted in July 2023 (Section 11.5)."},
+  {"q": "Which canon comes first in the order of the ISC2 canons?", "o": ["Provide diligent and competent service to principals.", "Protect society, the common good, necessary public trust and confidence, and the infrastructure.", "Advance and protect the profession.", "Act honourably, honestly, justly, responsibly and legally."], "why": "The canons are listed in order of priority, and protecting society comes first (Section 11.6)."}
+ ],
+ "fill_en": [
+  {"q": "The document that lists the Annex A controls and shows which were applied, which were excluded and why is called the ______.", "a": "Statement of Applicability"},
+  {"q": "Replacing direct identifiers with codes that can still be linked to the person using additional information kept separately is called ______.", "a": "Pseudonymisation"},
+  {"q": "Under the General Data Protection Regulation, the deadline for notifying the supervisory authority of a personal data breach is ______ hours from becoming aware of it.", "a": "72",
+   "opts": [{"ar": "24", "en": "24"}, {"ar": "48", "en": "48"}, {"ar": "72", "en": "72", "ok": true}, {"ar": "96", "en": "96"}]},
+  {"q": "The European Commission's decision that a third country provides essentially equivalent protection is called an ______.", "a": "Adequacy Decision"},
+  {"q": "The file defined by RFC 9116, in which a website publishes its vulnerability reporting address, is ______.", "a": "security.txt"}
+ ],
+ "case": {
+  "teaser_ar": "قضية Cambridge Analytica وFacebook التي كُشفت عام 2018.",
+  "teaser_en": "The Cambridge Analytica and Facebook case, revealed in 2018."
+ },
+ "labs": [
+  {"type": "sort", "id": "iso27002",
+   "title_ar": "في أيّ محور من ISO/IEC 27002:2022؟", "title_en": "Which ISO/IEC 27002:2022 theme?",
+   "intro_ar": "ضع كل ضابط في محوره من المحاور الأربعة.", "intro_en": "Place each control in one of the four themes.",
+   "cats": [{"k": "O", "ar": "تنظيمية (5)", "en": "Organisational (5)"}, {"k": "P", "ar": "الأشخاص (6)", "en": "People (6)"}, {"k": "Y", "ar": "مادية (7)", "en": "Physical (7)"}, {"k": "T", "ar": "تقنية (8)", "en": "Technological (8)"}],
+   "items": [
+    {"k": "O", "ar": "سياسات أمن المعلومات", "en": "Policies for information security", "why_ar": "الضابط 5.1.", "why_en": "Control 5.1."},
+    {"k": "O", "ar": "معلومات التهديدات", "en": "Threat intelligence", "why_ar": "الضابط 5.7، من الضوابط الجديدة في إصدار 2022.", "why_en": "Control 5.7, one of the new controls in the 2022 edition."},
+    {"k": "P", "ar": "التحرّي عن الخلفيات قبل التوظيف", "en": "Screening before employment", "why_ar": "الضابط 6.1.", "why_en": "Control 6.1."},
+    {"k": "P", "ar": "التوعية والتعليم والتدريب في أمن المعلومات", "en": "Information security awareness, education and training", "why_ar": "الضابط 6.3.", "why_en": "Control 6.3."},
+    {"k": "Y", "ar": "ضبط الدخول المادي إلى المباني", "en": "Physical entry controls", "why_ar": "الضابط 7.2.", "why_en": "Control 7.2."},
+    {"k": "Y", "ar": "المكتب النظيف والشاشة النظيفة", "en": "Clear desk and clear screen", "why_ar": "الضابط 7.7.", "why_en": "Control 7.7."},
+    {"k": "T", "ar": "المصادقة الآمنة", "en": "Secure authentication", "why_ar": "الضابط 8.5.", "why_en": "Control 8.5."},
+    {"k": "T", "ar": "مزامنة الساعات", "en": "Clock synchronisation", "why_ar": "الضابط 8.17 (القسم 9.4).", "why_en": "Control 8.17 (Section 9.4)."}
+   ]},
+  {"type": "sort", "id": "law",
+   "title_ar": "أيّ قانون يحكم الحالة؟", "title_en": "Which law governs the case?",
+   "intro_ar": "حدّد القانون الأوضح انطباقاً على كل حالة.", "intro_en": "Identify the law that most clearly applies to each case.",
+   "cats": [{"k": "GDPR", "ar": "اللائحة الأوروبية GDPR", "en": "EU GDPR"}, {"k": "CMA", "ar": "قانون إساءة استخدام الحاسوب 1990", "en": "Computer Misuse Act 1990"}, {"k": "PDPL", "ar": "نظام حماية البيانات الشخصية السعودي", "en": "Saudi PDPL"}, {"k": "HIPAA", "ar": "HIPAA الأمريكي", "en": "US HIPAA"}, {"k": "CCPA", "ar": "CCPA في كاليفورنيا", "en": "California CCPA"}],
+   "items": [
+    {"k": "GDPR", "ar": "جامعة في عمّان تعالج بيانات طلبة مقيمين في ألمانيا يدرسون عن بُعد", "en": "A university in Amman processing the data of students living in Germany who study online", "why_ar": "المعيار مكان الشخص لا مكان الخادم (المادة 3).", "why_en": "The test is where the person is, not the server (Article 3)."},
+    {"k": "CMA", "ar": "طالب في لندن يدخل نظام الدرجات بكلمة مرور زميله", "en": "A student in London logs in to the grades system with a classmate's password", "why_ar": "وصول غير مخوَّل، جريمة بالمادة 1.", "why_en": "Unauthorised access, an offence under section 1."},
+    {"k": "PDPL", "ar": "شركة سعودية تجمع بيانات عملائها في الرياض", "en": "A Saudi company collecting its customers' data in Riyadh", "why_ar": "نظام حماية البيانات الشخصية السعودي.", "why_en": "Saudi Arabia's Personal Data Protection Law."},
+    {"k": "HIPAA", "ar": "مستشفى أمريكي يتبادل سجلات المرضى مع شركة تأمين", "en": "A US hospital exchanging patient records with an insurer", "why_ar": "قانون قطاعي يحمي المعلومات الصحية في الولايات المتحدة.", "why_en": "A sectoral law protecting health information in the United States."},
+    {"k": "CCPA", "ar": "متجر إلكتروني يبيع بيانات مستهلكين مقيمين في كاليفورنيا لمعلنين", "en": "An online shop selling the data of California-resident consumers to advertisers", "why_ar": "قانون ولاية يمنح المستهلك حق رفض بيع بياناته.", "why_en": "A state law giving consumers the right to opt out of the sale of their data."}
+   ]}
+ ]
+}
