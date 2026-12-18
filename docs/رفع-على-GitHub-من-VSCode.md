@@ -1,10 +1,10 @@
 # رفع التطبيق على GitHub ونشره
 
-يشرح هذا الدليل إنشاء المستودع `infosec-fundamentals` ورفعه من VS Code ونشره على GitHub Pages، ثم رفع التحديثات بعدها.
+يشرح هذا الدليل إنشاء المستودع `infosec-course` ورفعه من VS Code ونشره على GitHub Pages، ثم رفع التحديثات بعدها.
 
 ## أولاً: إنشاء المستودع
 1. ادخل إلى GitHub، ثم **New repository**.
-2. الاسم: `infosec-fundamentals`. والظهور: **Public**، لأن GitHub Pages في الحساب المجاني تعمل مع المستودعات العامة.
+2. الاسم: `infosec-course`. والظهور: **Public**، لأن GitHub Pages في الحساب المجاني تعمل مع المستودعات العامة.
 3. لا تُضف ملف README ولا `.gitignore` ولا رخصة، فهي في المجلد.
 4. **Create repository**.
 
@@ -18,7 +18,7 @@ git init
 git add .
 git commit -m "الإصدار 1.0.0"
 git branch -M main
-git remote add origin https://github.com/aabdalaal/infosec-fundamentals.git
+git remote add origin https://github.com/aabdalaal/infosec-course.git
 git push -u origin main
 ```
 
@@ -30,7 +30,7 @@ git push -u origin main
 1. في المستودع: **Settings**، ثم **Pages**.
 2. **Source:** Deploy from a branch. **Branch:** `main`، والمجلد `/ (root)`، ثم **Save**.
 3. بعد دقيقة أو دقيقتين يعمل الموقع على:
-   https://aabdalaal.github.io/infosec-fundamentals/
+   https://aabdalaal.github.io/infosec-course/
 
 ### إن كان المستودع خاصاً
 لا تنشر GitHub Pages من مستودع خاص في الحساب المجاني. فاجعله عاماً: **Settings**، ثم **General**، ثم في آخر الصفحة **Danger Zone**، ثم **Change visibility**، ثم **Change to public**، وأكّد. ولا يُرفع من نص الكتاب إلا ما يعرضه التطبيق، لأن `book/` و`content/ar/` مستبعدان.
@@ -38,7 +38,7 @@ git push -u origin main
 ## رابعاً: التحقق بعد النشر
 - افتح الرابط وتنقّل بين الفصول، وبدّل اللغة من «حسابي».
 - افتح معمل فصل، وامسح رمز QR في بطاقته من الشاشة بهاتف: يجب أن يفتح صفحة معمل الفصل نفسه.
-- جرّب رابطاً قصيراً مباشرة، مثل: https://aabdalaal.github.io/infosec-fundamentals/l/06/
+- جرّب رابطاً قصيراً مباشرة، مثل: https://aabdalaal.github.io/infosec-course/l/06/
 - ثبّت التطبيق على الهاتف، ثم افتحه في وضع الطيران: يجب أن يعمل كاملاً، ومعه الروابط القصيرة.
 
 ## خامساً: رفع تحديث
