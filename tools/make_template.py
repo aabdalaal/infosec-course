@@ -465,6 +465,54 @@ rep("""تُغذّي مباشرةً مختبر «كسر الاختزال» في �
 rep("""_blkRow('🔴 ECB — '""", """_blkRow('🔴 ECB: '""")
 rep("""_blkRow('🔵 CBC — '""", """_blkRow('🔵 CBC: '""")
 rep("""data-i18n="mywork_sub">My Work · مخرجات مختبراتك واختباراتك</div>""", """data-i18n="mywork_sub">مخرجات معاملك واختباراتك</div>""")
+# update check: read version.json written by the build next to the app (same origin on the live site),
+# instead of the GitHub commits API: no rate limit on shared campus networks, works with a private repo,
+# and compares build ids rather than the build date with the push date
+_i = s.index("function checkForUpdate(force){")
+_k = s.index("\n}\n", s.index("function _renderUpd(", _i)) + 3
+s = s[:_i] + """function checkForUpdate(force){
+  var up=document.getElementById('ver-update'); if(!up) return;
+  var KEY='isf_update_v2', TTL=30*60*1000, now=Date.now();
+  if(!force){
+    try{ var c=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(c && c.v && (now-c.t)<TTL){ _renderUpd(c.v); return; }
+    }catch(e){}
+  }
+  up.innerHTML='<span class="note">'+T('ver_checking')+'</span>';
+  /* version.json يكتبه البناء بجانب التطبيق: بلا واجهة GitHub ولا حدّ لعدد الطلبات، ويعمل والمستودع خاص */
+  fetch((APP_VERSION.site||_verSiteURL())+'version.json?t='+now, {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(v){
+      try{ localStorage.setItem(KEY, JSON.stringify({t:now,v:v})); }catch(e){}
+      _renderUpd(v);
+    })
+    .catch(function(){ up.innerHTML='<span class="note" style="color:var(--text2)">'+T('ver_offline')+'</span>'; });
+}
+
+function _renderUpd(v){
+  var up=document.getElementById('ver-update'); if(!up || !v) return;
+  var newer = !!(v.build && v.build!==APP_VERSION.build);   /* نسخة منشورة غير التي تعمل الآن */
+  var meta = T('ver_ghupdate')+': '+(v.ver||'')+(v.built?(' · '+v.built):'');
+  var status = newer
+    ? '<span onclick="forceUpdate()" role="button" tabindex="0" style="color:var(--accent-d);font-weight:700;cursor:pointer">'+T('ver_update')+'</span>'
+    : '<span style="color:var(--secondary-d);font-weight:600">'+T('ver_latest')+'</span>';
+  up.innerHTML='<div class="note" dir="auto" style="margin-top:6px;color:var(--text2)">'+meta+'</div>'
+             + '<div style="margin-top:4px">'+status+'</div>';
+}
+""" + s[_k:]
+rep("""try{ localStorage.removeItem('isf_update_v1'); }catch(e){}""", """try{ localStorage.removeItem('isf_update_v2'); }catch(e){}""")
+rep("""  ver_ghupdate:'آخر تحديث على GitHub',
+  ver_force:'⬇️ سحب آخر نسخة من GitHub',
+  ver_force_confirm:'سيُعاد تحميل التطبيق لجلب آخر نسخة من GitHub (مع تجاوز الذاكرة المؤقّتة). تقدّمك محفوظٌ ولن يُفقَد. متابعة؟'""",
+    """  ver_ghupdate:'النسخة المنشورة',
+  ver_force:'⬇️ تحميل آخر نسخة منشورة',
+  ver_force_confirm:'سيُعاد تحميل التطبيق لجلب آخر نسخة منشورة (مع تجاوز الذاكرة المؤقّتة). تقدّمك محفوظٌ ولن يُفقَد. متابعة؟'""")
+rep("""  ver_ghupdate:'Latest update on GitHub',
+  ver_force:'⬇️ Pull latest from GitHub',
+  ver_force_confirm:'The app will reload to fetch the latest version from GitHub (bypassing the cache). Your progress is saved and will not be lost. Continue?'""",
+    """  ver_ghupdate:'Published version',
+  ver_force:'⬇️ Load the latest published version',
+  ver_force_confirm:'The app will reload to fetch the latest published version (bypassing the cache). Your progress is saved and will not be lost. Continue?'""")
 # ---------------------------------------------------------------- text fixes inside lab builders
 rep("""في وحدة التحكّم بالوصول — سلسلةٌ""", """في الفصل السابع (التحكّم بالوصول)، سلسلةٌ""")
 rep("""in the access-control unit — a chain""", """in the Chapter 7 lab (access control): a chain""")

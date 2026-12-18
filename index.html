@@ -811,7 +811,7 @@ details.lab-acc.done>summary .ln{background:var(--secondary);color:#fff}
 <script>
 /* ===== معلومات النسخة، build.py يحقن تاريخ البناء مكان 2026-11-01 ===== */
 /* لتغيير رقم النسخة: عدّل ver فقط. */
-var APP_VERSION = {"ver":"1.0.0","built":"2026-12-18","repo":"aabdalaal/infosec-fundamentals","branch":"main","site":"https://aabdalaal.github.io/infosec-fundamentals/"};
+var APP_VERSION = {"ver":"1.0.0","built":"2026-12-18","build":"0f66520fbc","repo":"aabdalaal/infosec-fundamentals","branch":"main","site":"https://aabdalaal.github.io/infosec-fundamentals/"};
 
 /* ===== المحرّك (مُعاد حرفياً من النموذج المتحقَّق) ===== */
 /* ================= host stubs (what the real app provides) ================= */
@@ -3695,17 +3695,17 @@ Object.assign(I18N.ar, {
   ver_label:'الإصدار', ver_built:'بُني', ver_check:'🔄 التحقّق من التحديثات',
   ver_checking:'…جارٍ التحقّق', ver_latest:'✓ أنت على أحدث نسخة',
   ver_update:'🔄 يتوفّر تحديث، اضغط للتحديث', ver_offline:'تعذّر التحقّق (غير متّصل)',
-  ver_ghupdate:'آخر تحديث على GitHub',
-  ver_force:'⬇️ سحب آخر نسخة من GitHub',
-  ver_force_confirm:'سيُعاد تحميل التطبيق لجلب آخر نسخة من GitHub (مع تجاوز الذاكرة المؤقّتة). تقدّمك محفوظٌ ولن يُفقَد. متابعة؟'
+  ver_ghupdate:'النسخة المنشورة',
+  ver_force:'⬇️ تحميل آخر نسخة منشورة',
+  ver_force_confirm:'سيُعاد تحميل التطبيق لجلب آخر نسخة منشورة (مع تجاوز الذاكرة المؤقّتة). تقدّمك محفوظٌ ولن يُفقَد. متابعة؟'
 });
 Object.assign(I18N.en, {
   ver_label:'Version', ver_built:'Built', ver_check:'🔄 Check for updates',
   ver_checking:'…checking', ver_latest:'✓ You are on the latest version',
   ver_update:'🔄 Update available — click to update', ver_offline:'Check failed (offline)',
-  ver_ghupdate:'Latest update on GitHub',
-  ver_force:'⬇️ Pull latest from GitHub',
-  ver_force_confirm:'The app will reload to fetch the latest version from GitHub (bypassing the cache). Your progress is saved and will not be lost. Continue?'
+  ver_ghupdate:'Published version',
+  ver_force:'⬇️ Load the latest published version',
+  ver_force_confirm:'The app will reload to fetch the latest published version (bypassing the cache). Your progress is saved and will not be lost. Continue?'
 });
 
 function _verSiteURL(){ var p=(APP_VERSION.repo||'/').split('/'); return 'https://'+p[0]+'.github.io/'+p[1]+'/'; }
@@ -3722,7 +3722,7 @@ function renderVersionInfo(){
 /* يُجبر جلب أحدث نسخة مع تجاوز الذاكرة المؤقّتة، غير متلِفٍ للتقدّم */
 function forceUpdate(){
   if(!confirm(T('ver_force_confirm'))) return;
-  try{ localStorage.removeItem('isf_update_v1'); }catch(e){}
+  try{ localStorage.removeItem('isf_update_v2'); }catch(e){}
   var bust='v='+Date.now();
   if(location.protocol==='file:'){ window.location.href=_verSiteURL()+'?'+bust; return; } /* نسخةٌ منزَّلة → افتح الموقع الحيّ */
   var base=location.href.split('#')[0].split('?')[0];
@@ -3731,30 +3731,27 @@ function forceUpdate(){
 
 function checkForUpdate(force){
   var up=document.getElementById('ver-update'); if(!up) return;
-  var KEY='isf_update_v1', TTL=6*3600*1000, now=Date.now();
+  var KEY='isf_update_v2', TTL=30*60*1000, now=Date.now();
   if(!force){
     try{ var c=JSON.parse(localStorage.getItem(KEY)||'null');
-      if(c && (now-c.t)<TTL){ _renderUpd(c.date,c.msg,c.sha); return; }
+      if(c && c.v && (now-c.t)<TTL){ _renderUpd(c.v); return; }
     }catch(e){}
   }
   up.innerHTML='<span class="note">'+T('ver_checking')+'</span>';
-  var url='https://api.github.com/repos/'+APP_VERSION.repo+'/commits?per_page=1&sha='+(APP_VERSION.branch||'main');
-  fetch(url,{headers:{'Accept':'application/vnd.github+json'}})
+  /* version.json يكتبه البناء بجانب التطبيق: بلا واجهة GitHub ولا حدّ لعدد الطلبات، ويعمل والمستودع خاص */
+  fetch((APP_VERSION.site||_verSiteURL())+'version.json?t='+now, {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-    .then(function(a){
-      if(!a || !a.length) throw new Error('empty');
-      var c=a[0], date=((c.commit&&c.commit.committer&&c.commit.committer.date)||'').slice(0,10);
-      var msg=((c.commit&&c.commit.message)||'').split('\n')[0].slice(0,80), sha=(c.sha||'').slice(0,7);
-      try{ localStorage.setItem(KEY, JSON.stringify({t:now,date:date,msg:msg,sha:sha})); }catch(e){}
-      _renderUpd(date,msg,sha);
+    .then(function(v){
+      try{ localStorage.setItem(KEY, JSON.stringify({t:now,v:v})); }catch(e){}
+      _renderUpd(v);
     })
     .catch(function(){ up.innerHTML='<span class="note" style="color:var(--text2)">'+T('ver_offline')+'</span>'; });
 }
 
-function _renderUpd(date,msg,sha){
-  var up=document.getElementById('ver-update'); if(!up) return;
-  var newer = (date||'') > (APP_VERSION.built||''); /* مقارنة ISO = مقارنة زمنية */
-  var meta = T('ver_ghupdate')+': '+date+(msg?(' — '+msg):'')+(sha?(' ('+sha+')'):'');
+function _renderUpd(v){
+  var up=document.getElementById('ver-update'); if(!up || !v) return;
+  var newer = !!(v.build && v.build!==APP_VERSION.build);   /* نسخة منشورة غير التي تعمل الآن */
+  var meta = T('ver_ghupdate')+': '+(v.ver||'')+(v.built?(' · '+v.built):'');
   var status = newer
     ? '<span onclick="forceUpdate()" role="button" tabindex="0" style="color:var(--accent-d);font-weight:700;cursor:pointer">'+T('ver_update')+'</span>'
     : '<span style="color:var(--secondary-d);font-weight:600">'+T('ver_latest')+'</span>';

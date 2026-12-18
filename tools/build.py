@@ -11,7 +11,7 @@ inputs:
   content/en/chNN.json     الترجمة الإنجليزية واختيارات التطبيق (المربعات والبطاقات والمعامل)
   content/sims.js          محاكيات الطرفية
 outputs:
-  index.html  sw.js  qr/lab-NN.svg|png  l/NN/index.html  docs/سجل-المعامل.md  content/en/reviewed.json
+  index.html  sw.js  version.json  qr/lab-NN.svg|png  l/NN/index.html  docs/سجل-المعامل.md  content/en/reviewed.json
 """
 import datetime
 import hashlib
@@ -541,7 +541,9 @@ def main():
     sims = open(J('content', 'sims.js'), encoding='utf-8').read()
     labs_js = open(J('src', 'labs.js'), encoding='utf-8').read()
 
-    app_version = {'ver': CFG['version'], 'built': BUILT, 'repo': CFG['repo'], 'branch': CFG.get('branch', 'main'), 'site': SITE}
+    # 'build' is filled after the page is complete: a hash of the page itself (with the date masked),
+    # so the same content built on another day keeps the same id and nobody is told to update
+    app_version = {'ver': CFG['version'], 'built': '@@BUILT@@', 'build': '@@BUILD_ID@@', 'repo': CFG['repo'], 'branch': CFG.get('branch', 'main'), 'site': SITE}
     repl = {
         'APP_VERSION': js('APP_VERSION', app_version),
         'MODULES': js('MODULES', modules) + '\n' + js('PARTS', PARTS) + '\n' + js('QR', qr_inline) + '\n' + js('LABSETS', labsets),
@@ -565,10 +567,14 @@ def main():
     left = re.findall(r'/\*@@[A-Z0-9_]+@@\*/', t)
     if left:
         raise SystemExit('unfilled placeholders: %s' % left)
+    h = hashlib.sha256((t + CFG['version']).encode('utf-8')).hexdigest()[:10]
+    t = t.replace('@@BUILT@@', BUILT, 1).replace('@@BUILD_ID@@', h, 1)
     open(J('index.html'), 'w', encoding='utf-8').write(t)
 
-    # service worker: the cache name changes with every build, so a new deploy replaces the old cache
-    h = hashlib.sha256(t.encode('utf-8')).hexdigest()[:10]
+    # version.json: read by the app (profile screen) to tell whether the published build differs from the running one
+    json.dump({'ver': CFG['version'], 'build': h, 'built': BUILT}, open(J('version.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
+    # service worker: the cache name changes with every new build id, so a new deploy replaces the old cache
     lab_pages = json.dumps(['./l/%02d/' % n for n in range(1, N_CH + 1)])
     sw = open(J('src', 'sw.template.js'), encoding='utf-8').read().replace('@@CACHE@@', 'isf-' + CFG['version'] + '-' + h).replace('@@LAB_PAGES@@', lab_pages)
     open(J('sw.js'), 'w', encoding='utf-8').write(sw)

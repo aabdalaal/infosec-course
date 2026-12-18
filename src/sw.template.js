@@ -26,7 +26,8 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method!=='GET') return;
   var url = new URL(req.url);
-  if(url.origin!==self.location.origin) return;   /* الطلبات الخارجية، مثل GitHub API، تمرّ دون تخزين */
+  if(url.origin!==self.location.origin) return;   /* الطلبات الخارجية تمرّ دون تخزين */
+  if(/\/version\.json$/.test(url.pathname)) return;  /* رقم النسخة المنشورة يُقرأ من الشبكة دائماً */
   var nav = req.mode==='navigate';
   if(nav && url.search){
     /* طلب «سحب آخر نسخة» (?v=...): الشبكة أولاً، ثم المخزَّن عند الانقطاع */

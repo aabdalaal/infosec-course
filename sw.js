@@ -1,7 +1,7 @@
 /* أساسيات أمن المعلومات: عامل الخدمة للعمل دون إنترنت.
    يُولَّد sw.js من هذا القالب عند البناء (tools/build.py)، ويتغيّر اسم الذاكرة المؤقتة مع كل بناء،
    فيُثبَّت الإصدار الجديد في الخلفية عند أول اتصال ويظهر عند الفتح التالي. */
-var CACHE = 'isf-1.0.0-6e6e0e3290';
+var CACHE = 'isf-1.0.0-0f66520fbc';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png'
@@ -26,7 +26,8 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method!=='GET') return;
   var url = new URL(req.url);
-  if(url.origin!==self.location.origin) return;   /* الطلبات الخارجية، مثل GitHub API، تمرّ دون تخزين */
+  if(url.origin!==self.location.origin) return;   /* الطلبات الخارجية تمرّ دون تخزين */
+  if(/\/version\.json$/.test(url.pathname)) return;  /* رقم النسخة المنشورة يُقرأ من الشبكة دائماً */
   var nav = req.mode==='navigate';
   if(nav && url.search){
     /* طلب «سحب آخر نسخة» (?v=...): الشبكة أولاً، ثم المخزَّن عند الانقطاع */
