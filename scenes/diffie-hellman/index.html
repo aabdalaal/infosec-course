@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشهدا Diffie–Hellman — صفحة المراجعة</title>
+<style>
+:root{color-scheme:light}
+html,body{margin:0;background:#EEF2F7}
+body{font-family:Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;color:#0F172A}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px}
+.top b{font-size:13.5px;color:#475569;font-weight:700}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.top button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;color:#1F3864;font:700 14px Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;cursor:pointer}
+.top button[aria-pressed=true]{background:#1F3864;border-color:#1F3864;color:#fff}
+.top .lang{font-family:Outfit,'Segoe UI',Tahoma,sans-serif}
+.top button:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+.diagram-title{font-weight:800;font-size:17px;color:#1F3864}
+/* ── مشاهد الشبكة المتدرّجة (Scenes) — كلّ القواعد محصورةٌ في .scn ── */
+.scn{display:block;background:#fff;color:#0F172A;border:1px solid var(--border,#E2E8F0);border-radius:var(--radius-sm,12px);padding:16px;margin:0 0 12px;font-family:Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;line-height:1.7;text-align:start}
+.scn[lang=en]{font-family:Outfit,'Segoe UI',Tahoma,sans-serif;line-height:1.6}
+.scn *{box-sizing:border-box;min-width:0}
+.scn:focus{outline:none}
+.scn [hidden]{display:none!important}
+.scn button{font:inherit}
+.scn .scn-name{margin-bottom:2px}
+.scn .scn-lead{margin:0 0 8px;font-size:13px;color:#64748B;line-height:1.7}
+.scn .scn-ph{display:grid;gap:2px;margin-bottom:6px}
+.scn .scn-count{font-size:12.5px;font-weight:700;color:#64748B}
+.scn .scn-title{margin:0;font-size:19px;line-height:1.3;font-weight:800;color:#0F172A}
+.scn .scn-prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:8px}
+.scn .scn-prog i{height:5px;border-radius:9px;background:#E2E8F0;transition:background .3s}
+.scn .scn-prog i.on{background:#1F3864}
+.scn .scn-prog i.cur{background:#2563EB}
+.scn .scn-fig{margin:8px -6px 0;display:flex;justify-content:center}
+.scn .scn-svg{width:min(100%,600px);width:min(100%,600px,max(290px,calc((100svh - 330px) * 1.205)));height:auto;display:block;direction:inherit}
+.scn .scn-svg .obj,.scn .scn-svg .tag,.scn .scn-svg .fx{transition:opacity .4s ease}
+.scn .scn-svg .dim{opacity:.26}
+.scn .scn-svg .fx{opacity:0}
+.scn .scn-svg .fx.on{opacity:1}
+.scn .scn-svg .ch{fill:none;stroke-width:3.6;stroke-linecap:round;opacity:0;transition:opacity .35s ease}
+.scn .scn-svg .ch.on{opacity:.95}
+.scn .scn-cap{margin:10px 0 0;padding:11px 14px;background:#F4F7FC;border-radius:10px;border-inline-start:3px solid #1F3864;font-size:14.5px;line-height:1.8;color:#334155}
+.scn .scn-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.scn .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:100px;border:1px solid;font-size:13px;font-weight:600;line-height:1.35}
+.scn .chip i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.scn .chip b{font-weight:800}
+.scn .chip.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.scn .chip.warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.scn .chip.bad{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+.scn .chip.neu{background:#F1F5F9;border-color:#CBD5E1;color:#334155}
+.scn .scn-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+@media (max-width:620px){.scn .scn-cards{grid-template-columns:minmax(0,1fr)}}
+.scn .ac{border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#fff}
+.scn .ac-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:8px 12px;font-weight:800;font-size:14px;background:#F6F8FC;border-bottom:1px solid #E2E8F0}
+.scn .ac-h i{width:10px;height:10px;border-radius:50%;flex:none}
+.scn .ac-h small{font-weight:700;color:#64748B;font-size:12.5px}
+.scn .ac table{width:100%;border-collapse:collapse;margin:0}
+.scn .ac th{font-size:12.5px;font-weight:700;color:#64748B;text-align:start;padding:7px 12px;white-space:nowrap;width:1%;vertical-align:top;background:none;border:0}
+.scn .ac td{padding:7px 12px;text-align:start;vertical-align:top;font-size:13px;border:0}
+.scn .ac tr+tr th,.scn .ac tr+tr td{border-top:1px solid #F1F5F9}
+.scn .addr{display:block;width:fit-content;max-width:100%;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font:500 13.5px/1.55 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color:#0F172A}
+.scn s.addr{font-size:11.5px;color:#94A3B8;text-decoration-thickness:1.5px}
+.scn .chg{background:#FEF3C7;border-radius:4px;box-shadow:0 0 0 2px #FEF3C7,0 0 0 3px #FCD34D}
+.scn .nil{color:#94A3B8;font-size:12.5px}
+.scn .gl{display:block;font-size:12px;color:#64748B;line-height:1.45}
+.scn .fl{display:inline-block;margin:1px 0 3px;margin-inline-end:5px;padding:1px 8px;border-radius:6px;border:1px solid #E2E8F0;font:700 12px/1.5 Outfit,'Segoe UI',Tahoma,sans-serif;color:#CBD5E1;direction:ltr;unicode-bidi:isolate}
+.scn .fl.on{background:#1F3864;border-color:#1F3864;color:#fff}
+.scn .fl.on.chg{background:#2563EB;border-color:#2563EB;box-shadow:none}
+.scn .spf{display:inline-block;margin-top:3px;padding:0 8px;border-radius:6px;background:#FEE2E2;color:#B91C1C;font-size:12px;font-weight:800;line-height:1.65}
+.scn .ckv{display:flex;align-items:center;gap:6px}
+.scn .ck{width:16px;height:16px;flex:none}
+.scn .sq{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1.5px solid #CBD5E1}
+.scn .sq.M{background:#FCA5A5;border-color:#B91C1C}.scn .sq.A{background:#93C5FD;border-color:#1D4ED8}
+.scn .qs{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+.scn .q-M{background:#FEF2F2;color:#B91C1C}.scn .q-A{background:#EFF6FF;color:#1D4ED8}.scn .q-done{background:#F1F5F9;color:#64748B}
+.scn .q-bad{background:#FEE2E2;color:#991B1B}.scn .q-ck{background:#ECFDF8;color:#0F766E}.scn .q-ok{background:#ECFDF5;color:#047857}
+.scn .qc .addr{font-size:12.5px}.scn .qc th,.scn .qc td{padding-inline:10px}
+.scn .ac tr.xr th,.scn .ac tr.xr td{border-top:1.5px dashed #E2E8F0}
+.scn .xi{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;vertical-align:-3px}
+.scn .xi.bad{background:#DC2626}.scn .xi.ok{background:#059669}.scn .xi.done{background:#94A3B8}
+.scn .blg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 10px;border-top:1px solid #EEF2F7;font-size:12.5px;color:#475569;line-height:1.5}
+.scn .blg b{font-weight:800;color:#334155}
+.scn .slots{display:inline-flex;gap:4px}
+.scn .slots i{width:15px;height:15px;border-radius:4px;border:1.5px solid #CBD5E1;background:#fff}
+.scn .slots i.M{background:#FCA5A5;border-color:#B91C1C}.scn .slots i.A{background:#93C5FD;border-color:#1D4ED8}
+.scn .scn-pq{margin-top:12px;border:1.5px dashed #1F3864;border-radius:12px;padding:12px 14px;background:#F8FAFF}
+.scn .pq-t{font-size:12.5px;font-weight:800;color:#1F3864}
+.scn .pq-q{font-size:15px;font-weight:700;margin:2px 0 10px;line-height:1.6;color:#0F172A}
+.scn .pq-o{display:grid;gap:8px}
+.scn .pq-o button{min-height:44px;text-align:start;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:10px;background:#fff;color:#0F172A;font-weight:600;font-size:14px;line-height:1.5;cursor:pointer}
+.scn .pq-o button:hover:not(:disabled){border-color:#1F3864}
+.scn .pq-o button:disabled{cursor:default}
+.scn .pq-o button.right{border-color:#10B981;background:#D1FAE5;color:#065F46}
+.scn .pq-o button.wrong{border-color:#EF4444;background:#FEE2E2;color:#B91C1C}
+.scn .pq-w{font-size:13.5px;color:#475569;margin-top:8px;line-height:1.7}
+.scn .scn-nav{position:sticky;bottom:10px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding:8px;border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 8px 26px rgba(15,23,42,.18),0 0 0 1px #E2E8F0}
+.scn .scn-mid{display:flex;align-items:center;gap:6px}
+.scn .scn-ct{direction:ltr;unicode-bidi:isolate;min-width:38px;text-align:center;font:700 14px Outfit,'Segoe UI',Tahoma,sans-serif;color:#64748B}
+.scn .scn-nav button{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff;color:#334155;font-weight:700;font-size:15px;cursor:pointer}
+.scn .scn-nav .scn-next{background:#1F3864;border-color:#1F3864;color:#fff}
+.scn .scn-nav .scn-next.nudge{animation:scnNudge 1.1s ease}
+.scn .scn-nav button:disabled{opacity:.3;cursor:default}
+.scn .scn-nav .scn-rep{width:46px;padding:0;font-size:19px;border-radius:50%}
+.scn .scn-nav button:focus-visible,.scn .pq-o button:focus-visible,.scn summary:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+@keyframes scnNudge{50%{box-shadow:0 0 0 7px rgba(31,56,100,.2)}}
+.scn .scn-notes{margin-top:12px;border:1px solid #E2E8F0;border-radius:12px;background:#FBFCFE}
+.scn .scn-notes summary{cursor:pointer;padding:10px 14px;font-weight:800;font-size:14px;color:#1F3864;min-height:44px;display:flex;align-items:center}
+.scn .scn-notes-b{padding:0 14px 12px}
+.scn .scn-notes h5{margin:10px 0 4px;font-size:13.5px;font-weight:800;color:#0F172A}
+.scn .scn-notes ul{margin:0;padding-inline-start:18px}
+.scn .scn-notes li{margin:5px 0;font-size:13px;color:#475569;line-height:1.7}
+.scn .scn-svg .gone{opacity:0!important;pointer-events:none}
+.scn .scn-svg [id*="cb-"]{transition:opacity .4s ease}
+.scn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:0}
+.scn .mth{display:block;width:fit-content;max-width:100%;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font:500 13.5px/1.65 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color:#0F172A}
+.scn .mth sup,.scn .kv sup{font-size:.72em;line-height:0;vertical-align:.55em}
+.scn .tx{display:block;font-size:13px;color:#334155;line-height:1.6}
+.scn .cc th{color:#334155;white-space:normal;width:24%;min-width:4.6em}
+.scn .who{white-space:nowrap}
+.scn .kc table{table-layout:fixed}
+.scn .kc th,.scn .kc td{width:auto;white-space:normal;text-align:center;padding:6px;vertical-align:middle}
+.scn .kc thead th{font-size:12.5px;font-weight:800;color:#334155;background:#FBFCFE;border-bottom:1px solid #EEF2F7}
+.scn .kc thead th:first-child,.scn .kc tbody th{width:31%;text-align:start;padding-inline-start:12px}
+.scn .kc .sym{font:800 14.5px/1.2 Outfit,'Segoe UI',Tahoma,sans-serif;direction:ltr;unicode-bidi:isolate;color:#0F172A}
+.scn .kc .kl{font-size:11.5px;font-weight:600;color:#64748B;line-height:1.35}
+.scn .kc .sym+.kl{margin-inline-start:6px}
+.scn .kv{display:inline-block;direction:ltr;unicode-bidi:isolate;font:600 13px/1.5 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;color:#0F172A;white-space:nowrap}
+.scn .kv.sec{background:#FFFBEB;color:#92400E;border-radius:6px;padding:0 6px;box-shadow:inset 0 0 0 1px #FCD34D}
+.scn .kv .lk{width:10px;height:11px;vertical-align:-1px;margin-inline-end:4px}
+.scn .kn{color:#CBD5E1;font-weight:700}
+.scn .kok,.scn .kno{display:inline-block;padding:0 6px;border-radius:6px;font:800 15px/1.4 'Segoe UI',Tahoma,sans-serif}
+.scn .kok{color:#047857}
+.scn .kno{color:#B91C1C}
+.scn .kq{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#FEE2E2;color:#B91C1C;font-weight:800;font-size:13px;line-height:1}
+.scn .kn2{display:block;font-size:11px;color:#64748B;line-height:1.35;margin-top:1px}
+@media (max-width:480px){.scn .kc th,.scn .kc td{padding:5px 2px}.scn .kc thead th:first-child,.scn .kc tbody th{width:25%;padding-inline-start:6px}.scn .kv{font-size:11.5px}.scn .kv.sec{padding:0 4px}.scn .kv .lk{width:9px;margin-inline-end:3px}.scn .mth{font-size:12.5px}.scn{padding:12px}.scn .scn-title{font-size:17.5px}.scn .scn-nav button{padding:0 14px}.scn .ac th,.scn .ac td{padding-inline:8px}.scn .qc th,.scn .qc td{padding-inline:6px}.scn .qc .addr{font-size:12px}.scn .qs{padding:1px 6px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.scn *,.scn *::before,.scn *::after{animation:none!important;transition:none!important}}
+@media (max-width:380px){.scn .kv{font-size:11px}.scn .kc thead th:first-child,.scn .kc tbody th{width:23%}}
+
+</style></head>
+<body><div class="wrap">
+<div class="top"><b id="crumb"></b><div class="pick">
+<button type="button" data-s="dh_ch8" id="p1"></button><button type="button" data-s="mitm_ch12" id="p2"></button>
+<button type="button" class="lang" id="lang"></button></div></div>
+<section class="scn" id="stage"></section></div>
+<script>
+window.state = { language: 'ar' };
+try { var _l = localStorage.getItem('scn:lang'); if (_l === 'en' || _l === 'ar') state.language = _l; } catch (e) {}
+if (location.hash === '#en') state.language = 'en';
+</script>
+<script>
+/* ============================================================================
+ * مشاهد الشبكة المتدرّجة (Scenes) — مُصيِّرٌ ومشغّلٌ يعملان داخل التطبيق
+ * المشهد بياناتٌ خالصة في SCENES: مواضع، أجهزة، شخصيات، لوحات، طابور، وخطوات.
+ * يُدرَج المشهد في درس الوحدة عبر DIAGRAMS بالنوع 'scene'، ويُركَّب بعد إدراج الدرس.
+ * كلّ مشهدٍ يحمل بادئةً خاصّة لمعرّفاته، فتتجاور المشاهد في الصفحة دون تعارض.
+ * يعمل بلا إنترنت: لا خطوط خارجية، وتُقاس عروض التسميات بخطوط الجهاز نفسها.
+ * ==========================================================================*/
+var SCENES = window.SCENES || {};
+var SC = (function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var FA = "Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif", FE = "Outfit,'Segoe UI',Tahoma,sans-serif",
+      FM = "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace";
+  var FLOW = { blue: '#2563EB', green: '#059669', red: '#DC2626', amber: '#D97706', slate: '#64748B', violet: '#7C3AED', gold: '#B45309', teal: '#0F766E' };
+  function fc(c) { return FLOW[c] || (c && c.charAt(0) === '#' ? c : FLOW.blue); }
+  var CHAR = {
+    alice:   { base: '#2563EB', skin: '#B9825F', hair: '#1B1720', body: ['#3A4D9A', '#18234F'], letter: 'A' },
+    bob:     { base: '#059669', skin: '#6E4128', hair: '#17120F', body: ['#6E8152', '#3B4729'], letter: 'B' },
+    eve:     { base: '#5B21B6', skin: '#CF9C77', hair: '#121016', body: ['#34343D', '#121215'], letter: 'E' },
+    mallory: { base: '#9F1D1D', skin: '#C48A62', hair: '#141217', body: ['#34343D', '#131317'], letter: 'M' }
+  };
+  /* ألوان المواقع في الطابور بحسب من يشغلها */
+  var QCOL = { M: { t: '#FCA5A5', l: '#EF4444', r: '#B91C1C', s: '#991B1B' }, A: { t: '#93C5FD', l: '#3B82F6', r: '#1D4ED8', s: '#1E40AF' } };
+  var X = 'sc-';   /* بادئة المعرّفات للمشهد الجاري رسمه */
+  var TINT = {};   /* tint: لون قرص كلّ شخصية من لون مضيفها في المشهد (مفتاحٌ اختياريّ) */
+  function base(k) { return TINT[k] || CHAR[k].base; }
+
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function r4(n) { return Math.round(n * 10000) / 10000; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, t = f < 0 ? 0 : 255, p = Math.abs(f);
+    r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+  function lerp(p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
+  function pts(a) { return a.map(function (p) { return f1(p[0]) + ',' + f1(p[1]); }).join(' '); }
+  function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function U(id) { return 'url(#' + X + id + ')'; }
+  /* عرض نصٍّ بخطوط الجهاز الفعلية، لتتّسع اللوحات لتسمياتها أيّاً كان الخطّ البديل */
+  var cv = null;
+  function tw(txt, px, wt, fam) {
+    try { cv = cv || document.createElement('canvas').getContext('2d'); cv.font = wt + ' ' + px + 'px ' + fam; return cv.measureText(txt).width; }
+    catch (e) { return String(txt).length * px * .62; }
+  }
+
+  /* صندوقٌ متساوي القياس: a على محور (1,½)، وb على محور (−1,½)، وh ارتفاع */
+  function isoBox(cx, cy, a, b, h, c) {
+    var back = [cx - a / 2 + b / 2, cy - a / 4 - b / 4], right = [cx + a / 2 + b / 2, cy + a / 4 - b / 4],
+        front = [cx + a / 2 - b / 2, cy + a / 4 + b / 4], left = [cx - a / 2 - b / 2, cy - a / 4 + b / 4];
+    function up(p) { return [p[0], p[1] - h]; }
+    var sw = ' stroke="' + c.s + '" stroke-width=".8" stroke-linejoin="round"';
+    return {
+      svg: '<polygon points="' + pts([left, front, up(front), up(left)]) + '" fill="' + c.l + '"' + sw + '/>'
+         + '<polygon points="' + pts([front, right, up(right), up(front)]) + '" fill="' + c.r + '"' + sw + '/>'
+         + '<polygon points="' + pts([up(back), up(right), up(front), up(left)]) + '" fill="' + c.t + '"' + sw + '/>',
+      back: back, right: right, front: front, left: left, up: up
+    };
+  }
+  function contact(x, y, rx) { return '<ellipse cx="' + x + '" cy="' + (y + 3) + '" rx="' + rx + '" ry="' + f1(rx * 0.42) + '" fill="#0F172A" opacity=".13" filter="' + U('soft') + '"/>'; }
+  function slot(x, y, w, h, fill) { return '<polygon points="' + pts([[x - w, y - w / 2 - h / 2], [x + w, y + w / 2 - h / 2], [x + w, y + w / 2 + h / 2], [x - w, y - w / 2 + h / 2]]) + '" fill="' + fill + '"/>'; }
+
+  function defs(keys) {
+    var s = '<defs><filter id="' + X + 'soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>'
+      + '<filter id="' + X + 'tag" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity=".13"/></filter>'
+      + '<filter id="' + X + 'glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+      + '<linearGradient id="' + X + 'plat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FC"/><stop offset="1" stop-color="#E8EDF4"/></linearGradient>'
+      + '<linearGradient id="' + X + 'cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EAF4"/></linearGradient>';
+    keys.forEach(function (k) {
+      var c = CHAR[k];
+      s += '<linearGradient id="' + X + 'gt-' + k + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + shade(base(k), .5) + '"/><stop offset="1" stop-color="' + shade(base(k), .08) + '"/></linearGradient>'
+        + '<linearGradient id="' + X + 'gb-' + k + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + c.body[0] + '"/><stop offset="1" stop-color="' + c.body[1] + '"/></linearGradient>'
+        + '<radialGradient id="' + X + 'gs-' + k + '" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="' + shade(c.skin, .22) + '"/><stop offset=".6" stop-color="' + c.skin + '"/><stop offset="1" stop-color="' + shade(c.skin, -.18) + '"/></radialGradient>';
+    });
+    return s + '</defs>';
+  }
+
+  /* ---------- الشخصيات: قرص الحرف قاعدةً، وفوقه مجسّمٌ بسيط بسمات الشخصية ---------- */
+  function star(x, y, r, fill) {
+    var q = r * 0.32;
+    return '<path d="M' + x + ',' + (y - r) + ' L' + (x + q) + ',' + (y - q) + ' L' + (x + r) + ',' + y + ' L' + (x + q) + ',' + (y + q) + ' L' + x + ',' + (y + r) + ' L' + (x - q) + ',' + (y + q) + ' L' + (x - r) + ',' + y + ' L' + (x - q) + ',' + (y - q) + ' Z" fill="' + fill + '"/>';
+  }
+  function figure(k, c) {
+    var h = c.hair, s = '<ellipse cx="0" cy="-8.5" rx="12.5" ry="4.6" fill="#0F172A" opacity=".2"/>';
+    var body = '<path d="M-12,-9 L-12.6,-23.5 Q-12.8,-33.6 -4.2,-34.4 L4.2,-34.4 Q12.8,-33.6 12.6,-23.5 L12,-9 A12,4.8 0 0 1 -12,-9 Z" fill="' + U('gb-' + k) + '"/>';
+    var head = '<circle cx="0" cy="-43.6" r="9.6" fill="' + U('gs-' + k) + '"/>';
+    if (k === 'alice') {
+      s += body
+        + '<path d="M-7.6,-33.7 Q0,-27.4 7.6,-33.7" fill="none" stroke="#5266B8" stroke-width="2.2" stroke-linecap="round"/>'
+        + '<path d="M-2.8,-31.2 V-24.8 M2.8,-31.2 V-24.8" stroke="#8CB8FF" stroke-width="1" stroke-linecap="round"/>'
+        + star(-7, -19.5, 2.3, '#4C8DF6') + star(6.2, -16, 2, '#4C8DF6') + star(-2.4, -12.6, 1.7, '#4C8DF6')
+        + head
+        + '<path d="M-9.7,-42.6 C-10.4,-54.8 10.4,-54.8 9.7,-42.6 C7.2,-48.4 -7.2,-48.4 -9.7,-42.6 Z" fill="' + h + '"/>'
+        + '<circle cx="0" cy="-56.4" r="5.9" fill="' + h + '"/>'
+        + '<path d="M-3,-58.6 Q0,-60.9 3,-58.6" stroke="#4A4252" stroke-width="1" fill="none" stroke-linecap="round"/>'
+        + '<path d="M-9.4,-42.2 q-2.8,3.4 -.6,6.6 M9.4,-42.2 q2.8,3.4 .6,6.6" stroke="' + h + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    } else if (k === 'mallory') {
+      s += body
+        + '<path d="M-3.8,-34.2 L0,-26.4 L3.8,-34.2 Z" fill="#0A0A0D"/>'
+        + '<path d="M-6.4,-34 L-1.3,-22.6 M6.4,-34 L1.3,-22.6" stroke="#55555F" stroke-width="1.5" stroke-linecap="round"/>'
+        + '<path d="M-10.6,-44 C-11.4,-57 11.4,-57 10.6,-44 C11.6,-38 11.2,-33.6 13.4,-29.4 C9,-29.8 7.8,-33 7.4,-36 L-7.4,-36 C-7.8,-33 -9,-29.8 -13.4,-29.4 C-11.2,-33.6 -11.6,-38 -10.6,-44 Z" fill="' + h + '"/>'
+        + head
+        + '<path d="M-9.8,-44.4 C-7.4,-54 7.8,-54.6 10,-45.8 C6.4,-50 -1.6,-48.8 -9.8,-44.4 Z" fill="' + h + '"/>';
+    } else if (k === 'eve') {
+      s += body
+        + '<rect x="-5.8" y="-36.4" width="11.6" height="5.6" rx="2.8" fill="#3B3B45"/>'
+        + head
+        + '<path d="M-10.6,-42.6 C-11.2,-55.6 11.2,-55.6 10.6,-42.6 L10.9,-35.6 L7.6,-35.6 L7.6,-44 C3.4,-48.8 -3.4,-48.8 -7.6,-44 L-7.6,-35.6 L-10.9,-35.6 Z" fill="' + h + '"/>'
+        + '<path d="M0,-52.8 V-48.6" stroke="#3A3440" stroke-width=".9"/>'
+        + '<g fill="none" stroke="#8B5CF6" stroke-width="1.3"><rect x="-6.7" y="-45.4" width="5.5" height="3.9" rx="1.1"/><rect x="1.2" y="-45.4" width="5.5" height="3.9" rx="1.1"/><path d="M-1.2,-43.6 H1.2"/></g>';
+    } else if (k === 'bob') {
+      s += body
+        + '<path d="M-4.6,-34.2 Q0,-26.8 4.6,-34.2 Z" fill="#F3F4F6"/>'
+        + head
+        + '<path d="M-9.6,-43 C-10.2,-53.6 10.2,-53.6 9.6,-43 C7,-48 -7,-48 -9.6,-43 Z" fill="' + h + '"/>'
+        + [[-6.5, -50.4], [-2.4, -52.8], [2.2, -52.8], [6.4, -50.4], [-8.6, -46.8], [8.6, -46.8]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.8" fill="' + h + '"/>'; }).join('')
+        + '<path d="M-9.8,-33.6 Q0,-27 9.8,-33.6" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>'
+        + '<ellipse cx="-10.3" cy="-32.6" rx="2.9" ry="3.5" fill="#111827" stroke="#22C55E" stroke-width=".9"/><ellipse cx="10.3" cy="-32.6" rx="2.9" ry="3.5" fill="#111827" stroke="#22C55E" stroke-width=".9"/>';
+    }
+    return s;
+  }
+  function token(k, x, y) {
+    var c = CHAR[k];
+    return '<g transform="translate(' + x + ',' + y + ')">'
+      + '<ellipse cx="0" cy="3" rx="28" ry="11.5" fill="#0F172A" opacity=".15" filter="' + U('soft') + '"/>'
+      + '<path d="M-24,-6 L-24,0 A24,12 0 0 0 24,0 L24,-6 Z" fill="' + shade(base(k), -.3) + '"/>'
+      + '<ellipse cx="0" cy="-6" rx="24" ry="12" fill="' + U('gt-' + k) + '"/>'
+      + '<ellipse cx="0" cy="-6" rx="18.6" ry="9.3" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>'
+      + '<text x="0" y="0" transform="translate(0,2.6) scale(1,.64)" text-anchor="middle" dominant-baseline="middle" font-family="' + FE + '" font-size="14" font-weight="800" fill="#fff">' + c.letter + '</text>'
+      + figure(k, c) + '</g>';
+  }
+
+  /* ---------- الأجهزة: مقياسٌ واحد، وتفاصيل قليلة، واسم الجهاز بالإنجليزية مطبوعٌ عليه ---------- */
+  function printTop(cx, cy, txt, size, len, col) {
+    return '<text transform="matrix(.894,.447,-.894,.447,' + f1(cx) + ',' + f1(cy) + ')" text-anchor="middle" dominant-baseline="central" direction="ltr"'
+      + ' font-family="' + FE + '" font-size="' + size + '" font-weight="800" textLength="' + len + '" lengthAdjust="spacingAndGlyphs" fill="' + col + '">' + txt + '</text>';
+  }
+  function routerDev(x, y) {
+    var h = 12, bx = isoBox(x, y, 44, 26, h, { t: '#E4EDF8', l: '#C0D1E6', r: '#9DB4D2', s: '#4A6A93' });
+    var s = contact(x, y, 30);
+    [lerp(bx.back, bx.left, .3), lerp(bx.back, bx.right, .3)].forEach(function (p) {
+      var q = bx.up(p);
+      s += '<path d="M' + f1(q[0]) + ',' + f1(q[1]) + ' V' + f1(q[1] - 15) + '" stroke="#36577F" stroke-width="2.3" stroke-linecap="round"/><circle cx="' + f1(q[0]) + '" cy="' + f1(q[1] - 15) + '" r="2" fill="#36577F"/>';
+    });
+    s += bx.svg;
+    [.18, .3, .42].forEach(function (t, i) { var p = lerp(bx.left, bx.front, t); s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1] - h * .5) + '" r="1.35" fill="' + (i === 1 ? '#F59E0B' : '#22C55E') + '"/>'; });
+    [.62, .74, .86].forEach(function (t) { var p = lerp(bx.left, bx.front, t); s += slot(p[0], p[1] - h * .5, 2.4, 3.6, '#2C4A70'); });
+    return s + printTop(x + 1, y - h + .5, 'ROUTER', 9.5, 38, '#3B5B85');
+  }
+  function switchDev(x, y) {
+    var h = 7, bx = isoBox(x, y, 50, 20, h, { t: '#EEF1F6', l: '#CDD5E0', r: '#AEB9C8', s: '#64748B' });
+    var s = contact(x, y, 30) + bx.svg;
+    for (var i = 0; i < 5; i++) { var p = lerp(bx.left, bx.front, .17 + i * .155); s += slot(p[0], p[1] - h * .46, 2, 2.8, '#2A3647'); }
+    return s + printTop(x, y - h + .5, 'SWITCH', 10, 42, '#46566D');
+  }
+  /* خادمٌ بوحدتَين في الرفّ؛ وفي خطوتَي الدفاع يكتسي سطحه بلون التدبير المضاد */
+  function serverDev(x, y) {
+    var h = 22, bx = isoBox(x, y, 46, 30, h, { t: '#E6EDF6', l: '#C2CFE0', r: '#A0B3CC', s: '#4A6A93' }), t = bx.up;
+    var s = contact(x, y, 34) + bx.svg;
+    s += '<path d="M' + pts([[bx.left[0], bx.left[1] - h / 2]]) + ' L' + pts([[bx.front[0], bx.front[1] - h / 2]]) + ' L' + pts([[bx.right[0], bx.right[1] - h / 2]]) + '" fill="none" stroke="#4A6A93" stroke-width=".9" opacity=".75"/>';
+    [h * .27, h * .74].forEach(function (yy) {
+      [.13, .29, .45].forEach(function (k) { var p = lerp(bx.left, bx.front, k); s += slot(p[0], p[1] - yy, 3.6, 3.4, '#2C4A70'); });
+      [.78, .87].forEach(function (k, i) { var p = lerp(bx.left, bx.front, k); s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1] - yy) + '" r="1.25" fill="' + (i ? '#22C55E' : '#38BDF8') + '"/>'; });
+    });
+    s += '<g id="' + X + 'sv-def" class="fx"><polygon points="' + pts([t(bx.back), t(bx.right), t(bx.front), t(bx.left)]) + '" fill="#CCEFE7" stroke="#0F766E" stroke-width="1.2"/>'
+      + '<polygon points="' + pts([bx.left, bx.front, t(bx.front), t(bx.left)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/>'
+      + '<polygon points="' + pts([bx.front, bx.right, t(bx.right), t(bx.front)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/></g>';
+    return s + printTop(x, y - h + .5, 'SERVER', 9.5, 40, '#3B5B85');
+  }
+  /* سحابة الإنترنت: خارج المنصّة، يصلها الموجّه بوصلةٍ متقطّعة */
+  function cloudDev(x, y, rtl) {
+    var P = [[-19, 3, 11.5], [-4, -6, 15], [14, -2, 12.5], [26, 5, 8.5]];
+    function shapes(extra) {
+      return P.map(function (c) { return '<circle cx="' + f1(x + c[0]) + '" cy="' + f1(y + c[1]) + '" r="' + c[2] + '"' + extra + '/>'; }).join('')
+        + '<rect x="' + (x - 31) + '" y="' + (y + 1) + '" width="66" height="16" rx="8"' + extra + '/>';
+    }
+    return '<ellipse cx="' + (x + 2) + '" cy="' + (y + 25) + '" rx="30" ry="4.5" fill="#0F172A" opacity=".07" filter="' + U('soft') + '"/>'
+      + '<g fill="#B6C4D8">' + shapes(' stroke="#B6C4D8" stroke-width="2.6"') + '</g>'
+      + '<g fill="' + U('cloud') + '">' + shapes('') + '</g>'
+      + '<text x="' + (x + 2) + '" y="' + (y + (rtl ? 2.5 : 6)) + '" text-anchor="middle" dominant-baseline="central" direction="ltr" font-family="' + FE + '" font-size="9" font-weight="800" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#475569">INTERNET</text>'
+      + (rtl ? '<text x="' + (x + 2) + '" y="' + (y + 12.5) + '" text-anchor="middle" dominant-baseline="central" font-family="' + FA + '" font-size="9.5" font-weight="700" fill="#64748B">الإنترنت</text>' : '');
+  }
+  /* الطابور: قاعدةٌ وخمسة مواقع مكدّسة؛ لكلّ موقعٍ طبقتان ملوّنتان (مالوري، أليس) تظهر إحداهما حين يُشغَل */
+  function queueDev(x, y, n) {
+    var s = contact(x, y, 24) + isoBox(x, y, 22, 22, 4, { t: '#CBD5E1', l: '#94A3B8', r: '#7C8BA1', s: '#64748B' }).svg;
+    for (var i = 0; i < n; i++) {
+      var cy = y - 6 - i * 7;
+      s += isoBox(x, cy, 18, 18, 5, { t: '#F8FAFC', l: '#E2E8F0', r: '#CBD5E1', s: '#94A3B8' }).svg;
+      Object.keys(QCOL).forEach(function (w) { s += '<g id="' + X + 'q' + i + w + '" opacity="0">' + isoBox(x, cy, 18, 18, 5, QCOL[w]).svg + '</g>'; });
+    }
+    return s;
+  }
+  function cookie(x, y, r) {
+    return '<g transform="translate(' + f1(x) + ',' + f1(y) + ') scale(' + r4(r / 7) + ')"><circle r="7" fill="#E3A857" stroke="#A86B2D" stroke-width="1.3"/>'
+      + [[-2.6, -2.4, 1.3], [2.5, -1.4, 1.1], [-0.4, 2.7, 1.2], [3.2, 3, .9], [-3.8, 1.5, .8]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="#5B3416"/>'; }).join('') + '</g>';
+  }
+
+  /* رموزٌ صغيرة بيضاء داخل شارات القيم وبطاقات الحزم */
+  function penG(col) { return '<path d="M-3,3 L-2.3,.9 L1.4,-2.8 L2.8,-1.4 L-.9,2.3 Z" fill="' + col + '"/>'; }
+  function lockG(col) { return '<rect x="-2.7" y="-.5" width="5.4" height="4" rx=".8" fill="' + col + '"/><path d="M-1.6,-.5 V-1.9 A1.6,1.6 0 0 1 1.6,-1.9 V-.5" fill="none" stroke="' + col + '" stroke-width="1.3"/>'; }
+  function glyph(k) {
+    var o = '<g fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">';
+    if (k === 'lock') return lockG('#fff');
+    if (k === 'key') return o + '<circle cx="-1.6" cy="0" r="1.7"/><path d="M.1,0 H3.5 M2.3,0 V1.6 M3.5,0 V1.3"/></g>';
+    if (k === 'eye') return o + '<path d="M-3.5,0 Q0,-3.1 3.5,0 Q0,3.1 -3.5,0 Z"/></g><circle r="1.05" fill="#fff"/>';
+    if (k === 'globe') return o + '<circle r="3.2"/><path d="M-3.2,0 H3.2 M0,-3.2 Q-2,0 0,3.2 M0,-3.2 Q2,0 0,3.2"/></g>';
+    if (k === 'q') return o + '<path d="M-1.6,-1.5 A1.7,1.7 0 1 1 .6,.2 Q0,.5 0,1.2"/></g><circle cy="2.7" r=".75" fill="#fff"/>';
+    if (k === 'x') return o + '<path d="M-2.2,-2.2 L2.2,2.2 M2.2,-2.2 L-2.2,2.2"/></g>';
+    if (k === 'ok') return o + '<path d="M-2.6,.1 L-.8,1.9 L2.7,-1.9"/></g>';
+    if (k === 'pen') return penG('#fff');
+    if (k === 'cert') return '<rect x="-3" y="-2.6" width="5.4" height="4.2" rx=".6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M-1.8,-1 H.9" stroke="#fff" stroke-width="1"/><circle cx="1.7" cy="1.8" r="1.5" fill="#fff"/>';
+    return '';
+  }
+  /* ألوان شارات القيم: [تعبئة، إطار، نصّ، دائرة الرمز] */
+  var PT = { slate: ['#FFFFFF', '#CBD5E1', '#334155', '#64748B'], amber: ['#FFFBEB', '#FCD34D', '#92400E', '#D97706'],
+    gold: ['#FEF3C7', '#F59E0B', '#78350F', '#B45309'], blue: ['#EFF6FF', '#93C5FD', '#1E3A8A', '#2563EB'],
+    green: ['#ECFDF5', '#6EE7B7', '#065F46', '#059669'], violet: ['#F5F3FF', '#C4B5FD', '#4C1D95', '#7C3AED'],
+    red: ['#FEF2F2', '#FCA5A5', '#991B1B', '#DC2626'], teal: ['#F0FDFA', '#5EEAD4', '#115E59', '#0F766E'] };
+
+  /* ---------- البطاقات واللوحات: ذيلٌ يشير إلى صاحبه (px يميل رأس الذيل أفقياً) ---------- */
+  function callout(x0, y0, w, h, r, tx, dir, tl, px) {
+    var x1 = x0 + w, y1 = y0 + h, t = tl || 6, b = 5.5, p = px == null ? tx : px;
+    function arc(x, y) { return ' A' + r + ',' + r + ' 0 0 1 ' + f1(x) + ',' + f1(y); }
+    var top = dir === 'up' ? ' H' + f1(tx - b) + ' L' + f1(p) + ',' + f1(y0 - t) + ' L' + f1(tx + b) + ',' + f1(y0) : '';
+    var bot = dir === 'down' ? ' H' + f1(tx + b) + ' L' + f1(p) + ',' + f1(y1 + t) + ' L' + f1(tx - b) + ',' + f1(y1) : '';
+    return 'M' + f1(x0 + r) + ',' + f1(y0) + top + ' H' + f1(x1 - r) + arc(x1, y0 + r) + ' V' + f1(y1 - r) + arc(x1 - r, y1)
+      + bot + ' H' + f1(x0 + r) + arc(x0, y1 - r) + ' V' + f1(y0 + r) + arc(x0 + r, y0) + ' Z';
+  }
+  function tag(o) {
+    var CW = 6.9, rows = (o.rows || []).slice(0, 2), pw = 1 + Math.max.apply(null, rows.map(function (r) { return r[0].length; }).concat([2])),
+        vw = Math.max.apply(null, rows.map(function (r) { return r[1].length; }).concat([4])),
+        block = (pw + vw) * CW, nameW = tw(o.name, 13, 800, o.rtl ? FA : FE),
+        w = Math.max(150, Math.round(block + 32), Math.round(nameW + 34)), h = 27 + 12.5 * rows.length, x0 = o.cx - w / 2, y0 = o.cy - h / 2, rtl = o.rtl;
+    var s = '<g id="' + X + o.id + '" class="tag">'
+      + '<path d="' + callout(x0, y0, w, h, 9, o.tx, o.dir) + '" fill="#fff" stroke="#DDE4EE" filter="' + U('tag') + '"/>'
+      + '<rect x="' + (rtl ? x0 + w - 7 : x0 + 4) + '" y="' + (y0 + 10) + '" width="3" height="' + (h - 20) + '" rx="1.5" fill="' + o.col + '"/>'
+      + '<text x="' + o.cx + '" y="' + (y0 + 15) + '" text-anchor="middle" dominant-baseline="middle" font-family="' + (rtl ? FA : FE) + '" font-size="13" font-weight="800" fill="' + o.col + '">' + esc(o.name) + '</text>';
+    var bx = o.cx - block / 2;
+    rows.forEach(function (r, i) {
+      s += '<text y="' + (y0 + 31.5 + i * 12.5) + '" direction="ltr" text-anchor="start" dominant-baseline="middle" font-family="' + FM + '" font-size="11.5" font-weight="500">'
+        + '<tspan x="' + f1(bx) + '" fill="#64748B">' + esc(r[0]) + '</tspan><tspan x="' + f1(bx + pw * CW) + '" fill="#0F172A">' + esc(r[1]) + '</tspan></text>';
+    });
+    return s + '</g>';
+  }
+  /* لوحة اسمٍ صغيرة بذيلٍ يشير إلى صاحبها؛ تتّسع لاسمها */
+  function plate(o, rtl) {
+    var fam = rtl ? FA : FE, w = Math.max(o.w || 54, Math.ceil(tw(o.text, 11.5, 700, fam)) + 22), x0 = o.cx - w / 2;
+    return '<g id="' + X + o.id + '" class="tag"><path d="' + callout(x0, o.cy - 9.5, w, 19, 9.5, o.tx, o.dir, o.tl, o.px) + '" fill="#fff" stroke="#DDE4EE" filter="' + U('tag') + '"/>'
+      + '<text x="' + o.cx + '" y="' + (o.cy + .6) + '" text-anchor="middle" dominant-baseline="middle" font-family="' + fam + '" font-size="11.5" font-weight="700" fill="#475569">' + esc(o.text) + '</text></g>';
+  }
+
+  /* ---------- الشارات ---------- */
+  function badges(D, rtl) {
+    var s = '', bp = D.badgePos || {}, a = rtl ? -1 : 1, fam = rtl ? FA : FE, dir = rtl ? 'rtl' : 'ltr';
+    if (bp.clock) {
+      var x = bp.clock[0], y = bp.clock[1];
+      s += '<g id="' + X + 'b-clock" class="fx">'
+        + (reduced() ? '' : '<circle cx="' + x + '" cy="' + y + '" r="10.5" fill="none" stroke="#F59E0B" stroke-width="1.4"><animate attributeName="r" values="10.5;17;10.5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="2s" repeatCount="indefinite"/></circle>')
+        + '<circle cx="' + x + '" cy="' + y + '" r="10.5" fill="#fff" stroke="#D97706" stroke-width="1.6" filter="' + U('tag') + '"/>'
+        + '<path d="M' + x + ',' + (y - 6) + ' V' + y + ' L' + (x + 4.2) + ',' + (y + 2.6) + '" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    }
+    if (bp.full) {
+      var ft = rtl ? 'ممتلئ' : 'FULL', fx = bp.full[0], fy = bp.full[1], fw = Math.ceil(tw(ft, 10.5, 800, fam)) + 16;
+      s += '<g id="' + X + 'b-full" class="fx"><g id="' + X + 'b-full-a"><rect x="' + f1(fx - fw / 2) + '" y="' + (fy - 8) + '" width="' + fw + '" height="16" rx="8" fill="#DC2626" stroke="#fff" stroke-width="1.3" filter="' + U('tag') + '"/>'
+        + '<text x="' + fx + '" y="' + (fy + .6) + '" text-anchor="middle" dominant-baseline="middle" font-family="' + fam + '" font-size="10.5" font-weight="800" fill="#fff">' + ft + '</text></g></g>';
+    }
+    if (bp.noack) {
+      var nt = rtl ? 'لا ACK يعود' : 'No ACK returns', nx = bp.noack[0], ny = bp.noack[1], nw = Math.ceil(tw(nt, 10.5, 800, fam)) + 32, ix = nx - a * (nw / 2 - 11);
+      s += '<g id="' + X + 'b-noack" class="fx"><rect x="' + f1(nx - nw / 2) + '" y="' + (ny - 9.5) + '" width="' + nw + '" height="19" rx="9.5" fill="#fff" stroke="#FECACA" filter="' + U('tag') + '"/>'
+        + '<circle cx="' + f1(ix) + '" cy="' + ny + '" r="5.6" fill="#DC2626"/><path d="M' + f1(ix - 2.2) + ',' + (ny - 2.2) + ' L' + f1(ix + 2.2) + ',' + (ny + 2.2) + ' M' + f1(ix + 2.2) + ',' + (ny - 2.2) + ' L' + f1(ix - 2.2) + ',' + (ny + 2.2) + '" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>'
+        + '<text x="' + f1(ix + a * 9) + '" y="' + (ny + .6) + '" direction="' + dir + '" text-anchor="start" dominant-baseline="middle" font-family="' + fam + '" font-size="10.5" font-weight="800" fill="#B91C1C">' + nt + '</text></g>';
+    }
+    if (bp.okA) {
+      var ox = bp.okA[0], oy = bp.okA[1];
+      s += '<g id="' + X + 'b-okA" class="fx"><g id="' + X + 'b-okA-a"><circle cx="' + ox + '" cy="' + oy + '" r="9.5" fill="#059669" stroke="#fff" stroke-width="1.6" filter="' + U('tag') + '"/>'
+        + '<path d="M' + (ox - 4.2) + ',' + oy + ' L' + (ox - 1.2) + ',' + (oy + 3) + ' L' + (ox + 4.4) + ',' + (oy - 3.2) + '" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>';
+    }
+    if (bp.cookie) {
+      /* لوحة التدبير المضاد بجوار الخادم: كعكةٌ واسم الآلية، وذيلٌ يميل إليه */
+      var ct = rtl ? 'كوكيز SYN' : 'SYN cookies', cx = bp.cookie[0], cy = bp.cookie[1], cw = Math.ceil(tw(ct, 11.5, 800, fam)) + 38, x0 = cx - cw / 2, ic = cx - a * (cw / 2 - 14);
+      s += '<g id="' + X + 'b-cookie" class="fx"><path d="' + callout(x0, cy - 10, cw, 20, 10, cx + 18, 'up', 9, bp.cookie[2]) + '" fill="#ECFDF8" stroke="#0F766E" stroke-width="1.1" filter="' + U('tag') + '"/>'
+        + cookie(ic, cy, 6.2)
+        + '<text x="' + f1(ic + a * 10) + '" y="' + (cy + .6) + '" direction="' + dir + '" text-anchor="start" dominant-baseline="middle" font-family="' + fam + '" font-size="11.5" font-weight="800" fill="#0F766E">' + ct + '</text></g>';
+    }
+    /* شارات القيم: رمزٌ في دائرةٍ ونصٌّ قصير؛ الرياضيات تُكتب من اليسار دائماً، والرمز في جهة بداية اللغة */
+    Object.keys(D.pills || {}).forEach(function (k) {
+      var o = D.pills[k], c = PT[o.tone] || PT.slate, txt = rtl ? o.t : (o.t_en || o.t), lt = o.ltr !== false,
+          fm = lt ? FE : fam, w = Math.ceil(tw(txt, 10.5, 800, fm)) + 31, x = o.at[0], y = o.at[1], ix = x - a * (w / 2 - 10);
+      s += '<g id="' + X + 'b-' + k + '" class="fx"><g id="' + X + 'b-' + k + '-a">'
+        + '<rect x="' + f1(x - w / 2) + '" y="' + f1(y - 8.5) + '" width="' + w + '" height="17" rx="8.5" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="1.1" filter="' + U('tag') + '"/>'
+        + '<circle cx="' + f1(ix) + '" cy="' + y + '" r="6" fill="' + c[3] + '"/>'
+        + '<g transform="translate(' + f1(ix) + ',' + y + ')">' + glyph(o.ico) + '</g>'
+        + '<text x="' + f1(ix + a * 9.5) + '" y="' + f1(y + .6) + '" direction="' + (lt ? 'ltr' : dir) + '" text-anchor="' + (lt && rtl ? 'end' : 'start') + '" dominant-baseline="middle" font-family="' + fm + '" font-size="10.5" font-weight="800" fill="' + c[2] + '">' + esc(txt) + '</text></g></g>';
+    });
+    return s + '<g id="' + X + 'b-drop"></g><g id="' + X + 'b-pulse"></g>';
+  }
+
+  /* ---------- المشهد الثابت ---------- */
+  function build(svg, D, L, pre) {
+    X = pre || X; svg.__pre = X;
+    var P = D.pos, H = D.hosts, rtl = L === 'ar';
+    function nm(h) { return rtl ? h.name : (h.name_en || h.name); }
+    var T = [200, 92], RV = [396, 190], B = [200, 288], LV = [4, 190], th = 8;
+    var chars = Object.keys(H).filter(function (k) { return H[k].kind === 'token'; }).map(function (k) { return H[k].char; });
+    TINT = {};
+    if (D.tint) Object.keys(H).forEach(function (k) { if (H[k].kind === 'token' && /^#[0-9A-Fa-f]{6}$/.test(H[k].color || '')) TINT[H[k].char] = H[k].color; });
+    var s = defs(chars);
+    s += '<polygon points="' + pts([LV, B, [B[0], B[1] + th], [LV[0], LV[1] + th]]) + '" fill="#D5DDEA"/>'
+      + '<polygon points="' + pts([B, RV, [RV[0], RV[1] + th], [B[0], B[1] + th]]) + '" fill="#C6D0DF"/>'
+      + '<polygon points="' + pts([T, RV, B, LV]) + '" fill="' + U('plat') + '" stroke="#D3DBE7"/>';
+    var g = '';
+    for (var i = 1; i < 5; i++) {
+      var a = lerp(T, LV, i / 5), b = [a[0] + (RV[0] - T[0]), a[1] + (RV[1] - T[1])];
+      var c = lerp(T, RV, i / 5), d = [c[0] + (LV[0] - T[0]), c[1] + (LV[1] - T[1])];
+      g += '<path d="M' + pts([a]) + ' L' + pts([b]) + ' M' + pts([c]) + ' L' + pts([d]) + '"/>';
+    }
+    s += '<g stroke="#E1E7F0" stroke-width="1" fill="none">' + g + '</g>';
+    /* الكابلات إلى المحور (المبدّل افتراضياً)، ووصلة الموجّه إلى الإنترنت أو خطّ التنصّت متقطّعان */
+    var hub = D.hub || 'S';
+    Object.keys(P).forEach(function (k) {
+      if (k === hub) return;
+      var via = H[k].via || hub, d2 = 'M' + pts([P[k]]) + ' L' + pts([P[via]]);
+      s += via === hub && !H[k].tap
+        ? '<g id="' + X + 'cb-' + k + '"><path d="' + d2 + '" stroke="#B9C5D6" stroke-width="4.2" stroke-linecap="round" fill="none"/><path d="' + d2 + '" stroke="#EAEFF6" stroke-width="1.5" stroke-linecap="round" fill="none"/></g>'
+        : '<path id="' + X + 'cb-' + k + '" d="' + d2 + '" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" fill="none"/>';
+      s += '<path id="' + X + 'ch-' + k + '" class="ch" d="' + d2 + '" filter="' + U('glow') + '"/>';
+    });
+    s += '<g id="' + X + 'pk"></g>';
+    /* الأجسام من الخلف إلى الأمام، والطابور واحدٌ منها */
+    var objs = Object.keys(P).map(function (k) { return [k, P[k]]; });
+    if (D.queue) objs.push(['Q', D.queue.pos]);
+    objs.sort(function (p, q) { return p[1][1] - q[1][1] || p[1][0] - q[1][0]; }).forEach(function (o) {
+      var k = o[0], x = o[1][0], y = o[1][1], h = H[k], body;
+      if (k === 'Q') body = queueDev(x, y, D.queue.size || 5);
+      else if (h.kind === 'token') body = token(h.char, x, y);
+      else if (h.kind === 'server') body = serverDev(x, y);
+      else if (h.kind === 'router') body = routerDev(x, y);
+      else if (h.kind === 'cloud') body = cloudDev(x, y, rtl);
+      else body = switchDev(x, y);
+      s += '<g id="' + X + 'o-' + k + '" class="obj">' + body + '</g>';
+    });
+    s += '<g id="' + X + 'pkl"></g>' + badges(D, rtl);
+    (D.tags || []).forEach(function (t) {
+      var h = H[t.h];
+      s += tag({ id: 't-' + t.h, cx: t.cx, cy: t.cy, name: nm(h), col: h.color, rows: h.rows, rtl: rtl, tx: P[t.h][0], dir: t.dir });
+    });
+    (D.plates || []).forEach(function (p) {
+      var o = {}; for (var k in p) o[k] = p[k];
+      o.text = p.h ? nm(H[p.h]) : (rtl ? p.text : (p.text_en || p.text));
+      s += plate(o, rtl);
+    });
+    svg.innerHTML = s;
+  }
+
+  /* ---------- الحزم: مكعّباتٌ تحمل اسم أعلامها، وتتوالى بترتيبها في دورةٍ واحدة ---------- */
+  function cube(col) { return isoBox(0, 0, 10, 10, 7, { t: shade(col, .5), l: col, r: shade(col, -.25), s: shade(col, -.35) }).svg; }
+  function pill(col, txt, ck, lk, sg) {
+    var ic = ck || lk || sg, tt = tw(txt, 9.5, 800, FE), w = 12 + tt + (ic ? 12 : 0), tx = ic ? 6 : 0;
+    return '<g transform="translate(0,-22)"><rect x="' + f1(-w / 2) + '" y="-7.5" width="' + f1(w) + '" height="15" rx="7.5" fill="' + col + '" stroke="#fff" stroke-width="1.3"/>'
+      + (ck ? cookie(-w / 2 + 8.5, 0, 4.6) : (lk || sg) ? '<g transform="translate(' + f1(-w / 2 + 8.5) + ',-.4)">' + (lk ? lockG('#fff') : penG('#fff')) + '</g>' : '')
+      + '<text x="' + tx + '" y=".5" text-anchor="middle" dominant-baseline="central" direction="ltr" font-family="' + FE + '" font-size="9.5" font-weight="800" fill="#fff">' + esc(txt) + '</text></g>';
+  }
+  function flowPath(D, f) {
+    var p = f.p.map(function (k) { return D.pos[k].slice(); });
+    if (f.drop) p[p.length - 1] = lerp(p[p.length - 2], p[p.length - 1], f.drop);
+    return p.map(function (q) { return [q[0], q[1] - 3]; });
+  }
+  function plen(p) { var L = 0; for (var i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
+  function at(p, t) {
+    var L = plen(p) * t;
+    for (var i = 1; i < p.length; i++) { var d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (L <= d) return lerp(p[i - 1], p[i], d ? L / d : 0); L -= d; }
+    return p[p.length - 1];
+  }
+  function packets(D, st) {
+    var red = reduced(), items = (st.flows || []).map(function (f) {
+      var p = flowPath(D, f);
+      return { f: f, p: p, T: Math.max(1.2, plen(p) / 85), d: Math.max(.1, f.d || .25) };
+    });
+    /* دورةٌ مشتركة: كلّ حزمةٍ تنتظر موعدها ثمّ تسير، فيتكرّر التتابع كلّه بترتيبه */
+    var P = Math.max(st.period || 0, Math.round((items.reduce(function (m, it) { return Math.max(m, it.d + it.T); }, 0) + .9) * 10) / 10), low = '', high = '';
+    /* المكعّب يمرّ تحت الأجهزة (يعبرها)، واسم أعلامه في طبقةٍ فوقها فيبقى مقروءاً، ولا يظهر إلا أثناء المسير */
+    function anim(it, kt, op, body) {
+      var t0 = it.d / P, t1 = (it.d + it.T) / P;
+      return '<g opacity="0"><animate attributeName="opacity" values="0;0;' + op + ';' + op + ';0;0" keyTimes="' + kt.map(r4).join(';') + '" dur="' + P + 's" repeatCount="indefinite"/>'
+        + '<animateMotion path="M' + it.p.map(function (q) { return f1(q[0]) + ',' + f1(q[1]); }).join(' L') + '" dur="' + P + 's" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;' + r4(t0) + ';' + r4(t1) + ';1"/>'
+        + body + '</g>';
+    }
+    items.forEach(function (it, n) {
+      var f = it.f, col = fc(f.c), op = f.faint ? .5 : 1, lab = f.label ? pill(col, f.label, f.ck, f.lk, f.sg) : '';
+      if (red) {
+        if (f.rm === false) return;
+        var m = at(it.p, f.rm != null ? f.rm : items.length > 1 ? .3 + .4 * n / (items.length - 1) : .55), tr = '<g transform="translate(' + f1(m[0]) + ',' + f1(m[1]) + ')" opacity="' + op + '">';
+        low += tr + cube(col) + '</g>'; if (lab) high += tr + lab + '</g>';
+        return;
+      }
+      var t0 = it.d / P, t1 = (it.d + it.T) / P, e = .12 / P, span = t1 - t0, end = f.drop ? .72 : (f.pe || .86);
+      low += anim(it, f.drop ? [0, t0, t0 + e, t0 + span * .8, t1, 1] : [0, t0, t0 + e, t1, t1 + e, 1], op, cube(col));
+      if (lab) high += anim(it, [0, t0 + span * .08, t0 + span * .08 + e, t0 + span * end, t0 + span * end + e, 1], op, lab);
+    });
+    return { low: low, high: high, items: items, P: P };
+  }
+
+  /* ---------- الطابور عبر الزمن: من يشغل كلّ موقعٍ، ومتى يمتلئ ---------- */
+  function timeline(st, items, n) {
+    var Q = st.queue || {}, occ = [], ev = [];
+    for (var i = 0; i < n; i++) occ.push((Q.init || [])[i] || '');
+    (Q.ev || []).forEach(function (e) { ev.push({ t: e.f != null ? items[e.f].d + items[e.f].T : e.t, e: e }); });
+    ev.sort(function (a, b) { return a.t - b.t; });
+    var tl = occ.map(function (w) { return [[0, w]]; }), cnt = [[0, occ.filter(Boolean).length]];
+    ev.forEach(function (x) {
+      var e = x.e, k = e.slot;
+      if (e.op === '+') { if (k == null) k = occ.indexOf(''); if (k < 0) return; occ[k] = e.who || 'M'; }
+      else { if (k == null) k = occ.lastIndexOf(e.who || 'M'); if (k < 0) return; occ[k] = ''; }
+      tl[k].push([x.t, occ[k]]); cnt.push([x.t, occ.filter(Boolean).length]);
+    });
+    return { tl: tl, cnt: cnt, fin: occ };
+  }
+  /* شفافيّةٌ متقطّعة تتبع جدولاً زمنياً [[ثانية، قيمة]]، في دورة الحزم نفسها */
+  function discrete(el, steps, P, on) {
+    if (!el) return;
+    Array.prototype.slice.call(el.children).forEach(function (c) { if (c.tagName === 'animate') el.removeChild(c); });
+    var kt = [], vs = [];
+    steps.forEach(function (sp) {
+      var v = on(sp[1]) ? 1 : 0, k = Math.min(.999, sp[0] / P);
+      if (kt.length && Math.abs(kt[kt.length - 1] - k) < 1e-4) vs[vs.length - 1] = v;
+      else { kt.push(k); vs.push(v); }
+    });
+    var K = [], V = [];
+    vs.forEach(function (v, i) { if (!V.length || V[V.length - 1] !== v) { K.push(kt[i]); V.push(v); } });
+    el.setAttribute('opacity', reduced() ? V[V.length - 1] : V[0]);
+    if (V.length < 2 || reduced()) return;
+    var an = document.createElementNS(NS, 'animate');
+    an.setAttribute('attributeName', 'opacity'); an.setAttribute('calcMode', 'discrete');
+    an.setAttribute('values', V.join(';')); an.setAttribute('keyTimes', K.map(r4).join(';'));
+    an.setAttribute('dur', P + 's'); an.setAttribute('repeatCount', 'indefinite');
+    el.appendChild(an);
+  }
+
+  /* ---------- تطبيق الخطوة على المشهد ---------- */
+  function apply(svg, D, st) {
+    X = svg.__pre || X;
+    function q(id) { return svg.querySelector('#' + X + id); }
+    var red = reduced();
+    var hide = st.hide || [], pkeys = Object.keys(D.pills || {});
+    Object.keys(D.pos).forEach(function (k) {
+      var dim = (st.dim || []).indexOf(k) >= 0, gone = hide.indexOf(k) >= 0;
+      ['o-', 't-', 'cb-'].forEach(function (pre) { var el = q(pre + k); if (!el) return; if (pre !== 'cb-') el.classList.toggle('dim', dim && !gone); el.classList.toggle('gone', gone); });
+    });
+    ['clock', 'full', 'noack', 'okA', 'cookie'].concat(pkeys).forEach(function (b) { var el = q('b-' + b); if (el) el.classList.toggle('on', (st.badges || []).indexOf(b) >= 0); });
+    var sd = q('sv-def'); if (sd) sd.classList.toggle('on', !!st.def);
+    /* إبراز الكابلات: لون الحزمة الأولى التي تعبره، أو لونٌ محايد تحدّده الخطوة */
+    var cab = {};
+    var hub = D.hub || 'S';
+    (st.flows || []).forEach(function (f) {
+      if (f.faint) return;
+      f.p.forEach(function (k) { if (k !== hub && !cab[k] && hide.indexOf(k) < 0) cab[k] = (st.cables && st.cables[k]) || st.cable || f.c; });
+    });
+    Object.keys(D.pos).forEach(function (k) {
+      var el = q('ch-' + k); if (!el) return;
+      el.classList.toggle('on', !!cab[k]);
+      if (cab[k]) el.setAttribute('stroke', fc(cab[k]));
+    });
+    var pk = packets(D, st), P = pk.P, items = pk.items;
+    q('pk').innerHTML = pk.low;
+    q('pkl').innerHTML = pk.high;
+    /* الطابور: لون كلّ موقعٍ بحسب شاغله عبر الدورة، وشارة الامتلاء */
+    if (D.queue) {
+      var n = D.queue.size || 5, tm = timeline(st, items, n);
+      for (var i = 0; i < n; i++) Object.keys(QCOL).forEach(function (w) { discrete(q('q' + i + w), tm.tl[i], P, function (v) { return v === w; }); });
+      discrete(q('b-full-a'), tm.cnt, P, function (v) { return v >= n; });
+    }
+    /* علامة الإسقاط: تظهر حيث تتوقّف الحزمة، لحظة إسقاطها */
+    var drops = {}, dh = '';
+    items.forEach(function (it) {
+      if (!it.f.drop) return;
+      var e = it.p[it.p.length - 1], key = f1(e[0]) + ',' + f1(e[1]), td = it.d + it.T;
+      if (!drops[key] || drops[key].t > td) drops[key] = { e: e, t: td };
+    });
+    Object.keys(drops).forEach(function (k) {
+      var o = drops[k], x = o.e[0], y = o.e[1];
+      dh += '<g transform="translate(' + f1(x) + ',' + f1(y) + ')"><g opacity="' + (red ? 1 : 0) + '">'
+        + (red ? '' : '<animate attributeName="opacity" calcMode="discrete" values="0;1" keyTimes="0;' + r4(Math.min(.999, o.t / P)) + '" dur="' + P + 's" repeatCount="indefinite"/>')
+        + '<circle r="8" fill="#DC2626" stroke="#fff" stroke-width="1.6" filter="' + U('tag') + '"/><path d="M-3,-3 L3,3 M3,-3 L-3,3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></g>';
+    });
+    q('b-drop').innerHTML = dh;
+    /* نبضة الكوكي: حلقةٌ حول الخادم لحظة يحسب كوكي لحزمةٍ واصلة بدل أن يحجز لها */
+    var ph = '', bp = (D.badgePos || {}).pulse;
+    if (bp && !red) items.forEach(function (it) {
+      if (!it.f.pulse) return;
+      var t0 = Math.min(.95, (it.d + it.T) / P), w = Math.min(.999 - t0, .9 / P), kt = '0;' + r4(t0) + ';' + r4(t0 + .01) + ';' + r4(t0 + w) + ';1';
+      ph += '<ellipse cx="' + bp[0] + '" cy="' + bp[1] + '" rx="24" ry="12" fill="none" stroke="#14B8A6" stroke-width="2.4" opacity="0">'
+        + '<animate attributeName="opacity" values="0;0;.95;0;0" keyTimes="' + kt + '" dur="' + P + 's" repeatCount="indefinite"/>'
+        + '<animate attributeName="rx" values="24;24;24;40;40" keyTimes="' + kt + '" dur="' + P + 's" repeatCount="indefinite"/>'
+        + '<animate attributeName="ry" values="12;12;12;20;20" keyTimes="' + kt + '" dur="' + P + 's" repeatCount="indefinite"/></ellipse>';
+    });
+    /* نبضة الحساب المحلّي: حلقةٌ حول الشخصية لحظة تحسب شيئاً لا يغادر جهازها */
+    if (!red) (st.pulses || []).forEach(function (pu) {
+      var o = D.pos[pu.h], tt = typeof pu.t === 'number' ? pu.t : (pu.t && items[pu.t.f] ? items[pu.t.f].d + items[pu.t.f].T : 0);
+      if (!o) return;
+      var t0 = Math.min(.95, tt / P), w = Math.min(.999 - t0, 1.1 / P), kt = '0;' + r4(t0) + ';' + r4(t0 + .01) + ';' + r4(t0 + w) + ';1';
+      ph += '<ellipse cx="' + o[0] + '" cy="' + (o[1] - 4) + '" rx="26" ry="13" fill="none" stroke="' + fc(pu.c || 'amber') + '" stroke-width="2.4" opacity="0">'
+        + '<animate attributeName="opacity" values="0;0;.95;0;0" keyTimes="' + kt + '" dur="' + P + 's" repeatCount="indefinite"/>'
+        + '<animate attributeName="rx" values="26;26;26;44;44" keyTimes="' + kt + '" dur="' + P + 's" repeatCount="indefinite"/>'
+        + '<animate attributeName="ry" values="13;13;13;22;22" keyTimes="' + kt + '" dur="' + P + 's" repeatCount="indefinite"/></ellipse>';
+    });
+    q('b-pulse').innerHTML = ph;
+    /* شارات القيم تظهر في لحظتها من الدورة: حين تصل حزمةٌ بعينها أو بعد ثوانٍ محدّدة */
+    pkeys.forEach(function (k) {
+      var el = q('b-' + k + '-a'), at = (st.at || {})[k];
+      if (!el) return;
+      var tt = at == null ? null : typeof at === 'number' ? at : (items[at.f] ? items[at.f].d + items[at.f].T : null);
+      discrete(el, tt == null ? [[0, 1]] : [[0, 0], [tt, 1]], P, function (v) { return v === 1; });
+    });
+    /* علامة النجاح: حين تصل ACK أليس ويُبنى الاتصال */
+    if (st.okAt != null && items[st.okAt]) discrete(q('b-okA-a'), [[0, 0], [items[st.okAt].d + items[st.okAt].T, 1]], P, function (v) { return v === 1; });
+    try { svg.setCurrentTime(0); } catch (e) {}
+    return { P: P };
+  }
+
+  return { build: build, apply: apply, esc: esc };
+})();
+
+/* ============================================================================
+ * مشغّل المشهد داخل الدرس: رأس الخطوة، المشهد، الشرح، الحالة، البطاقتان، سؤال التوقّع،
+ * وأزرار تنقّلٍ تلتصق بأسفل الشاشة فلا يغيب المشهد عن النظر.
+ * ==========================================================================*/
+var SceneUI = (function () {
+  'use strict';
+  var CK = '<svg class="ck" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7" fill="#E3A857" stroke="#A86B2D" stroke-width="1.3"/><circle cx="-2.6" cy="-2.4" r="1.3" fill="#5B3416"/><circle cx="2.5" cy="-1.4" r="1.1" fill="#5B3416"/><circle cx="-.4" cy="2.7" r="1.2" fill="#5B3416"/><circle cx="3.2" cy="3" r=".9" fill="#5B3416"/></svg>';
+  var CH = {
+    ar: { step: function (i, n) { return 'الخطوة ' + (i + 1) + ' من ' + n; }, prev: '→ السابق', next: 'التالي ←', done: 'تمّ ✓', replay: 'أعِد الخطوة',
+      predict: 'توقّع قبل أن تتقدّم', right: '✓ صحيح. ', wrong: '✗ ليس تماماً. ', hdr: 'ترويسة الحزمة', arrow: ' ← ', src: 'المصدر', dst: 'الوجهة', flags: 'الأعلام',
+      seq: 'رقم التسلسل <bdi>Seq</bdi>', ack: 'رقم الإقرار <bdi>Ack</bdi>', notset: 'غير مُفعَّل', note: 'ملاحظة', spoofed: 'منتحَل', cookie: 'كوكي',
+      queue: 'طابور أنصاف الاتصالات', at: 'لدى الخادم', empty: 'فارغ', of: function (n, m) { return n + ' من ' + m; }, about: 'عن هذا المشهد',
+      know: 'ما يعرفه كلّ طرف', klg: 'المظلَّل سرٌّ لا يغادر صاحبه، و«؟» ما لا يستطيع حسابه، و«—» ما لم يصله.', q: '؟' },
+    en: { step: function (i, n) { return 'Step ' + (i + 1) + ' of ' + n; }, prev: '← Back', next: 'Next →', done: 'Done ✓', replay: 'Replay step',
+      predict: 'Predict before you advance', right: '✓ Right. ', wrong: '✗ Not quite. ', hdr: 'Packet header', arrow: ' → ', src: 'Source', dst: 'Destination', flags: 'Flags',
+      seq: 'Seq number', ack: 'Ack number', notset: 'not set', note: 'Note', spoofed: 'spoofed', cookie: 'cookie',
+      queue: 'Half-open queue', at: 'on the server', empty: 'empty', of: function (n, m) { return n + ' of ' + m; }, about: 'About this scene',
+      know: 'Who knows what', klg: 'Shaded values are secrets that never leave their owner; “?” is what that party cannot compute; “—” is what has not reached them.', q: '?' }
+  };
+  var ISL = /[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ₀₁₂₃₄₅₆₇₈₉](?:[A-Za-z0-9….:\/_\-–·→↔=+−×⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ₀₁₂₃₄₅₆₇₈₉ ?]*[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ₀₁₂₃₄₅₆₇₈₉?])?/g;
+  var LK = '<svg class="lk" viewBox="-4 -4.6 8 9" aria-hidden="true"><rect x="-3" y="-.6" width="6" height="4.4" rx=".9" fill="#B45309"/><path d="M-1.8,-.6 V-2 A1.8,1.8 0 0 1 1.8,-2 V-.6" fill="none" stroke="#B45309" stroke-width="1.3"/></svg>';
+  var seq = 0;
+  var esc = SC.esc;
+  /* topBar: محدِّد الشريط العلويّ الملتصق في التطبيق المضيف؛ يبقى المشهد كاملاً تحته وفوق أزرار التنقّل */
+  var CFG = { topBar: '#view-module .tabs', store: true };
+  function config(o) { for (var k in o) CFG[k] = o[k]; }
+  function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  function placeholder(key, d) { return '<section class="scn" data-scene="' + esc(d.scene) + '" data-key="' + esc(key) + '"></section>'; }
+  function mountAll(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.scn[data-scene]'), function (el) {
+      var D = SCENES[el.getAttribute('data-scene')];
+      if (D && !el.__scn) mount(el, D);
+    });
+  }
+
+  function mount(el, D) {
+    var L = (window.state && state.language === 'en') ? 'en' : 'ar', c = CH[L], N = D.steps.length, cur = 0, pre = 'scn' + (++seq) + '-';
+    el.__scn = true;
+    el.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr'); el.setAttribute('lang', L);
+    function t(o, k) { return (L === 'en' && o[k + '_en'] != null) ? o[k + '_en'] : o[k]; }
+    function iso(s) { return (L === 'ar' && s) ? String(s).replace(ISL, function (m) { return '\u2066' + m + '\u2069'; }) : s; }
+    var host = function (k) { return D.hosts[k]; };
+    var ep = function (x) { return typeof x === 'string' ? host(x).rows.map(function (r) { return r[1]; }).join(':') : x.ep; };
+    var nameOf = function (x) { return typeof x === 'string' ? t(host(x), 'name') : t(x, 'name'); };
+    var notes = (D.notes || []).map(function (sec) {
+      return '<h5>' + esc(t(sec, 'h')) + '</h5><ul>' + sec.items.map(function (it) { return '<li>' + esc(iso(t(it, 't'))) + '</li>'; }).join('') + '</ul>';
+    }).join('');
+    el.innerHTML = '<div class="diagram-title scn-name">📊 ' + esc(t(D, 'title')) + '</div>'
+      + (D.lead ? '<p class="scn-lead">' + esc(iso(t(D, 'lead'))) + '</p>' : '')
+      + '<div class="scn-ph"><div class="scn-count"></div><h4 class="scn-title"></h4><div class="scn-prog" aria-hidden="true"></div></div>'
+      + '<div class="scn-fig"><svg class="scn-svg" viewBox="0 20 400 332" role="img" aria-labelledby="' + pre + 'title ' + pre + 'cap" xmlns="http://www.w3.org/2000/svg"></svg></div>'
+      + '<p class="scn-cap" id="' + pre + 'cap" aria-live="polite"></p>'
+      + '<div class="scn-chips" aria-live="polite"></div>'
+      + '<div class="scn-cards"></div>'
+      + '<div class="scn-pq"></div>'
+      + '<div class="scn-nav"><button type="button" class="scn-prev">' + c.prev + '</button>'
+        + '<div class="scn-mid"><span class="scn-ct"></span><button type="button" class="scn-rep" title="' + c.replay + '" aria-label="' + c.replay + '">↻</button></div>'
+        + '<button type="button" class="scn-next">' + c.next + '</button></div>'
+      + (notes ? '<details class="scn-notes"><summary>' + c.about + '</summary><div class="scn-notes-b">' + notes + '</div></details>' : '');
+    el.querySelector('.scn-title').id = pre + 'title';
+    var $ = function (s) { return el.querySelector(s); }, svg = $('.scn-svg');
+
+    function segCard(g) {
+      var hl = g.hl || [], ch = function (k) { return hl.indexOf(k) >= 0 ? ' chg' : ''; };
+      var flags = ['SYN', 'ACK', 'FIN', 'RST'].map(function (f) { return '<span class="fl' + (g.flags.indexOf(f) >= 0 ? ' on' + ch(f) : '') + '">' + f + '</span>'; }).join('');
+      var end = function (k, x) { return '<span class="addr' + ch(k) + '">' + esc(ep(x)) + '</span>' + (typeof x !== 'string' && x.spoof ? '<span class="spf">' + c.spoofed + '</span>' : ''); };
+      var val = function (k, v) {
+        if (v == null) return '<span class="nil">— ' + c.notset + '</span>';
+        if (k === 'seq' && g.cookie) return '<span class="ckv">' + CK + '<span class="addr' + ch(k) + '">' + esc(v) + '</span></span><span class="gl">' + c.cookie + '</span>';
+        return '<span class="addr' + ch(k) + '">' + esc(v) + '</span>';
+      };
+      var sender = g.by || g.src, sh = typeof sender === 'string' ? host(sender) : host('V');
+      var card1 = '<div class="ac"><div class="ac-h"><i style="background:' + (sh.color || '#1F3864') + '"></i>' + c.hdr
+        + ' <small>' + esc(nameOf(sender)) + c.arrow + esc(nameOf(g.dst)) + '</small></div><table><tbody>'
+        + '<tr><th>' + c.src + '</th><td>' + end('src', g.src) + '</td></tr>'
+        + '<tr><th>' + c.dst + '</th><td>' + end('dst', g.dst) + '</td></tr>'
+        + '<tr><th>' + c.flags + '</th><td>' + flags + '</td></tr>'
+        + '<tr><th>' + c.seq + '</th><td>' + val('seq', g.seq) + '</td></tr>'
+        + '<tr><th>' + c.ack + '</th><td>' + val('ack', g.ack) + '</td></tr>'
+        + (g.note ? '<tr><th>' + c.note + '</th><td><span class="gl">' + esc(iso(t(g, 'note'))) + '</span></td></tr>' : '')
+        + '</tbody></table></div>';
+      return card1;
+    }
+    function queueCard(Q) {
+      var rows = Q.rows || [], size = (D.queue && D.queue.size) || 5;
+      var body = rows.length ? rows.map(function (r, i) {
+        return '<tr><th><i class="sq ' + (r.who || 'M') + '"></i>' + (i + 1) + '</th><td>'
+          + (r.old ? '<s class="addr">' + esc(r.old) + '</s>' : '') + '<span class="addr' + (r.old ? ' chg' : '') + '">' + esc(r.ep) + '</span></td>'
+          + '<td><span class="qs q-' + (r.t || r.who || 'M') + '">' + esc(iso(t(r, 's'))) + '</span></td></tr>';
+      }).join('') : '<tr><td colspan="3"><span class="nil">' + c.empty + '</span></td></tr>';
+      var icon = function (r) { return r.t === 'ck' ? CK : '<span class="xi ' + r.t + '">' + (r.t === 'bad' ? '✕' : r.t === 'ok' ? '✓' : '–') + '</span>'; };
+      var extra = (Q.extra || []).map(function (r) {
+        return '<tr class="xr"><th>' + icon(r) + '</th><td><span class="addr">' + esc(r.ep) + '</span></td><td><span class="qs q-' + r.t + '">' + esc(iso(t(r, 's'))) + '</span></td></tr>';
+      }).join('');
+      var slots = ''; for (var i = 0; i < size; i++) slots += '<i class="' + (rows[i] ? (rows[i].who || 'M') : '') + '"></i>';
+      var card2 = '<div class="ac qc"><div class="ac-h"><i style="background:#B91C1C"></i>' + c.queue + ' <small>' + c.at + '</small></div><table><tbody>'
+        + body + extra + '</tbody></table>'
+        + '<div class="blg"><span class="slots" aria-hidden="true">' + slots + '</span><span><b>' + c.of(rows.length, size) + '</b> · ' + esc(t(Q, 'note')) + '</span></div></div>';
+      return card2;
+    }
+    /* رياضياتٌ تُكتب من اليسار: ^x أو ^{xy} أسٌّ مرفوع، و\n سطرٌ جديد */
+    function fmt(v) { return esc(v).replace(/\^\{([^}]*)\}|\^([A-Za-z0-9]+)/g, function (m, p, r) { return '<sup>' + (p || r) + '</sup>'; }).replace(/\n/g, '<br>'); }
+    function dot(k) { var h = D.hosts[k]; return '<i class="dot" style="background:' + ((h && h.color) || '#1F3864') + '"></i>'; }
+    /* بطاقة الحساب: من يحسب، وماذا يحسب، أو جملةٌ قصيرة */
+    function calcCard(C) {
+      var rows = (C.rows || []).map(function (r) {
+        var th = r.who ? '<span class="who">' + dot(r.who) + esc(nameOf(r.who)) + '</span>' : esc(t(r, 'k'));
+        var td = r.v != null ? '<span class="mth' + (r.hl ? ' chg' : '') + '">' + fmt(r.v) + '</span>' : '<span class="tx">' + esc(iso(t(r, 'x'))) + '</span>';
+        return '<tr><th>' + th + '</th><td>' + td + '</td></tr>';
+      }).join('');
+      return '<div class="ac cc"><div class="ac-h"><i style="background:' + (C.col || '#1F3864') + '"></i>' + esc(t(C, 'h')) + (C.sub ? ' <small>' + esc(t(C, 'sub')) + '</small>' : '') + '</div><table><tbody>' + rows
+        + (C.note ? '<tr><th></th><td><span class="gl">' + esc(iso(t(C, 'note'))) + '</span></td></tr>' : '') + '</tbody></table></div>';
+    }
+    /* بطاقة المعرفة: صفوفٌ للقيم وأعمدةٌ للأطراف؛ *سرّ، +جديد في هذه الخطوة، ? يتعذّر حسابه */
+    function knowCard(K) {
+      var head = '<tr><th></th>' + K.cols.map(function (k) { return '<th>' + dot(k) + esc(nameOf(k)) + '</th>'; }).join('') + '</tr>';
+      var cell = function (x) {
+        if (x == null || x === '') return '<span class="kn">—</span>';
+        var o = typeof x === 'string' ? { v: x } : x, v = o.v, nw = false, sec = false;
+        if (v === '?') return '<span class="kq">' + c.q + '</span>';
+        if (v.charAt(0) === '+') { nw = true; v = v.slice(1); }
+        if (v.charAt(0) === '*') { sec = true; v = v.slice(1); }
+        if (v === '✓' || v === '✗') return '<span class="' + (v === '✓' ? 'kok' : 'kno') + (nw ? ' chg' : '') + '">' + v + '</span>' + (o.n ? '<span class="kn2">' + esc(iso(t(o, 'n'))) + '</span>' : '');
+        return '<span class="kv' + (sec ? ' sec' : '') + (nw ? ' chg' : '') + '">' + (sec ? LK : '') + fmt(v) + '</span>' + (o.n ? '<span class="kn2">' + esc(iso(t(o, 'n'))) + '</span>' : '');
+      };
+      var body = K.rows.map(function (r) {
+        return '<tr><th>' + (r.s ? '<b class="sym">' + esc(r.s) + '</b><wbr>' : '') + '<span class="kl">' + esc(iso(t(r, 'k'))) + '</span></th>'
+          + r.c.map(function (x) { return '<td>' + cell(x) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      return '<div class="ac kc"><div class="ac-h"><i style="background:#7C3AED"></i>' + c.know + '</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>'
+        + '<div class="blg">' + esc(iso(K.foot ? t(K, 'foot') : c.klg)) + '</div></div>';
+    }
+    function cards(st) {
+      var one = st.seg ? segCard(st.seg) : st.calc ? calcCard(st.calc) : '', two = st.queue ? queueCard(st.queue) : st.know ? knowCard(st.know) : '';
+      $('.scn-cards').innerHTML = one + two;
+    }
+    function chips(st) {
+      $('.scn-chips').innerHTML = (st.state || []).map(function (s) { return '<span class="chip ' + s.t + '"><i></i>' + esc(iso(t(s, 'k'))) + ': <b>' + esc(iso(t(s, 'v'))) + '</b></span>'; }).join('');
+    }
+    function predict(st) {
+      var box = $('.scn-pq'), p = st.predict;
+      if (!p) { box.hidden = true; box.innerHTML = ''; return; }
+      box.hidden = false;
+      var dr = L === 'ar' ? 'rtl' : 'ltr';
+      box.innerHTML = '<div class="pq-t">' + c.predict + '</div><div class="pq-q" dir="' + dr + '">' + esc(iso(t(p, 'q'))) + '</div><div class="pq-o">'
+        + p.opts.map(function (o, k) { return '<button type="button" dir="' + dr + '" data-k="' + k + '">' + esc(iso(t(o, 't'))) + '</button>'; }).join('') + '</div><div class="pq-w" dir="' + dr + '" aria-live="polite"></div>';
+      Array.prototype.forEach.call(box.querySelectorAll('.pq-o button'), function (b) {
+        b.addEventListener('click', function () {
+          var k = +b.getAttribute('data-k'), ok = !!p.opts[k].ok;
+          Array.prototype.forEach.call(box.querySelectorAll('.pq-o button'), function (x, j) { x.disabled = true; if (p.opts[j].ok) x.classList.add('right'); });
+          if (!ok) b.classList.add('wrong');
+          box.querySelector('.pq-w').textContent = (ok ? c.right : c.wrong) + iso(t(p, 'why'));
+          var nx = $('.scn-next'); nx.classList.remove('nudge'); void nx.offsetWidth; nx.classList.add('nudge');
+        });
+      });
+    }
+    /* إن لم يكن المشهد ظاهراً كاملاً بين شريط التبويبات الملتصق وأزرار التنقّل، يُعاد إلى النظر ثمّ تبدأ حركته من أوّلها */
+    function keepInView() {
+      var top = 0, tabs = CFG.topBar ? document.querySelector(CFG.topBar) : null;
+      if (tabs) { var cs = getComputedStyle(tabs); if (cs.position === 'sticky' || cs.position === 'fixed') top = Math.max(0, tabs.getBoundingClientRect().bottom); }
+      var head = $('.scn-ph').getBoundingClientRect(), fig = $('.scn-fig').getBoundingClientRect(), navTop = $('.scn-nav').getBoundingClientRect().top;
+      if (head.top >= top - 2 && fig.bottom <= navTop + 2) return;
+      try { window.scrollBy({ top: head.top - top - 8, behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { window.scrollBy(0, head.top - top - 8); }
+      var done = false;
+      var restart = function () { if (done) return; done = true; document.removeEventListener('scrollend', restart); try { svg.setCurrentTime(0); } catch (e) {} };
+      document.addEventListener('scrollend', restart);
+      setTimeout(restart, 700);
+    }
+    function show(i, user) {
+      cur = Math.max(0, Math.min(N - 1, i));
+      var st = D.steps[cur];
+      $('.scn-count').textContent = c.step(cur, N);
+      $('.scn-title').textContent = t(st, 'title');
+      var prog = $('.scn-prog'), ph = '';
+      prog.style.gridTemplateColumns = 'repeat(' + N + ',minmax(0,1fr))';
+      for (var k = 0; k < N; k++) ph += '<i class="' + (k < cur ? 'on' : k === cur ? 'cur' : '') + '"></i>';
+      prog.innerHTML = ph;
+      SC.apply(svg, D, st);
+      $('.scn-cap').textContent = iso(t(st, 'caption'));
+      chips(st); cards(st); predict(st);
+      $('.scn-prev').disabled = cur === 0;
+      $('.scn-next').disabled = cur === N - 1;
+      $('.scn-next').textContent = cur === N - 1 ? c.done : c.next;
+      $('.scn-ct').textContent = (cur + 1) + ' / ' + N;
+      if (user) keepInView();
+      if (CFG.store) try { localStorage.setItem('scn:' + (D.id || el.getAttribute('data-scene')) + ':step', String(cur)); } catch (e) {}
+    }
+    SC.build(svg, D, L, pre);
+    var saved = 0;
+    if (CFG.store) try { saved = +localStorage.getItem('scn:' + (D.id || el.getAttribute('data-scene')) + ':step') || 0; } catch (e) {}
+    show(saved);
+    /* الأسهم: في العربية يتقدّم السهم الأيسر، وفي الإنجليزية الأيمن؛ يكفي أن يكون التركيز داخل المشهد */
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !el.__scn) return;
+      var tg = e.target && e.target.tagName;
+      if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+      var fwd = L === 'ar' ? 'ArrowLeft' : 'ArrowRight', bwd = L === 'ar' ? 'ArrowRight' : 'ArrowLeft';
+      if (e.key === fwd && cur < N - 1) { e.preventDefault(); show(cur + 1, true); }
+      else if (e.key === bwd && cur > 0) { e.preventDefault(); show(cur - 1, true); }
+    });
+    /* تتيح للصفحة المضيفة حفظ موضع القارئ واستعادته */
+    el.__scnShow = function (i) { show(i); }; el.__scnCur = function () { return cur; };
+    $('.scn-prev').addEventListener('click', function () { show(cur - 1, true); });
+    $('.scn-next').addEventListener('click', function () { show(cur + 1, true); });
+    $('.scn-rep').addEventListener('click', function () { SC.apply(svg, D, D.steps[cur]); keepInView(); });
+  }
+
+  return { placeholder: placeholder, mountAll: mountAll, config: config };
+})();
+
+</script>
+<script>
+SCENES.dh_ch8 = {"id":"dh_ch8","type":"scene","hub":"C","pos":{"A":[280,150],"B":[120,230],"C":[200,190],"E":[280,230],"M":[120,150]},"hosts":{"A":{"name":"أليس","name_en":"Alice","kind":"token","char":"alice","color":"#2563EB"},"B":{"name":"بوب","name_en":"Bob","kind":"token","char":"bob","color":"#059669"},"C":{"name":"الإنترنت","name_en":"Internet","kind":"cloud"},"E":{"name":"إيف","name_en":"Eve","kind":"token","char":"eve","color":"#7C3AED","tap":true},"M":{"name":"مالوري","name_en":"Mallory","kind":"token","char":"mallory","color":"#B91C1C"}},"plates":[{"id":"t-A","h":"A","cx":280,"cy":70,"dir":"down","tx":280,"tl":5},{"id":"t-M","h":"M","cx":120,"cy":70,"dir":"down","tx":120,"tl":5},{"id":"t-B","h":"B","cx":120,"cy":263,"dir":"up","tx":120,"tl":6},{"id":"t-E","h":"E","cx":280,"cy":263,"dir":"up","tx":280,"tl":6}],"pills":{"pg":{"at":[200,118],"t":"p = 23 · g = 5","ico":"globe","tone":"slate"},"a":{"at":[344,108],"t":"a = 6","ico":"lock","tone":"amber"},"A":{"at":[344,128],"t":"A = 8","ico":"globe","tone":"blue"},"KA":{"at":[344,148],"t":"K = 6","ico":"key","tone":"gold"},"KAM":{"at":[344,148],"t":"K = 9","ico":"key","tone":"gold"},"b":{"at":[52,206],"t":"b = 3","ico":"lock","tone":"amber"},"B":{"at":[52,226],"t":"B = 10","ico":"globe","tone":"green"},"KB":{"at":[52,246],"t":"K = 6","ico":"key","tone":"gold"},"KBM":{"at":[52,246],"t":"K = 20","ico":"key","tone":"gold"},"Ev":{"at":[346,214],"t":"p g A B","ico":"eye","tone":"violet"},"Eq":{"at":[346,234],"t":"K = ?","ico":"q","tone":"red"},"m":{"at":[52,104],"t":"m = 9","ico":"lock","tone":"amber"},"Mv":{"at":[52,124],"t":"M = 11","ico":"globe","tone":"red"},"K1":{"at":[52,144],"t":"K₁ = 9","ico":"key","tone":"gold"},"K2":{"at":[52,164],"t":"K₂ = 20","ico":"key","tone":"gold"}},"title":"تبادل مفاتيح Diffie–Hellman","title_en":"Diffie–Hellman key exchange","lead":"سرٌّ مشترك من قيمٍ علنية: تتبّع أرقام المثال المحلول في الكتاب خطوةً خطوة، وما تراه إيف، وأين يحتاج التبادل إلى المصادقة.","lead_en":"A shared secret from public values: follow the book's worked example step by step, see what Eve sees, and where the exchange needs authentication.","steps":[{"title":"اتّفاقٌ علنيّ","title_en":"A public agreement","hide":["M"],"badges":["pg"],"flows":[{"p":["A","C","B"],"c":"blue","label":"p=23 g=5","d":0.25,"rm":0.62},{"p":["C","E"],"c":"blue","label":"p=23 g=5","d":1.3,"rm":false,"faint":true}],"state":[{"k":"القناة","k_en":"Channel","v":"علنيّة يراها الجميع","v_en":"public, seen by all","t":"warn"},{"k":"الأسرار","k_en":"Secrets","v":"لم تُختَر بعد","v_en":"not chosen yet","t":"neu"}],"calc":{"h":"المعطيات العلنية","h_en":"Public parameters","col":"#64748B","rows":[{"k":"عددٌ أوّليّ","k_en":"Prime","v":"p = 23"},{"k":"المولّد","k_en":"Generator","v":"g = 5"}],"note":"يتّفق عليهما الطرفان علناً، ويراهما كلّ من على القناة.","note_en":"Agreed in the open; anyone on the channel sees them."},"know":{"cols":["A","B","E"],"rows":[{"s":"p","k":"عددٌ أوّليّ","k_en":"prime","c":["+23","+23","+23"]},{"s":"g","k":"المولّد","k_en":"generator","c":["+5","+5","+5"]},{"s":"a","k":"سرّ أليس","k_en":"Alice's secret","c":[null,null,null]},{"s":"b","k":"سرّ بوب","k_en":"Bob's secret","c":[null,null,null]},{"s":"A","k":"قيمة أليس","k_en":"Alice's value","c":[null,null,null]},{"s":"B","k":"قيمة بوب","k_en":"Bob's value","c":[null,null,null]},{"s":"K","k":"المفتاح المشترك","k_en":"shared key","c":[null,null,null]}]},"caption":"تريد أليس وبوب مفتاحاً سرّياً مشتركاً، ولا قناة آمنة بينهما بعد. يبدآن بالاتفاق علناً عبر الإنترنت على عددٍ أوّليّ p = 23 ومولّدٍ g = 5. إيف متنصّتةٌ سلبية تصلها نسخةٌ من كلّ ما يعبر القناة، فهي تعرف العددين أيضاً، ولا ضير في ذلك: هما علنيّان بالتصميم.","caption_en":"Alice and Bob want a shared secret key, but there is no secure channel between them yet. They start by agreeing in the open, over the Internet, on a prime p = 23 and a generator g = 5. Eve is a passive eavesdropper who gets a copy of everything on the channel, so she knows both numbers too. That is fine: they are public by design.","predict":{"q":"إيف تعرف الآن p وg. هل يُضعف ذلك التبادل؟","q_en":"Eve now knows p and g. Does that weaken the exchange?","opts":[{"t":"لا، فهما علنيّان بالتصميم، والأمان في أسرارٍ لن تعبر القناة","t_en":"No: they are public by design, and the security lies in secrets that never cross the channel","ok":true},{"t":"نعم، كان يجب تشفيرهما قبل الإرسال","t_en":"Yes: they should have been encrypted before sending","ok":false},{"t":"نعم، فمعرفة g تكشف المفتاح","t_en":"Yes: knowing g reveals the key","ok":false}],"why":"يقوم أمان التبادل على أسرارٍ يختارها كلّ طرف ولا يرسلها، لا على إخفاء p وg. ولو احتاج الطرفان قناةً مشفّرة ليتّفقا عليهما لعادا إلى معضلة «قناةٍ آمنة لتأسيس قناةٍ آمنة» التي جاء Diffie–Hellman ليكسرها.","why_en":"The exchange's security rests on secrets each side picks and never sends, not on hiding p and g. If they needed an encrypted channel to agree on them, they would be back at the 'secure channel to build a secure channel' dilemma that Diffie–Hellman exists to break."}},{"title":"سرّان لا يغادران","title_en":"Two secrets that stay home","hide":["M"],"badges":["pg","a","b"],"flows":[],"period":3.2,"pulses":[{"h":"A","t":0.3,"c":"amber"},{"h":"B","t":1.1,"c":"amber"}],"state":[{"k":"a وb","k_en":"a and b","v":"لا يعبران القناة","v_en":"never cross the channel","t":"ok"},{"k":"إيف","k_en":"Eve","v":"لم يصلها جديد","v_en":"nothing new to see","t":"ok"}],"calc":{"h":"سرّان لا يغادران الجهاز","h_en":"Two secrets that stay on the device","col":"#D97706","rows":[{"who":"A","v":"a = 6"},{"who":"B","v":"b = 3"}],"note":"لا يُرسَل أيٌّ منهما، ولا يحتاج أحد الطرفين سرّ الآخر.","note_en":"Neither is sent, and neither side needs the other's."},"know":{"cols":["A","B","E"],"rows":[{"s":"p","k":"عددٌ أوّليّ","k_en":"prime","c":["23","23","23"]},{"s":"g","k":"المولّد","k_en":"generator","c":["5","5","5"]},{"s":"a","k":"سرّ أليس","k_en":"Alice's secret","c":["+*6",null,null]},{"s":"b","k":"سرّ بوب","k_en":"Bob's secret","c":[null,"+*3",null]},{"s":"A","k":"قيمة أليس","k_en":"Alice's value","c":[null,null,null]},{"s":"B","k":"قيمة بوب","k_en":"Bob's value","c":[null,null,null]},{"s":"K","k":"المفتاح المشترك","k_en":"shared key","c":[null,null,null]}]},"caption":"يختار كلٌّ منهما سرّاً لنفسه: أليس a = 6، وبوب b = 3. لا يُرسَل أيٌّ منهما، فلا تعبر القناة حزمةٌ في هذه الخطوة. لا يعرف بوب سرّ أليس ولا تعرف أليس سرّ بوب، ولن يحتاج أحدهما إليه. هذان الرقمان هما ما يحمي التبادل كلّه.","caption_en":"Each picks a secret of their own: Alice a = 6, Bob b = 3. Neither is sent, so no packet crosses the channel in this step. Bob does not know Alice's secret and Alice does not know Bob's, and neither will ever need it. These two numbers are what protect the whole exchange.","predict":{"q":"هل يحتاج بوب أن يعرف سرّ أليس a ليصلا إلى المفتاح نفسه؟","q_en":"Does Bob need to know Alice's secret a for them to reach the same key?","opts":[{"t":"لا، يكفي كلّاً منهما سرّه وما يصله علناً من الآخر","t_en":"No: each needs only their own secret and what the other sends in the open","ok":true},{"t":"نعم، لا بدّ أن يتبادلا السرّين","t_en":"Yes: they must swap secrets","ok":false},{"t":"نعم، بعد تشفير السرّ أوّلاً","t_en":"Yes, once the secret is encrypted first","ok":false}],"why":"يكفي كلّاً منهما سرّه وما يصله علناً من الآخر: ترفع أليس B إلى a، ويرفع بوب A إلى b، فيلتقيان عند gᵃᵇ. الخطوتان التاليتان تُريانك ذلك بالأرقام.","why_en":"Each needs only their own secret and what the other sends in the open: Alice raises B to a, Bob raises A to b, and both meet at gᵃᵇ. The next two steps show it with numbers."}},{"title":"قيمٌ علنيّة على القناة","title_en":"Public values on the channel","hide":["M"],"badges":["pg","a","b","A","B","Ev"],"at":{"Ev":{"f":1}},"flows":[{"p":["A","C","B"],"c":"blue","label":"A = 8","d":0.25,"rm":0.62},{"p":["C","E"],"c":"blue","label":"A = 8","d":1.3,"rm":false,"faint":true},{"p":["B","C","A"],"c":"green","label":"B = 10","d":2.45,"rm":0.62},{"p":["C","E"],"c":"green","label":"B = 10","d":3.5,"rm":false,"faint":true}],"state":[{"k":"إيف ترى","k_en":"Eve sees","v":"p وg وA وB","v_en":"p, g, A and B","t":"warn"},{"k":"a وb","k_en":"a and b","v":"ما زالا سرّين","v_en":"still secret","t":"ok"}],"calc":{"h":"القيم العلنية","h_en":"Public values","col":"#2563EB","rows":[{"who":"A","v":"A = g^a mod p\n= 5^6 mod 23 = 8"},{"who":"B","v":"B = g^b mod p\n= 5^3 mod 23 = 10"}],"note":"يُرسَلان علناً، فتصل إيف نسخةٌ من كلٍّ منهما.","note_en":"Both are sent in the open, so Eve gets a copy of each."},"know":{"cols":["A","B","E"],"rows":[{"s":"p","k":"عددٌ أوّليّ","k_en":"prime","c":["23","23","23"]},{"s":"g","k":"المولّد","k_en":"generator","c":["5","5","5"]},{"s":"a","k":"سرّ أليس","k_en":"Alice's secret","c":["*6",null,null]},{"s":"b","k":"سرّ بوب","k_en":"Bob's secret","c":[null,"*3",null]},{"s":"A","k":"قيمة أليس","k_en":"Alice's value","c":["+8","+8","+8"]},{"s":"B","k":"قيمة بوب","k_en":"Bob's value","c":["+10","+10","+10"]},{"s":"K","k":"المفتاح المشترك","k_en":"shared key","c":[null,null,null]}]},"caption":"تحسب أليس قيمتها العلنية A = 5⁶ mod 23 = 8 وترسلها، ثمّ يحسب بوب B = 5³ mod 23 = 10 ويرسلها. يعبر الرقمان القناة مكشوفين، فتصل إيفَ نسخةٌ من كلٍّ منهما. دخل السرّان a وb في الحساب، لكنّهما لا يظهران في الناتج: لا شيء في الرقم 8 يدلّ على أنّ الأسّ كان 6.","caption_en":"Alice computes her public value A = 5⁶ mod 23 = 8 and sends it; then Bob computes B = 5³ mod 23 = 10 and sends it. Both numbers cross the channel in the clear, so Eve gets a copy of each. The secrets a and b went into the calculation but do not show in the result: nothing in the number 8 reveals that the exponent was 6.","predict":{"q":"لدى إيف g = 5 وp = 23 وA = 8. ما الذي تحتاجه لتعرف سرّ أليس a؟","q_en":"Eve has g = 5, p = 23 and A = 8. What does she need in order to learn Alice's secret a?","opts":[{"t":"أن تجد الأسّ a في 5ᵃ mod 23 = 8، وهو اللوغاريتم المنفصل","t_en":"To find the exponent a in 5ᵃ mod 23 = 8: the discrete logarithm","ok":true},{"t":"أن تقسم 8 على 5","t_en":"To divide 8 by 5","ok":false},{"t":"لا شيء، فالسرّ a ظاهرٌ في A","t_en":"Nothing: a is visible inside A","ok":false}],"why":"عمليّة الباقي تُخفي الأسّ: الحساب إلى الأمام سهل، وعكسه لا يكون إلا بالبحث. بأرقامٍ صغيرة كهذه يكفي التجريب، وبأعدادٍ ضخمة يصير غير عمليّ، كما سترى في الخطوة الخامسة.","why_en":"The modulo operation hides the exponent: computing forwards is easy, going backwards is a search. With numbers this small, trying values works; with huge numbers it becomes impractical, as step 5 shows."}},{"title":"المفتاح نفسه من الجهتين","title_en":"The same key on both sides","hide":["M"],"badges":["pg","a","b","A","B","Ev","KA","KB","Eq"],"at":{"KA":0.8,"KB":1.6,"Eq":2.2},"flows":[],"period":3.8,"pulses":[{"h":"A","t":0.3,"c":"gold"},{"h":"B","t":1.1,"c":"gold"}],"state":[{"k":"K","k_en":"K","v":"لدى أليس وبوب","v_en":"held by Alice and Bob","t":"ok"},{"k":"K على القناة","k_en":"K on the channel","v":"لم يعبرها قطّ","v_en":"never sent","t":"ok"}],"calc":{"h":"المفتاح المشترك","h_en":"The shared key","col":"#B45309","rows":[{"who":"A","v":"K = B^a mod p\n= 10^6 mod 23 = 6"},{"who":"B","v":"K = A^b mod p\n= 8^3 mod 23 = 6"}],"note":"حسابان مختلفان وناتجٌ واحد: gᵃᵇ mod p = 5¹⁸ mod 23 = 6.","note_en":"Two different calculations, one result: gᵃᵇ mod p = 5¹⁸ mod 23 = 6."},"know":{"cols":["A","B","E"],"rows":[{"s":"p","k":"عددٌ أوّليّ","k_en":"prime","c":["23","23","23"]},{"s":"g","k":"المولّد","k_en":"generator","c":["5","5","5"]},{"s":"a","k":"سرّ أليس","k_en":"Alice's secret","c":["*6",null,null]},{"s":"b","k":"سرّ بوب","k_en":"Bob's secret","c":[null,"*3",null]},{"s":"A","k":"قيمة أليس","k_en":"Alice's value","c":["8","8","8"]},{"s":"B","k":"قيمة بوب","k_en":"Bob's value","c":["10","10","10"]},{"s":"K","k":"المفتاح المشترك","k_en":"shared key","c":["+6","+6","?"]}]},"caption":"يرفع كلٌّ منهما ما وصله إلى سرّه: أليس 10⁶ mod 23 = 6، وبوب 8³ mod 23 = 6. حسابان مختلفان وناتجٌ واحد، لأنّ كليهما يساوي 5 مرفوعاً إلى a × b = 18، أي K = gᵃᵇ mod p. لم يعبر K القناة قطّ، وصار لدى الطرفين المفتاح نفسه.","caption_en":"Each raises what they received to their own secret: Alice 10⁶ mod 23 = 6, Bob 8³ mod 23 = 6. Two different calculations, one result, because both equal 5 raised to a × b = 18, that is K = gᵃᵇ mod p. K never crossed the channel, and both sides now hold the same key.","predict":{"q":"لماذا يصل الحسابان المختلفان إلى الرقم نفسه؟","q_en":"Why do the two different calculations reach the same number?","opts":[{"t":"لأنّ (gᵇ)ᵃ = (gᵃ)ᵇ = gᵃᵇ، وعمليّة الباقي تحفظ ذلك","t_en":"Because (gᵇ)ᵃ = (gᵃ)ᵇ = gᵃᵇ, and the modulo keeps it so","ok":true},{"t":"لأنّ 10 و8 متقاربان","t_en":"Because 10 and 8 are close","ok":false},{"t":"مصادفةٌ في هذه الأرقام","t_en":"A coincidence of these numbers","ok":false}],"why":"رفع القوّة مرّتين يضرب الأسّين: (5³)⁶ و(5⁶)³ كلاهما 5¹⁸، وأخذ الباقي في كلّ مرحلة لا يغيّر النتيجة. فالتطابق مضمونٌ مهما كان السرّان.","why_en":"Raising to a power twice multiplies the exponents: (5³)⁶ and (5⁶)³ are both 5¹⁸, and taking the remainder at each stage does not change the result. The match is guaranteed whatever the two secrets are."}},{"title":"ما تستطيعه إيف","title_en":"What Eve can do","hide":["M"],"badges":["pg","a","b","A","B","Ev","KA","KB","Eq"],"flows":[],"period":3.6,"pulses":[{"h":"E","t":0.3,"c":"violet"},{"h":"E","t":1.9,"c":"violet"}],"state":[{"k":"أرقام المثال","k_en":"Example numbers","v":"تُكسَر بالتجريب","v_en":"broken by trial","t":"bad"},{"k":"p بطول 2048 بتاً","k_en":"A 2048-bit p","v":"آمنٌ عملياً","v_en":"secure in practice","t":"ok"}],"calc":{"h":"مسألة إيف","h_en":"Eve's problem","col":"#7C3AED","rows":[{"k":"تعرف","k_en":"She has","v":"p = 23 · g = 5\nA = 8 · B = 10"},{"k":"تحتاج","k_en":"She needs","v":"5^a mod 23 = 8\n→ a = ?"},{"k":"بأرقام المثال","k_en":"Example numbers","x":"تجرّب a = 1، 2، 3… فتجد 6 فوراً","x_en":"tries a = 1, 2, 3… and finds 6 at once"},{"k":"بالحجم الحقيقي","k_en":"At real size","x":"p بطول 2048 بتاً: لا سبيل عمليّ","x_en":"a 2048-bit p: no practical way"}]},"know":{"cols":["A","B","E"],"rows":[{"s":"p","k":"عددٌ أوّليّ","k_en":"prime","c":["23","23","23"]},{"s":"g","k":"المولّد","k_en":"generator","c":["5","5","5"]},{"s":"a","k":"سرّ أليس","k_en":"Alice's secret","c":["*6",null,null]},{"s":"b","k":"سرّ بوب","k_en":"Bob's secret","c":[null,"*3",null]},{"s":"A","k":"قيمة أليس","k_en":"Alice's value","c":["8","8","8"]},{"s":"B","k":"قيمة بوب","k_en":"Bob's value","c":["10","10","10"]},{"s":"K","k":"المفتاح المشترك","k_en":"shared key","c":["6","6","?"]}]},"caption":"لم يفت إيفَ شيءٌ ممّا عبر القناة: p وg وA وB. لكنّ K لا يُحسب من هذه الأربعة مباشرة؛ عليها أن تستخرج أحد السرّين، كأن تجد a يحقّق 5ᵃ mod 23 = 8. بأرقام المثال تجرّب القيم واحدةً واحدة فتصل إلى 6 في لحظة، ولذلك لا تصلح الأرقام الصغيرة إلا للتعليم. أمّا مع عددٍ أوّليّ طوله 2048 بتاً فلا يُعرف سبيلٌ عمليّ لاستخراج a، وهذه هي صعوبة اللوغاريتم المنفصل.","caption_en":"Eve missed nothing that crossed the channel: p, g, A and B. But K cannot be computed from those four directly; she must extract one of the secrets, for example find the a for which 5ᵃ mod 23 = 8. With the example's numbers she tries the values one by one and reaches 6 in an instant, which is why small numbers are only for teaching. With a 2048-bit prime there is no known practical way to extract a: that is the discrete logarithm problem.","predict":{"q":"ما الذي يجعل التبادل آمناً في الاستعمال الحقيقيّ؟","q_en":"What makes the exchange secure in real use?","opts":[{"t":"أنّ ضخامة p تجعل استخراج a أو b غير عمليّ","t_en":"A huge p makes extracting a or b impractical","ok":true},{"t":"أنّ إيف لا ترى A وB","t_en":"Eve cannot see A and B","ok":false},{"t":"أنّ g يبقى سرّاً","t_en":"g is kept secret","ok":false}],"why":"المتنصّت يرى A وB دائماً، وg علنيّ. الأمان كلّه في أنّ عكس gᵃ mod p للوصول إلى a غير عمليّ حين يكون p ضخماً.","why_en":"An eavesdropper always sees A and B, and g is public. All the security lies in the fact that reversing gᵃ mod p to get a is impractical when p is huge."}},{"title":"من التبادل إلى التشفير","title_en":"From exchange to encryption","hide":["M"],"badges":["KA","KB","Ev","Eq"],"flows":[{"p":["A","C","B"],"c":"blue","label":"AES","d":0.25,"rm":0.62,"lk":true},{"p":["C","E"],"c":"blue","label":"AES","d":1.3,"rm":false,"faint":true,"lk":true},{"p":["B","C","A"],"c":"green","label":"AES","d":2.45,"rm":0.62,"lk":true},{"p":["C","E"],"c":"green","label":"AES","d":3.5,"rm":false,"faint":true,"lk":true}],"state":[{"k":"الرسائل","k_en":"Messages","v":"مشفّرة بـ AES","v_en":"encrypted with AES","t":"ok"},{"k":"إيف ترى","k_en":"Eve sees","v":"نصّاً مشفّراً","v_en":"ciphertext","t":"ok"}],"calc":{"h":"من التبادل إلى التشفير","h_en":"From exchange to encryption","col":"#0F766E","rows":[{"k":"مفتاح الجلسة","k_en":"Session key","x":"يُشتقّ من K","x_en":"derived from K"},{"k":"التشفير","k_en":"Encryption","x":"AES متناظر في الاتجاهين","x_en":"symmetric AES, both ways"},{"k":"دور Diffie–Hellman","k_en":"Diffie–Hellman's role","x":"يولّد المفتاح ولا يشفّر الرسائل","x_en":"makes the key, encrypts nothing"}]},"know":{"cols":["A","B","E"],"rows":[{"s":"p","k":"عددٌ أوّليّ","k_en":"prime","c":["23","23","23"]},{"s":"g","k":"المولّد","k_en":"generator","c":["5","5","5"]},{"s":"a","k":"سرّ أليس","k_en":"Alice's secret","c":["*6",null,null]},{"s":"b","k":"سرّ بوب","k_en":"Bob's secret","c":[null,"*3",null]},{"s":"A","k":"قيمة أليس","k_en":"Alice's value","c":["8","8","8"]},{"s":"B","k":"قيمة بوب","k_en":"Bob's value","c":["10","10","10"]},{"s":"K","k":"المفتاح المشترك","k_en":"shared key","c":["6","6","?"]}]},"caption":"صار K مفتاح الجلسة: تُشتقّ منه مفاتيح تشفيرٍ متناظر، مثل AES، تحمي الرسائل في الاتجاهين. لاحظ أنّ Diffie–Hellman نفسه لم يشفّر شيئاً؛ هو يولّد المفتاح فقط، ثمّ يتولّى التشفير المتناظر الرسائل بسرعته. وما زالت إيف تتلقّى نسخاً، لكنّها نصٌّ مشفَّر لا تقرؤه دون K.","caption_en":"K becomes the session key: symmetric encryption keys, such as for AES, are derived from it and protect messages in both directions. Note that Diffie–Hellman itself encrypted nothing; it only makes the key, and fast symmetric encryption then handles the messages. Eve still gets copies, but they are ciphertext she cannot read without K.","predict":{"q":"أيّ العبارات تصف Diffie–Hellman بدقّة؟","q_en":"Which statement describes Diffie–Hellman accurately?","opts":[{"t":"يولّد مفتاحاً مشتركاً ولا يشفّر الرسائل","t_en":"It produces a shared key and encrypts no messages","ok":true},{"t":"يشفّر الرسائل بالمفتاحين العام والخاص","t_en":"It encrypts messages with a public and a private key","ok":false},{"t":"يرسل المفتاح مشفّراً إلى الطرف الآخر","t_en":"It sends the key, encrypted, to the other side","ok":false}],"why":"يقصر الكتاب التبادل على توليد المفاتيح، ويُستعمَل المفتاح الناتج في خوارزميةٍ متناظرة. والخيار الأخير يصف التشفير الهجين، حيث يُشفَّر مفتاح الجلسة بالمفتاح العام ويُرسَل؛ أمّا هنا فلا يُرسَل المفتاح أصلاً.","why_en":"The book limits the exchange to producing keys; the resulting key is then used by a symmetric algorithm. The last option describes hybrid encryption, where the session key is encrypted with a public key and sent; here the key is never sent at all."}},{"title":"الحدّ: مع من أتكلّم؟","title_en":"The limit: who am I talking to?","dim":["E"],"badges":["a","A","KAM","b","B","KBM","m","Mv","K1","K2"],"cables":{"M":"red"},"at":{"K1":{"f":0},"K2":{"f":1},"KBM":{"f":2},"KAM":{"f":3}},"flows":[{"p":["A","C","M"],"c":"blue","label":"A = 8","d":0.25,"rm":false},{"p":["B","C","M"],"c":"green","label":"B = 10","d":1.0,"rm":false},{"p":["M","C","B"],"c":"red","label":"M = 11","d":3.15,"rm":0.3},{"p":["M","C","A"],"c":"red","label":"M = 11","d":3.75,"rm":0.62}],"pulses":[{"h":"M","t":{"f":0},"c":"red"},{"h":"M","t":{"f":1},"c":"red"},{"h":"B","t":{"f":2},"c":"gold"},{"h":"A","t":{"f":3},"c":"gold"}],"state":[{"k":"المصادقة","k_en":"Authentication","v":"غائبة","v_en":"missing","t":"bad"},{"k":"المفتاح","k_en":"Key","v":"9 مع أليس و20 مع بوب","v_en":"9 with Alice, 20 with Bob","t":"bad"},{"k":"العلاج","k_en":"Remedy","v":"توقيع القيم العلنية","v_en":"sign the public values","t":"ok"}],"calc":{"h":"مفتاحان لا مفتاح","h_en":"Two keys, not one","col":"#B91C1C","rows":[{"who":"A","v":"K = M^a mod p\n= 11^6 mod 23 = 9"},{"who":"M","v":"A^m = 8^9 mod 23 = 9\nB^m = 10^9 mod 23 = 20"},{"who":"B","v":"K = M^b mod p\n= 11^3 mod 23 = 20"}],"note":"فتقرأ مالوري كلّ رسالةٍ بين الطرفين دون أن يلاحظا.","note_en":"So Mallory can read every message between them unnoticed."},"know":{"cols":["A","M","B"],"rows":[{"k":"سرّه","k_en":"Own secret","c":["*a = 6","*m = 9","*b = 3"]},{"k":"ما أرسله","k_en":"Sent","c":["A = 8","+M = 11","B = 10"]},{"k":"ما وصله","k_en":"Received","c":[{"v":"+M = 11","n":"يظنّه B","n_en":"thinks it is B"},{"v":"+A = 8\nB = 10"},{"v":"+M = 11","n":"يظنّه A","n_en":"thinks it is A"}]},{"k":"المفتاح","k_en":"Key","c":["+K = 9","+K₁ = 9\nK₂ = 20","+K = 20"]}],"foot":"مالوري تشارك أليس مفتاحاً وبوب مفتاحاً آخر، ولا يشترك أليس وبوب في شيء.","foot_en":"Mallory shares one key with Alice and another with Bob; Alice and Bob share nothing."},"caption":"حدّ Diffie–Hellman أنّه لا يخبر أليس مع من تتبادل. لو وقفت مالوري في الطريق، معترضةً لا متنصّتةً كإيف، لأخذت A وB وأرسلت بدلاً منهما قيمتها M = 11. فتحسب أليس مفتاحاً قيمته 9 تشاركه مالوري، ويحسب بوب مفتاحاً قيمته 20 تشاركه مالوري أيضاً، وكلٌّ منهما يظنّ أنّه يكلّم الآخر. هذا هو هجوم الوسيط الذي تعرضه دراسة الحالة في الباب الثامن ويفصّله الباب الثاني عشر، وعلاجه أن تُوقَّع القيم العلنية المرسلة، كما في مصافحة TLS.","caption_en":"Diffie–Hellman's limit is that it does not tell Alice who she is exchanging with. If Mallory stood in the path, intercepting rather than just listening like Eve, she could take A and B and send her own value M = 11 in their place. Alice then computes a key of 9 that she shares with Mallory, Bob computes a key of 20 that he also shares with Mallory, and each believes they are talking to the other. This is the man-in-the-middle attack covered by the case study in Chapter 8 and detailed in Chapter 12; the cure is to sign the public values that are sent, as the TLS handshake does.","predict":{"q":"كيف تتأكّد أليس أنّ القيمة التي وصلتها أرسلها بوب فعلاً؟","q_en":"How can Alice be sure the value she received really came from Bob?","opts":[{"t":"أن يوقّعها بوب بمفتاحه الخاص، فتتحقّق منها بمفتاحه العام الذي تشهد له شهادته الرقمية","t_en":"Bob signs it with his private key, and she checks it with his public key, vouched for by his digital certificate","ok":true},{"t":"أن تتحقّق من أنّ القيمة أصغر من p","t_en":"She checks that the value is smaller than p","ok":false},{"t":"لا سبيل لذلك، فيُترَك Diffie–Hellman","t_en":"There is no way, so Diffie–Hellman is abandoned","ok":false}],"why":"التوقيع الرقمي يربط القيمة بصاحب المفتاح الخاص، والشهادة الرقمية الصادرة عن سلطة التصديق تربط المفتاح العام باسم بوب، وهذا دور البنية التحتية للمفتاح العام (PKI) في الباب التاسع. مالوري تستطيع إرسال M، لكنّها لا تستطيع توقيعه باسم بوب. وهكذا تجمع TLS بين Diffie–Hellman والتوقيع.","why_en":"The digital signature binds the value to whoever holds the private key, and the digital certificate issued by a certificate authority binds the public key to Bob's name: the role of public key infrastructure (PKI) in Chapter 9. Mallory can send M, but she cannot sign it as Bob. That is how TLS combines Diffie–Hellman with signatures."}}],"notes":[{"h":"الدقّة والحدود","h_en":"Accuracy and limits","items":[{"t":"الأرقام من المثال 8.2 في الباب الثامن: p = 23، g = 5، a = 6، b = 3، فينتج A = 8 وB = 10 وK = 6. أمّا سرّ مالوري m = 9 في الخطوة الأخيرة فمن اختيار المشهد، وهو سرّها نفسه في مشهد هجوم الوسيط؛ ويختلف مفتاحها مع بوب هنا (20) لأنّ سرّ بوب في المثال 8.2 غيره في المثال 12.1. وكلّ الحسابات متحقَّقٌ منها برمجياً.","t_en":"The numbers come from Example 8.2 in Chapter 8: p = 23, g = 5, a = 6, b = 3, giving A = 8, B = 10 and K = 6. Mallory's secret m = 9 in the last step is the scene's own choice, the same as in the man-in-the-middle scene; her key with Bob differs here (20) because Bob's secret in Example 8.2 differs from Example 12.1. Every calculation has been checked in code."},{"t":"يتساوى في هذا المثال المفتاح K = 6 وسرّ أليس a = 6 مصادفةً، ولا علاقة بينهما.","t_en":"In this example the key K = 6 happens to equal Alice's secret a = 6; the two are unrelated."},{"t":"الأرقام الصغيرة للتعليم فقط. في الاستعمال الحقيقيّ يكون p عدداً أوّلياً طوله 2048 بتاً على الأقلّ، أو تُستعمَل المنحنيات الإهليجية (ECC) بمفاتيح أقصر وقوّةٍ مماثلة.","t_en":"Small numbers are for teaching only. In real use p is a prime of at least 2048 bits, or elliptic curves (ECC) are used, with shorter keys of similar strength."},{"t":"تختار البروتوكولات الحديثة سرّين جديدين لكلّ جلسة ثمّ تمحوهما، فلا يكشف تسرّبُ مفتاحٍ خاصٍّ لاحقاً جلساتٍ مضت.","t_en":"Modern protocols pick fresh secrets for every session and then erase them, so a private key leaked later does not expose past sessions."},{"t":"لا يُستعمَل K نفسه مفتاحاً مباشرة؛ تُشتقّ منه مفاتيح الجلسة بحسابٍ يقوم على دالّة الاختزال، ومنها مفتاح AES في الخطوة السادسة.","t_en":"K itself is not used directly as a key; the session keys, including the AES key in step 6, are derived from it by a calculation built on a hash function."}]},{"h":"ما يقابله في الكتاب","h_en":"In the book","items":[{"t":"يقابل المشهد الشكل 8.1 والمثال 8.2 في الباب الثامن. والخطوة الأخيرة تقابل دراسة الحالة «ثغرة ديفي-هيلمان التقليدي» في الباب نفسه، ويفصّلها الشكل 12.1 في الباب الثاني عشر.","t_en":"The scene corresponds to Figure 8.1 and Example 8.2 in Chapter 8. Its last step matches the Chapter 8 case study on the classic Diffie–Hellman weakness, detailed in Figure 12.1 in Chapter 12."}]},{"h":"الخيط الناظم","h_en":"The connecting thread","items":[{"t":"معضلة توزيع المفاتيح، أي الحاجة إلى قناةٍ آمنة لتأسيس قناةٍ آمنة، يكسرها Diffie–Hellman. ثمّ يبني عليه الباب الثاني عشر مصافحة TLS 1.3 (الشكل 12.2)، ويضيف التوقيع للمصادقة.","t_en":"The key distribution dilemma, needing a secure channel to set up a secure channel, is broken by Diffie–Hellman. Chapter 12 then builds the TLS 1.3 handshake on it (Figure 12.2) and adds signatures for authentication."},{"t":"هجوم الوسيط في الخطوة الأخيرة هو ما يجعل البنية التحتية للمفتاح العام (PKI) في الباب التاسع والشهادات الرقمية شرطاً لا ترفاً.","t_en":"The man-in-the-middle attack in the last step is what makes public key infrastructure (PKI, Chapter 9) and digital certificates a necessity rather than a luxury."}]},{"h":"المصطلح","h_en":"Terminology","items":[{"t":"من المسرد: تبادل مفاتيح Diffie–Hellman، وعمليّة الباقي، واللوغاريتم المنفصل، ومفتاح الجلسة، والتشفير المتناظر، والنصّ المشفَّر، والتنصّت السلبي، وهجوم الوسيط، والمفتاح العام، والمفتاح الخاص، والتوقيع الرقمي، والشهادة الرقمية، وسلطة التصديق، والبنية التحتية للمفتاح العام (PKI).","t_en":"In the glossary: تبادل مفاتيح Diffie–Hellman (Diffie–Hellman key exchange), عمليّة الباقي (modulo), اللوغاريتم المنفصل (discrete logarithm), مفتاح الجلسة (session key), التشفير المتناظر (symmetric encryption), النصّ المشفَّر (ciphertext), التنصّت السلبي (passive sniffing), هجوم الوسيط (man-in-the-middle), المفتاح العام/الخاص (public/private key), التوقيع الرقمي (digital signature), الشهادة الرقمية (digital certificate), سلطة التصديق (certificate authority) and PKI."},{"t":"العدد الأوّليّ (Prime) والسرّ المشترك (Shared Secret) والمولّد (Generator) ليست في المسرد. ويسمّي الكتاب g «جذراً بدائياً» و«مولّداً»، ويسمّي اللوغاريتم المنفصل «اللوغاريتم المتقطّع»، وهجوم الوسيط «هجوم الرجل في الوسط»؛ والمشهد يتبع المسرد.","t_en":"Prime (العدد الأوّليّ), shared secret (السرّ المشترك) and generator (المولّد) are not in the glossary. The book calls g a primitive root and a generator, the discrete logarithm «اللوغاريتم المتقطّع», and the man-in-the-middle attack «هجوم الرجل في الوسط»; the scene follows the glossary."}]}],"tint":true};
+SCENES.mitm_ch12 = {"id":"mitm_ch12","type":"scene","hub":"C","pos":{"A":[280,150],"B":[120,230],"C":[200,190],"M":[120,150]},"hosts":{"A":{"name":"أليس","name_en":"Alice","kind":"token","char":"alice","color":"#2563EB"},"B":{"name":"بوب","name_en":"Bob","kind":"token","char":"bob","color":"#059669"},"C":{"name":"الإنترنت","name_en":"Internet","kind":"cloud"},"M":{"name":"مالوري","name_en":"Mallory","kind":"token","char":"mallory","color":"#B91C1C"}},"plates":[{"id":"t-A","h":"A","cx":280,"cy":70,"dir":"down","tx":280,"tl":5},{"id":"t-M","h":"M","cx":120,"cy":70,"dir":"down","tx":120,"tl":5},{"id":"t-B","h":"B","cx":120,"cy":263,"dir":"up","tx":120,"tl":6}],"pills":{"a":{"at":[344,108],"t":"a = 6","ico":"lock","tone":"amber"},"A":{"at":[344,128],"t":"A = 8","ico":"globe","tone":"blue"},"KA":{"at":[344,148],"t":"K = 2","ico":"key","tone":"gold"},"KAM":{"at":[344,148],"t":"K = 9","ico":"key","tone":"gold"},"b":{"at":[52,206],"t":"b = 15","ico":"lock","tone":"amber"},"B":{"at":[52,226],"t":"B = 19","ico":"globe","tone":"green"},"KB":{"at":[52,246],"t":"K = 2","ico":"key","tone":"gold"},"KBM":{"at":[52,246],"t":"K = 10","ico":"key","tone":"gold"},"m":{"at":[52,104],"t":"m = 9","ico":"lock","tone":"amber"},"Mv":{"at":[52,124],"t":"M = 11","ico":"globe","tone":"red"},"K1":{"at":[52,144],"t":"K₁ = 9","ico":"key","tone":"gold"},"K2":{"at":[52,164],"t":"K₂ = 10","ico":"key","tone":"gold"},"read":{"at":[120,44],"t":"تقرأ وتعدّل","t_en":"reads, can alter","ltr":false,"ico":"eye","tone":"red"},"ok":{"at":[280,44],"t":"توقيع بوب صالح","t_en":"Bob's signature checks out","ltr":false,"ico":"ok","tone":"green"},"bad":{"at":[280,44],"t":"التوقيع لا يطابق","t_en":"signature does not match","ltr":false,"ico":"x","tone":"red"},"cert":{"at":[120,292],"t":"شهادة بوب","t_en":"Bob's certificate","ltr":false,"ico":"cert","tone":"teal"}},"title":"هجوم الوسيط على Diffie–Hellman","title_en":"Man-in-the-middle on Diffie–Hellman","lead":"تبادلٌ صحيح، ثمّ مالوري في الطريق، ثمّ مفتاحان بدل مفتاح، ثمّ التوقيع الذي يكشفها.","lead_en":"A sound exchange, then Mallory in the path, two keys instead of one, and the signature that exposes her.","steps":[{"title":"تبادلٌ صحيح","title_en":"A sound exchange","hide":["M"],"cables":{"A":"blue","B":"green"},"badges":["a","A","KA","b","B","KB"],"at":{"KB":{"f":0},"KA":{"f":1}},"flows":[{"p":["A","C","B"],"c":"blue","label":"A = 8","d":0.25,"rm":0.62},{"p":["B","C","A"],"c":"green","label":"B = 19","d":2.45,"rm":0.62}],"pulses":[{"h":"B","t":{"f":0},"c":"gold"},{"h":"A","t":{"f":1},"c":"gold"}],"state":[{"k":"المفتاح","k_en":"Key","v":"مشترك بين الطرفين","v_en":"shared by both","t":"ok"},{"k":"القيم العلنية","k_en":"Public values","v":"بلا توقيع","v_en":"unsigned","t":"warn"}],"calc":{"h":"تبادلٌ صحيح","h_en":"A sound exchange","col":"#B45309","rows":[{"who":"A","v":"K = B^a mod p\n= 19^6 mod 23 = 2"},{"who":"B","v":"K = A^b mod p\n= 8^{15} mod 23 = 2"}],"note":"المفتاح نفسه عند الطرفين، ولم يعبر القناة.","note_en":"The same key on both sides, and it never crossed the channel."},"know":{"cols":["A","B"],"rows":[{"k":"سرّه","k_en":"Own secret","c":["*a = 6","*b = 15"]},{"k":"أرسل","k_en":"Sent","c":["A = 8","B = 19"]},{"k":"وصله","k_en":"Received","c":["+B = 19","+A = 8"]},{"k":"المفتاح","k_en":"Key","c":["+K = 2","+K = 2"]}]},"caption":"قبل الهجوم، تبادلٌ بأرقام المثال 12.1 في الكتاب: ترسل أليس A = 8 ويرسل بوب B = 19 عبر الإنترنت، فيصل كلٌّ منهما إلى المفتاح نفسه K = 2. لكن انتبه إلى ما ينقص: لا شيء في الرقم 19 يقول لأليس إنّ بوب هو من أرسله.","caption_en":"Before the attack, an exchange with the numbers of the book's Example 12.1: Alice sends A = 8 and Bob sends B = 19 over the Internet, and both reach the same key K = 2. But notice what is missing: nothing in the number 19 tells Alice that Bob sent it.","predict":{"q":"ما الذي يضمن لأليس أنّ B = 19 جاءت من بوب؟","q_en":"What guarantees to Alice that B = 19 came from Bob?","opts":[{"t":"لا شيء في التبادل نفسه","t_en":"Nothing in the exchange itself","ok":true},{"t":"عنوان المُرسِل في الحزمة","t_en":"The sender address in the packet","ok":false},{"t":"أنّ القيمة أصغر من p","t_en":"That the value is smaller than p","ok":false}],"why":"يضمن Diffie–Hellman ألّا يستنتج المتنصّت المفتاح، لكنّه لا يثبت هويّة المُرسِل. وعنوان المصدر في الحزمة يمكن انتحاله، وكلّ عددٍ أصغر من p قيمةٌ ممكنة.","why_en":"Diffie–Hellman ensures an eavesdropper cannot derive the key, but it does not prove who sent a value. A packet's source address can be spoofed, and any number below p is a possible value."}},{"title":"مالوري تعترض","title_en":"Mallory intercepts","cables":{"M":"red"},"badges":["a","A","b","B","m","Mv"],"flows":[{"p":["A","C","M"],"c":"blue","label":"A = 8","d":0.25,"rm":false},{"p":["B","C","M"],"c":"green","label":"B = 19","d":1.0,"rm":false},{"p":["M","C","B"],"c":"red","label":"M = 11","d":3.15,"rm":0.3},{"p":["M","C","A"],"c":"red","label":"M = 11","d":3.75,"rm":0.62}],"pulses":[{"h":"M","t":0.3,"c":"red"}],"state":[{"k":"مالوري","k_en":"Mallory","v":"في الطريق","v_en":"in the path","t":"bad"},{"k":"الاستبدال","k_en":"The swap","v":"لا يُرى","v_en":"invisible","t":"bad"}],"calc":{"h":"قيمة مالوري","h_en":"Mallory's value","col":"#B91C1C","rows":[{"who":"M","v":"M = g^m mod p\n= 5^9 mod 23 = 11"},{"k":"إلى أليس","k_en":"To Alice","x":"M مكان B","x_en":"M in place of B"},{"k":"إلى بوب","k_en":"To Bob","x":"M مكان A","x_en":"M in place of A"}]},"know":{"cols":["A","M","B"],"rows":[{"k":"سرّه","k_en":"Own secret","c":["*a = 6","+*m = 9","*b = 15"]},{"k":"أرسل","k_en":"Sent","c":["A = 8","+M = 11","B = 19"]},{"k":"وصله","k_en":"Received","c":[{"v":"+M = 11","n":"يظنّه B","n_en":"thinks it is B"},"+A = 8\nB = 19",{"v":"+M = 11","n":"يظنّه A","n_en":"thinks it is A"}]}]},"caption":"تقف مالوري في الطريق بين الطرفين، معترضةً لا متنصّتةً فحسب: تأخذ A قبل أن تصل إلى بوب، وB قبل أن تصل إلى أليس، وترسل إلى كلٍّ منهما قيمتها هي M = 5⁹ mod 23 = 11. يبدو الرقم عادياً تماماً، ولا شيء فيه يكشف من صنعه.","caption_en":"Mallory stands in the path between them, intercepting rather than just listening: she takes A before it reaches Bob and B before it reaches Alice, and sends each of them her own value M = 5⁹ mod 23 = 11. The number looks entirely ordinary; nothing in it reveals who made it.","predict":{"q":"تصل M = 11 إلى أليس مكان B = 19. هل تستطيع أن تكتشف ذلك من الرقم نفسه؟","q_en":"M = 11 reaches Alice in place of B = 19. Can she tell from the number itself?","opts":[{"t":"لا، فكلّ عددٍ من 1 إلى 22 قيمةٌ ممكنة","t_en":"No: every number from 1 to 22 is a possible value","ok":true},{"t":"نعم، لأنّ 11 ليست من قوى 5","t_en":"Yes: 11 is not a power of 5","ok":false},{"t":"نعم، لأنّ M وصلت بعد A","t_en":"Yes: M arrived after A","ok":false}],"why":"قوى 5 بقسمة 23 تمرّ على كلّ الأعداد من 1 إلى 22، فالرقم 11 نفسه هو 5⁹ mod 23. لا يحمل الرقم أيّ أثرٍ لمن صنعه، ولا يُثبت التوقيت شيئاً.","why_en":"Powers of 5 modulo 23 run through every number from 1 to 22, so 11 is itself 5⁹ mod 23. The number carries no trace of who made it, and timing proves nothing."}},{"title":"الأثر: مفتاحان لا مفتاح","title_en":"The effect: two keys, not one","cables":{"M":"red"},"badges":["a","A","KAM","b","B","KBM","K1","K2","read"],"at":{"read":{"f":0}},"flows":[{"p":["A","C","M"],"c":"blue","label":"AES","d":0.25,"rm":0.62,"lk":true},{"p":["M","C","B"],"c":"red","label":"AES","d":2.8,"rm":0.62,"lk":true}],"pulses":[{"h":"M","t":{"f":0},"c":"red"}],"state":[{"k":"السريّة","k_en":"Confidentiality","v":"مكشوفة لمالوري","v_en":"exposed to Mallory","t":"bad"},{"k":"السلامة","k_en":"Integrity","v":"قابلة للعبث","v_en":"open to tampering","t":"bad"},{"k":"الطرفان","k_en":"Alice and Bob","v":"لا يلاحظان","v_en":"notice nothing","t":"warn"}],"calc":{"h":"مفتاحان لا مفتاح","h_en":"Two keys, not one","col":"#B91C1C","rows":[{"who":"A","v":"K = M^a mod p\n= 11^6 mod 23 = 9"},{"who":"M","v":"A^m = 8^9 mod 23 = 9\nB^m = 19^9 mod 23 = 10"},{"who":"B","v":"K = M^b mod p\n= 11^{15} mod 23 = 10"}],"note":"تفكّ مالوري بالمفتاح 9، وتعيد التشفير بالمفتاح 10.","note_en":"Mallory decrypts with key 9 and re-encrypts with key 10."},"know":{"cols":["A","M","B"],"rows":[{"k":"سرّه","k_en":"Own secret","c":["*a = 6","*m = 9","*b = 15"]},{"k":"وصله","k_en":"Received","c":[{"v":"M = 11","n":"يظنّه B","n_en":"thinks it is B"},"A = 8\nB = 19",{"v":"M = 11","n":"يظنّه A","n_en":"thinks it is A"}]},{"k":"المفتاح","k_en":"Key","c":[{"v":"+K = 9","n":"مع مالوري","n_en":"with Mallory"},"+K₁ = 9\nK₂ = 10",{"v":"+K = 10","n":"مع مالوري","n_en":"with Mallory"}]}],"foot":"لا يشترك أليس وبوب في أيّ مفتاح؛ كلٌّ منهما يشارك مالوري.","foot_en":"Alice and Bob share no key; each shares one with Mallory."},"caption":"تحسب أليس مفتاحها من M فتحصل على 9، ويحسب بوب مفتاحه فيحصل على 10، وتحسب مالوري الاثنين. حين ترسل أليس رسالةً مشفّرة، تفكّها مالوري بالمفتاح 9 فتقرؤها، وقد تعدّلها، ثمّ تشفّرها بالمفتاح 10 وتمرّرها إلى بوب. يرى الطرفان قناةً مشفّرة تعمل، ولا يعلمان أنّ بينهما من يقرأ كلّ شيء.","caption_en":"Alice computes her key from M and gets 9; Bob computes his and gets 10; Mallory computes both. When Alice sends an encrypted message, Mallory decrypts it with key 9, reads it, may alter it, then re-encrypts it with key 10 and passes it to Bob. Both sides see a working encrypted channel and never learn that someone in between reads everything.","predict":{"q":"التشفير يعمل في الاتجاهين، فما الذي انهار؟","q_en":"Encryption works in both directions, so what has broken?","opts":[{"t":"السريّة والسلامة: مالوري تقرأ الرسائل وقد تعدّلها","t_en":"Confidentiality and integrity: Mallory reads the messages and may alter them","ok":true},{"t":"التوافر وحده","t_en":"Availability only","ok":false},{"t":"لا شيء، فالرسائل مشفّرة","t_en":"Nothing: the messages are encrypted","ok":false}],"why":"لا ينفع التشفير إن كان المفتاح مشتركاً مع الخصم. مالوري طرفٌ في القناتين، فتقرأ ما تشاء وتغيّر ما تشاء قبل أن تعيد التشفير، والرسائل تستمرّ في الوصول فلا يبدو شيءٌ معطّلاً.","why_en":"Encryption is no help when the key is shared with the adversary. Mallory is a party to both channels, so she reads and changes whatever she likes before re-encrypting, and messages keep arriving, so nothing appears broken."}},{"title":"التدبير المضاد: التوقيع","title_en":"The countermeasure: a signature","dim":["M"],"cables":{"A":"blue","B":"green"},"badges":["a","A","KA","b","B","KB","cert","ok"],"at":{"KB":{"f":0},"ok":{"f":1},"KA":{"f":1}},"flows":[{"p":["A","C","B"],"c":"blue","label":"A = 8","d":0.25,"rm":0.62},{"p":["B","C","A"],"c":"green","label":"B = 19","d":2.45,"rm":0.62,"sg":true}],"pulses":[{"h":"B","t":2.1,"c":"teal"},{"h":"A","t":{"f":1},"c":"green"}],"state":[{"k":"B","k_en":"B","v":"موقَّعة من بوب","v_en":"signed by Bob","t":"ok"},{"k":"مفتاح بوب العام","k_en":"Bob's public key","v":"من شهادته","v_en":"from his certificate","t":"ok"}],"calc":{"h":"التوقيع والتحقّق","h_en":"Signing and checking","col":"#0F766E","rows":[{"who":"B","x":"يوقّع B = 19 بمفتاحه الخاص","x_en":"signs B = 19 with his private key"},{"who":"A","x":"تتحقّق من التوقيع بمفتاح بوب العام","x_en":"checks the signature with Bob's public key"},{"k":"مصدر الثقة","k_en":"Source of trust","x":"شهادة بوب الرقميّة، وقّعتها سلطة تصديق تثق بها أليس","x_en":"Bob's digital certificate, signed by a certificate authority Alice trusts"}]},"know":{"cols":["A","M","B"],"rows":[{"k":"يملك مفتاح بوب الخاص","k_en":"Holds Bob's private key","c":["✗","✗","+✓"]},{"k":"يعرف مفتاح بوب العام","k_en":"Knows Bob's public key","c":["+✓","✓","✓"]},{"k":"يتحقّق من توقيع بوب","k_en":"Can check Bob's signature","c":["+✓","✓","✓"]},{"k":"يوقّع باسم بوب","k_en":"Can sign as Bob","c":["✗","✗","+✓"]}],"foot":"التحقّق متاحٌ للجميع، والتوقيع لصاحب المفتاح الخاص وحده.","foot_en":"Anyone can check a signature; only the private key holder can make one."},"caption":"العلاج أن يقترن التبادل بالمصادقة. يوقّع بوب قيمته B بمفتاحه الخاص، ويرسل معها شهادته الرقميّة التي وقّعتها سلطة تصديق تثق بها أليس. تتحقّق أليس من التوقيع بمفتاح بوب العام المأخوذ من الشهادة، فتعرف أنّ B = 19 خرجت من بوب ولم تُبدَّل في الطريق. وعلى هذا تقوم مصافحة TLS.","caption_en":"The cure is to bind the exchange to authentication. Bob signs his value B with his private key and sends his digital certificate with it, signed by a certificate authority Alice trusts. Alice checks the signature with Bob's public key taken from the certificate, so she knows B = 19 came from Bob and was not swapped on the way. This is what the TLS handshake does.","predict":{"q":"لماذا لا تستطيع مالوري أن توقّع قيمتها باسم بوب؟","q_en":"Why can Mallory not sign her value as Bob?","opts":[{"t":"لأنّ التوقيع يحتاج مفتاح بوب الخاص، وهو لا يغادر جهازه","t_en":"Signing needs Bob's private key, which never leaves his device","ok":true},{"t":"لأنّ التوقيع يحتاج معرفة p وg","t_en":"Signing needs p and g","ok":false},{"t":"تستطيع إن نسخت توقيعاً قديماً لبوب","t_en":"She can, by copying an old signature of Bob's","ok":false}],"why":"التوقيع الرقمي مرتبطٌ بالقيمة الموقَّعة: توقيع بوب على 19 لا يصلح للرقم 11. ولا يُصنع توقيعٌ جديد إلا بالمفتاح الخاص، أمّا المفتاح العام فيتيح التحقّق فقط.","why_en":"A digital signature is bound to the value signed: Bob's signature on 19 does not fit 11. A new signature can only be made with the private key; the public key only lets others check it."}},{"title":"إثبات المنع","title_en":"Proof of prevention","cables":{"M":"red"},"badges":["a","A","b","B","cert","m","Mv","bad"],"at":{"bad":{"f":2}},"flows":[{"p":["A","C","M"],"c":"blue","label":"A = 8","d":0.25,"rm":false},{"p":["B","C","M"],"c":"green","label":"B = 19","d":1.0,"rm":false,"sg":true},{"p":["M","C","A"],"c":"red","label":"M = 11","d":3.15,"rm":0.6,"sg":true,"drop":0.72}],"pulses":[{"h":"A","t":{"f":2},"c":"red"}],"state":[{"k":"الاستبدال","k_en":"The swap","v":"مكشوف","v_en":"detected","t":"ok"},{"k":"مفتاحٌ مع مالوري","k_en":"A key with Mallory","v":"لا ينشأ","v_en":"never forms","t":"ok"},{"k":"التوافر","k_en":"Availability","v":"مالوري تستطيع القطع","v_en":"Mallory can still cut it","t":"warn"}],"calc":{"h":"التحقّق يكشف الاستبدال","h_en":"The check exposes the swap","col":"#047857","rows":[{"k":"وصل أليس","k_en":"Alice receives","v":"M = 11 + sig"},{"k":"التحقّق","k_en":"The check","x":"يفشل: التوقيع لا يطابق القيمة","x_en":"fails: the signature does not match the value"},{"k":"القرار","k_en":"Decision","x":"تُنهي أليس التبادل، فلا مفتاح مع مالوري","x_en":"Alice stops the exchange; no key with Mallory"}]},"know":{"cols":["A","M","B"],"rows":[{"k":"يوقّع باسم بوب","k_en":"Can sign as Bob","c":["✗","✗","✓"]},{"k":"نتيجة التحقّق","k_en":"Check result","c":[{"v":"+✗","n":"لا يطابق","n_en":"no match"},null,null]},{"k":"مفتاحٌ مع مالوري","k_en":"Key with Mallory","c":[{"v":"+✗","n":"لا ينشأ","n_en":"none"},null,null]}],"foot":"يبقى لمالوري أن تُسقط الحزم، لكنّها لا تقرأ شيئاً ولا تعدّل شيئاً.","foot_en":"Mallory can still drop packets, but she can read and alter nothing."},"caption":"تعيد مالوري المحاولة: تعترض B وترسل إلى أليس M = 11. لكنّها لا تملك توقيع بوب على 11؛ فإمّا أن ترفق توقيعه القديم على 19، وإمّا توقيعاً مزوّراً، وكلاهما يفشل عند التحقّق. ترفض أليس القيمة وتوقف التبادل، فلا ينشأ مفتاحٌ بينها وبين مالوري. تستطيع مالوري أن تقطع الاتصال، لكنّها لم تعد تستطيع أن تقرأه.","caption_en":"Mallory tries again: she intercepts B and sends Alice M = 11. But she has no signature by Bob on 11: she can attach his old signature on 19 or a forged one, and both fail the check. Alice rejects the value and stops the exchange, so no key forms between her and Mallory. Mallory can still cut the connection, but she can no longer read it.","predict":{"q":"ما الذي بقي في يد مالوري بعد المصادقة؟","q_en":"What does Mallory still have after authentication?","opts":[{"t":"قطع الاتصال فقط: تمسّ التوافر لا السريّة ولا السلامة","t_en":"Only cutting the connection: availability, not confidentiality or integrity","ok":true},{"t":"قراءة الرسائل دون تعديلها","t_en":"Reading the messages without altering them","ok":false},{"t":"لا شيء على الإطلاق","t_en":"Nothing at all","ok":false}],"why":"المصادقة تحمي السريّة والسلامة، لكنّ من يقف في الطريق يستطيع دائماً أن يُسقط الحزم. لذلك يبقى حجب الخدمة خطراً مستقلّاً تعالجه تدابير أخرى.","why_en":"Authentication protects confidentiality and integrity, but anyone in the path can always drop packets. Denial of service therefore remains a separate risk with its own countermeasures."}}],"notes":[{"h":"الدقّة والحدود","h_en":"Accuracy and limits","items":[{"t":"الأرقام من المثال 12.1 في الباب الثاني عشر: p = 23، g = 5، a = 6، b = 15، فينتج A = 8 وB = 19 وK = 2. أمّا سرّ مالوري m = 9 فمن اختيار المشهد، اختير لأنّه يعطي المفتاحين اللذين يعرضهما معمل 53 في التطبيق: 9 مع أليس و10 مع بوب. وكلّ الحسابات متحقَّقٌ منها برمجياً.","t_en":"The numbers come from Example 12.1 in Chapter 12: p = 23, g = 5, a = 6, b = 15, giving A = 8, B = 19 and K = 2. Mallory's secret m = 9 is the scene's own choice, picked because it gives the two keys shown in Lab 53 of the app: 9 with Alice and 10 with Bob. Every calculation has been checked in code."},{"t":"يعالج الكتاب الهجوم ببروتوكول المحطة إلى المحطة (STS)، وفيه يوقّع الطرفان كلاهما على الإسهامين معاً. والمشهد يكتفي بتوقيع بوب ليبقى في خمس خطوات.","t_en":"The book counters the attack with the Station-to-Station protocol (STS), in which both parties sign both contributions. The scene shows only Bob signing, to stay within five steps."},{"t":"في TLS لا يوقّع الخادم قيمته وحدها، بل سجلّ المصافحة كلّه، وفيه أرقامٌ عشوائية جديدة من الطرفين؛ فلا يصلح توقيعٌ قديم لجلسةٍ جديدة.","t_en":"In TLS the server signs not just its value but the whole handshake record, which includes fresh random values from both sides, so an old signature cannot be reused in a new session."},{"t":"يصادق المشهد بوب وحده، كما يحدث عادةً على الويب حيث يثبت الخادم هويّته للمتصفّح؛ أمّا هويّة المستخدم فتُثبت لاحقاً بكلمة مرور أو بشهادةٍ للعميل.","t_en":"The scene authenticates Bob only, as usually happens on the web, where the server proves its identity to the browser; the user's identity is proven later, with a password or a client certificate."},{"t":"كيف تصل مالوري إلى منتصف الطريق خارج نطاق هذا المشهد؛ المهمّ أنّ التبادل غير الموقَّع لا يكشفها.","t_en":"How Mallory gets into the middle of the path is outside the scope of this scene; what matters is that an unsigned exchange cannot reveal her."}]},{"h":"ما يقابله في الكتاب","h_en":"In the book","items":[{"t":"يقابل المشهد الشكل 12.1 في الباب الثاني عشر ومعمل 53 في التطبيق. وأرقامه غير أرقام مشهد تبادل Diffie–Hellman، لأنّ الكتاب يستعمل المثال 8.2 في الباب الثامن والمثال 12.1 في الباب الثاني عشر.","t_en":"The scene corresponds to Figure 12.1 in Chapter 12 and to Lab 53 in the app. Its numbers differ from the Diffie–Hellman exchange scene because the book uses Example 8.2 in Chapter 8 and Example 12.1 in Chapter 12."}]},{"h":"الخيط الناظم","h_en":"The connecting thread","items":[{"t":"هذا المشهد تتمّةٌ لمشهد تبادل مفاتيح Diffie–Hellman، ويمهّد لمصافحة TLS 1.3 (الشكل 12.2) التي تجمع التبادل والتوقيع والشهادة في رسائل قليلة.","t_en":"This scene continues the Diffie–Hellman key exchange scene and leads into the TLS 1.3 handshake (Figure 12.2), which combines the exchange, the signature and the certificate in a few messages."},{"t":"يقوم التوقيع الرقمي على دالّة الاختزال والمفتاح الخاص، وتأتي الثقة بالمفتاح العام من البنية التحتية للمفتاح العام (PKI) في الباب التاسع.","t_en":"The digital signature rests on a hash function and the private key; trust in the public key comes from public key infrastructure (PKI), covered in Chapter 9."}]},{"h":"المصطلح","h_en":"Terminology","items":[{"t":"من المسرد: هجوم الوسيط، والتوقيع الرقمي، والشهادة الرقميّة، وسلطة التصديق (CA)، والمصادقة، والمفتاح العام، والمفتاح الخاص، والسريّة، والسلامة، والتوافر، وحجب الخدمة.","t_en":"In the glossary: هجوم الوسيط (man-in-the-middle), التوقيع الرقمي (digital signature), الشهادة الرقميّة (digital certificate), سلطة التصديق (certificate authority), المصادقة (authentication), المفتاح العام/الخاص (public/private key), السريّة/السلامة/التوافر (confidentiality, integrity, availability) and حجب الخدمة (denial of service)."},{"t":"يسمّي الكتاب هذا الهجوم «هجوم الرجل في الوسط»، والمشهد يتبع المسرد. وبروتوكول المحطة إلى المحطة (STS) ليس في المسرد.","t_en":"The book calls this attack «هجوم الرجل في الوسط»; the scene follows the glossary. The Station-to-Station protocol (STS) is not in the glossary."}]}],"tint":true};
+
+</script>
+<script>
+(function () {
+  var T = {
+    ar: { crumb: 'صفحة مراجعة · أساسيات علم التشفير', p1: 'التبادل · الباب 8', p2: 'هجوم الوسيط · الباب 12', lang: 'English' },
+    en: { crumb: 'Review page · Fundamentals of Cryptography', p1: 'Exchange · Ch. 8', p2: 'Man-in-the-middle · Ch. 12', lang: 'العربية' }
+  };
+  var scene = 'dh_ch8';
+  try { var s = localStorage.getItem('scn:scene'); if (SCENES[s]) scene = s; } catch (e) {}
+  SceneUI.config({ topBar: null });
+  var stage = document.getElementById('stage');
+  function chrome() {
+    var L = state.language, h = document.documentElement, t = T[L];
+    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('crumb').textContent = t.crumb;
+    document.getElementById('p1').textContent = t.p1; document.getElementById('p2').textContent = t.p2;
+    var b = document.getElementById('lang'); b.textContent = t.lang; b.lang = L === 'ar' ? 'en' : 'ar';
+    ['p1', 'p2'].forEach(function (id) { var x = document.getElementById(id); x.setAttribute('aria-pressed', x.getAttribute('data-s') === scene); });
+  }
+  function mount() {
+    stage.__scn = false; stage.innerHTML = ''; stage.setAttribute('data-scene', scene);
+    SceneUI.mountAll(document);
+  }
+  function save() { try { localStorage.setItem('scn:lang', state.language); localStorage.setItem('scn:scene', scene); } catch (e) {} }
+  document.getElementById('lang').addEventListener('click', function () {
+    state.language = state.language === 'ar' ? 'en' : 'ar'; save(); chrome(); mount();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-s]'), function (b) {
+    b.addEventListener('click', function () { scene = b.getAttribute('data-s'); save(); chrome(); mount(); });
+  });
+  chrome(); mount();
+})();
+</script>
+</body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشهدا Diffie–Hellman — صفحة المراجعة</title>
+<style>
+:root{color-scheme:light}
+html,body{margin:0;background:#EEF2F7}
+body{font-family:Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;color:#0F172A}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px}
+.top b{font-size:13.5px;color:#475569;font-weight:700}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.top button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;color:#1F3864;font:700 14px Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;cursor:pointer}
+.top button[aria-pressed=true]{background:#1F3864;border-color:#1F3864;color:#fff}
+.top .lang{font-family:Outfit,'Segoe UI',Tahoma,sans-serif}
+.top button:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+.diagram-title{font-weight:800;font-size:17px;color:#1F3864}
+/*CSS*/
+</style></head>
+<body><div class="wrap">
+<div class="top"><b id="crumb"></b><div class="pick">
+<button type="button" data-s="dh_ch8" id="p1"></button><button type="button" data-s="mitm_ch12" id="p2"></button>
+<button type="button" class="lang" id="lang"></button></div></div>
+<section class="scn" id="stage"></section></div>
+<script>
+window.state = { language: 'ar' };
+try { var _l = localStorage.getItem('scn:lang'); if (_l === 'en' || _l === 'ar') state.language = _l; } catch (e) {}
+if (location.hash === '#en') state.language = 'en';
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*DATA*/
+</script>
+<script>
+(function () {
+  var T = {
+    ar: { crumb: 'صفحة مراجعة · أساسيات علم التشفير', p1: 'التبادل · الباب 8', p2: 'هجوم الوسيط · الباب 12', lang: 'English' },
+    en: { crumb: 'Review page · Fundamentals of Cryptography', p1: 'Exchange · Ch. 8', p2: 'Man-in-the-middle · Ch. 12', lang: 'العربية' }
+  };
+  var scene = 'dh_ch8';
+  try { var s = localStorage.getItem('scn:scene'); if (SCENES[s]) scene = s; } catch (e) {}
+  SceneUI.config({ topBar: null });
+  var stage = document.getElementById('stage');
+  function chrome() {
+    var L = state.language, h = document.documentElement, t = T[L];
+    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('crumb').textContent = t.crumb;
+    document.getElementById('p1').textContent = t.p1; document.getElementById('p2').textContent = t.p2;
+    var b = document.getElementById('lang'); b.textContent = t.lang; b.lang = L === 'ar' ? 'en' : 'ar';
+    ['p1', 'p2'].forEach(function (id) { var x = document.getElementById(id); x.setAttribute('aria-pressed', x.getAttribute('data-s') === scene); });
+  }
+  function mount() {
+    stage.__scn = false; stage.innerHTML = ''; stage.setAttribute('data-scene', scene);
+    SceneUI.mountAll(document);
+  }
+  function save() { try { localStorage.setItem('scn:lang', state.language); localStorage.setItem('scn:scene', scene); } catch (e) {} }
+  document.getElementById('lang').addEventListener('click', function () {
+    state.language = state.language === 'ar' ? 'en' : 'ar'; save(); chrome(); mount();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-s]'), function (b) {
+    b.addEventListener('click', function () { scene = b.getAttribute('data-s'); save(); chrome(); mount(); });
+  });
+  chrome(); mount();
+})();
+</script>
+</body></html>

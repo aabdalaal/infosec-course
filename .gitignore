@@ -12,3 +12,6 @@ Thumbs.db
 __pycache__/
 *.pyc
 *.log
+
+# صور اختبار المشاهد (يولّدها test.py)
+scenes/*/shots/
