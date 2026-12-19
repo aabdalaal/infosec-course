@@ -209,6 +209,34 @@ mi['notes'] = [
              'In the glossary: هجوم الوسيط (man-in-the-middle), التوقيع الرقمي (digital signature), الشهادة الرقميّة (digital certificate), سلطة التصديق (certificate authority), المصادقة (authentication), المفتاح العام/الخاص (public/private key), السريّة/السلامة/التوافر (confidentiality, integrity, availability) and حجب الخدمة (denial of service).'),
     ]},
 ]
+# الخطوة الرابعة على نصّ الكتاب: يوقّع كلّ طرفٍ قيمته (القسم 5.5)، لا بوب وحده
+st = mi['steps'][3]
+st['flows'][0]['sg'] = True
+mi['pills']['okB'] = {'at': [120, 292], 't': 'توقيع أليس صالح', 't_en': "Alice's signature checks out", 'ltr': False, 'ico': 'ok', 'tone': 'green'}
+st['badges'] = [b for b in st['badges'] if b != 'cert'] + ['okB']
+st['at']['okB'] = {'f': 0}
+st['pulses'] = [{'h': 'A', 't': 0.1, 'c': 'teal'}, {'h': 'B', 't': 2.1, 'c': 'teal'},
+                {'h': 'B', 't': {'f': 0}, 'c': 'green'}, {'h': 'A', 't': {'f': 1}, 'c': 'green'}]
+st['state'] = [{'k': 'A وB', 'k_en': 'A and B', 'v': 'موقَّعتان من صاحبيهما', 'v_en': 'signed by their owners', 't': 'ok'},
+               {'k': 'المفاتيح العامة', 'k_en': 'Public keys', 'v': 'من الشهادتين', 'v_en': 'from the two certificates', 't': 'ok'}]
+st['calc']['rows'] = [
+    {'who': 'A', 'x': 'توقّع A = 8 بمفتاحها الخاص', 'x_en': 'signs A = 8 with her private key'},
+    {'who': 'B', 'x': 'يوقّع B = 19 بمفتاحه الخاص', 'x_en': 'signs B = 19 with his private key'},
+    {'k': 'التحقّق', 'k_en': 'Checking', 'x': 'يتحقّق كلٌّ من توقيع الآخر بمفتاحه العام', 'x_en': "each checks the other's signature with the other's public key"},
+    {'k': 'مصدر الثقة', 'k_en': 'Source of trust', 'x': 'شهادتان رقميّتان وقّعتهما سلطة تصديق يثق بها الطرفان', 'x_en': 'two digital certificates, signed by a certificate authority both parties trust'}]
+st['caption'] = ('العلاج أن يُصادَق على التبادل نفسه. يوقّع كلّ طرفٍ قيمته بمفتاحه الخاص الطويل الأمد، ويرسل معها شهادته الرقميّة '
+                 'التي وقّعتها سلطة تصديق يثق بها الآخر. تتحقّق أليس من توقيع بوب بمفتاحه العام المأخوذ من شهادته، فتعرف أنّ B = 19 '
+                 'خرجت من بوب ولم تُبدَّل في الطريق، ويتحقّق بوب من A = 8 بالطريقة نفسها.')
+st['caption_en'] = ('The cure is to authenticate the exchange itself. Each party signs its value with its long-term private key and sends '
+                    'its digital certificate with it, signed by a certificate authority the other trusts. Alice checks Bob\'s signature with '
+                    'the public key from his certificate, so she knows B = 19 came from Bob and was not swapped on the way, and Bob checks A = 8 the same way.')
+mi['notes'][0]['items'][1] = item(
+    'يتبع المشهد الكتاب: يوقّع كلّ طرفٍ قيمته. ويُظهر محاولة مالوري في الخطوة الأخيرة على جهة أليس وحدها، والجهة الأخرى مثلها: فهي لا تستطيع التوقيع باسم أليس أمام بوب أيضاً.',
+    "The scene follows the book: each party signs its value. The last step shows Mallory's attempt on Alice's side only; the other side is the same, as she cannot sign as Alice to Bob either.")
+mi['notes'][0]['items'][2] = item(
+    'في مصافحة TLS 1.3 يوقّع الخادم نصّ المصافحة كلّه (القسم 5.8)، وفيه أرقامٌ عشوائية جديدة من الطرفين، فلا يصلح توقيعٌ قديم لجلسةٍ جديدة. وعلى الويب يوقّع الخادم وحده عادةً، وتُثبت هويّة المستخدم لاحقاً بكلمة مرور أو بشهادة عميلٍ اختيارية.',
+    'In the TLS 1.3 handshake the server signs the whole handshake transcript (Section 5.8), which includes fresh random values from both sides, so an old signature cannot be reused in a new session. On the web usually only the server signs; the user\'s identity is proven later, with a password or an optional client certificate.')
+
 for d in (dh, mi):
     pl = d['pills']
     pl['KAM']['t'] = 'K = %d' % P['KAM']; pl['KBM']['t'] = 'K = %d' % P['KBM']
@@ -237,6 +265,7 @@ for st in dh['steps']:
     for r in (st.get('know') or {}).get('rows', []):
         if r.get('s') == 'K': assert all(c in (None, '?') or c.lstrip('+') == str(P['K']) for c in r['c']), r
 print('مشهد التبادل: %d حساباً و%d قيمةً مسمّاة، كلّها صحيحة' % n1)
+assert 'okB' in mi['pills'] and mi['steps'][3]['flows'][0].get('sg')
 print('مشهد الوسيط: %d حساباً و%d قيمةً مسمّاة، كلّها صحيحة' % n2)
 
 # ================================================================ الإخراج

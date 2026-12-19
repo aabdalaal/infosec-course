@@ -29,10 +29,18 @@ python3 test.py      # يحتاج: pip install playwright، ومتصفّح Chrom
 
 ## الدمج في التطبيق
 
-لم يُدمج المشهدان بعدُ في `index.html`، لأنّ البناء يجري على جهاز المؤلف. وعند الدمج:
+دُمج المشهدان في مصادر التطبيق بالسكربت `integrate.py`، ولم يُبنَ `index.html` بعد، لأنّ البناء يجري على جهاز المؤلف:
 
-1. ضمّن `scene_css.css`، ثمّ `scene_engine.js`، ثمّ ملفّات البيانات، في `src/template.html` قبل شيفرة التطبيق.
-2. في `tools/build.py` يقابل المشهدَ الآن المخطّطُ `dh_exchange` في `DIAGRAM_MAP[4]` (الفصل الخامس، القسم الخامس). وإذا حلّ المشهد محلّه ضاع تعليقه الصوتي.
-3. ضع العنصر النائب: `<section class="scn" data-scene="dh_ch5"></section>`، ثمّ استدعِ `SceneUI.mountAll(root)` بعد إدراج الدرس.
-4. عند تغيير اللغة: اجعل `el.__scn = false`، وفرّغ العنصر، ثمّ استدعِ `mountAll` من جديد.
-5. ارفع رقم الإصدار في `content/config.json` ليتجدّد عامل الخدمة.
+- **`src/template.html`:** كتلتان معرَّفتان قبل شيفرة التطبيق، هما `<style id="scene-css">` و`<script id="scene-engine">` وفيها المحرّك ثمّ بيانات المشهدين. وكتلةٌ تسجّل المشهدين في `DIAGRAMS`، وثلاثة خطافات: النوع `scene` في `loadModuleDiagrams`، وفرعٌ في `renderDiagramsInLesson` يضع العنصر النائب، واستدعاء `SceneUI.mountAll` بعد إدراج الدرس.
+- **`tools/build.py`:** أُضيف المشهد `dh_mitm` إلى `DIAGRAM_MAP[4]` بعد `dh_exchange`.
+- **`content/config.json`:** رُفع الإصدار إلى 1.1.0.
+
+يحلّ مشهد التبادل محلّ المخطّط `dh_exchange` في الفصل الخامس، ويضيع معه تعليقه الصوتي. وإن تعذّر تحميل المحرّك بقي المخطّط القديم احتياطاً. وتبديل اللغة يعيد تركيب المشهدين، لأنّ `toggleLang` يستدعي `openModule`.
+
+بعد أيّ تعديلٍ على المشهدين:
+
+```
+python3 scenes/diffie-hellman/build.py       # البيانات وصفحة المراجعة، مع التحقّق من الأرقام
+python3 scenes/diffie-hellman/integrate.py   # يستبدل الكتل في المصادر ولا يكرّرها
+python3 tools/build.py                       # بناء التطبيق كالمعتاد
+```

@@ -64,6 +64,7 @@ PROBE = r"""
         if (!a || !b) continue;
         checked++;
         if (Math.abs(a.top - b.top) < 4 && !(a.left < b.left)) out.push('اتّجاه مقلوب: «' + seg + '»');
+        if (Math.abs(a.top - b.top) >= 4) out.push('مقطع لاتيني منقسم على سطرين: «' + seg + '»');
       }
     }
     out.push('#bidi ' + checked);

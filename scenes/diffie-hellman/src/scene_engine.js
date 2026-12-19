@@ -562,7 +562,8 @@ var SceneUI = (function () {
     el.__scn = true;
     el.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr'); el.setAttribute('lang', L);
     function t(o, k) { return (L === 'en' && o[k + '_en'] != null) ? o[k + '_en'] : o[k]; }
-    function iso(s) { return (L === 'ar' && s) ? String(s).replace(ISL, function (m) { return '\u2066' + m + '\u2069'; }) : s; }
+    /* المقطع اللاتيني معزول، ومسافاته غير قابلة للكسر فلا ينقسم على سطرين */
+    function iso(s) { return (L === 'ar' && s) ? String(s).replace(ISL, function (m) { return '\u2066' + m.replace(/ /g, '\u00A0').replace(/[–\/-]/g, '\u2060$&\u2060') + '\u2069'; }) : s; }
     var host = function (k) { return D.hosts[k]; };
     var ep = function (x) { return typeof x === 'string' ? host(x).rows.map(function (r) { return r[1]; }).join(':') : x.ep; };
     var nameOf = function (x) { return typeof x === 'string' ? t(host(x), 'name') : t(x, 'name'); };
