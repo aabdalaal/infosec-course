@@ -18,7 +18,7 @@ body{font-family:Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;color:#0F172A}
 </style></head>
 <body><div class="wrap">
 <div class="top"><b id="crumb"></b><div class="pick">
-<button type="button" data-s="dh_ch8" id="p1"></button><button type="button" data-s="mitm_ch12" id="p2"></button>
+<button type="button" data-s="dh_ch5" id="p1"></button><button type="button" data-s="mitm_ch5" id="p2"></button>
 <button type="button" class="lang" id="lang"></button></div></div>
 <section class="scn" id="stage"></section></div>
 <script>
@@ -35,10 +35,10 @@ if (location.hash === '#en') state.language = 'en';
 <script>
 (function () {
   var T = {
-    ar: { crumb: 'صفحة مراجعة · أساسيات علم التشفير', p1: 'التبادل · الباب 8', p2: 'هجوم الوسيط · الباب 12', lang: 'English' },
-    en: { crumb: 'Review page · Fundamentals of Cryptography', p1: 'Exchange · Ch. 8', p2: 'Man-in-the-middle · Ch. 12', lang: 'العربية' }
+    ar: { crumb: 'صفحة مراجعة · أساسيات أمن المعلومات', p1: 'التبادل · القسم 5.5', p2: 'هجوم الوسيط · الشكل 5.6', lang: 'English' },
+    en: { crumb: 'Review page · Fundamentals of Information Security', p1: 'Exchange · Sec. 5.5', p2: 'Man-in-the-middle · Fig. 5.6', lang: 'العربية' }
   };
-  var scene = 'dh_ch8';
+  var scene = 'dh_ch5';
   try { var s = localStorage.getItem('scn:scene'); if (SCENES[s]) scene = s; } catch (e) {}
   SceneUI.config({ topBar: null });
   var stage = document.getElementById('stage');

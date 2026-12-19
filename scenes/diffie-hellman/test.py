@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 PAGE = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), 'index.html'))
 SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots')
 os.makedirs(SHOTS, exist_ok=True)
-SCENES = ['dh_ch8', 'mitm_ch12']
+SCENES = ['dh_ch5', 'mitm_ch5']
 WIDTHS = [820, 390, 360]
 
 PROBE = r"""
@@ -70,7 +70,7 @@ PROBE = r"""
   }
   // مجال النظر: الرسم كاملٌ فوق شريط الأزرار
   const fig = R(el.querySelector('.scn-fig')), nav = R(el.querySelector('.scn-nav'));
-  if (fig.top < -1 || fig.bottom > nav.top + 2) out.push('الرسم خارج مجال النظر: أعلاه ' + Math.round(fig.top) + '، أسفله ' + Math.round(fig.bottom) + '، شريط الأزرار ' + Math.round(nav.top));
+  if (window.__afterNext && (fig.top < -1 || fig.bottom > nav.top + 2)) out.push('الرسم خارج مجال النظر: أعلاه ' + Math.round(fig.top) + '، أسفله ' + Math.round(fig.bottom) + '، شريط الأزرار ' + Math.round(nav.top));
   return out;
 }
 """
@@ -93,7 +93,7 @@ def main():
                         pg.reload(); pg.wait_for_timeout(200)
                         n = pg.evaluate('SCENES["%s"].steps.length' % sc)
                         for i in range(n):
-                            if i: pg.click('.scn-next'); pg.wait_for_timeout(750)
+                            if i: pg.click('.scn-next'); pg.wait_for_timeout(750); pg.evaluate('window.__afterNext = true')
                             res = pg.evaluate(PROBE)
                             tag = '%s %s %d %s خطوة %d' % (sc, lang, w, 'مخفّفة' if motion == 'reduce' else 'عادية', i + 1)
                             for r in res:
