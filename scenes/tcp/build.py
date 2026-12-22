@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """سكربت بناء مشهد المصافحة الثلاثية وإغراق SYN (الشكل 6.3، القسمان 6.1 و6.2 من «أساسيات أمن المعلومات»).
 
-الأرقام التسلسلية رمزية (x وy) كما في الكتاب، والرمز c لرقم SYN Cookies من اختيار المشهد. والعناوين من النطاقات
+أرقام التسلسل رمزية (x وy) كما في الكتاب، والرمز c لرقم SYN Cookies من اختيار المشهد. والعناوين من النطاقات
 المحجوزة للتوثيق (RFC 5737). ويتحقّق السكربت من اتّساق Seq وAck عبر الخطوات، ومن حساب الجدول، ومن اكتمال كلّ عنوان.
 """
 import ipaddress, os, re, sys
@@ -223,8 +223,8 @@ D['notes'] = notes(
     (T('المصطلح', 'Terminology'), [
         T('من المسرد: المصافحة الثلاثية، وإغراق SYN، وانتحال IP، وحجب الخدمة، والتوافر، والقطعة، وترشيح الدخول، وترشيح الخروج.',
           'In the glossary: المصافحة الثلاثية (three-way handshake), إغراق SYN (SYN flood), انتحال IP (IP spoofing), حجب الخدمة (denial of service), التوافر (availability), القطعة (segment), ترشيح الدخول (ingress filtering) and ترشيح الخروج (egress filtering).'),
-        T('تقنية SYN Cookies وجدول الاتصالات نصف المفتوحة ورقم التسلسل (Sequence Number) ليست في المسرد؛ والصيغ من نصّ الكتاب في القسمين 6.1 و6.2.',
-          'SYN Cookies, the half-open connection table and رقم التسلسل (sequence number) are not in the glossary; the Arabic wording comes from the book text in Sections 6.1 and 6.2.'),
+        T('ومن المسرد أيضاً: تقنية SYN Cookies، وجدول الاتصالات نصف المفتوحة، ورقم التسلسل (Sequence Number).',
+          'Also in the glossary: تقنية SYN Cookies (SYN cookies), جدول الاتصالات نصف المفتوحة (half-open connection table) and رقم التسلسل (sequence number).'),
     ]),
 )
 

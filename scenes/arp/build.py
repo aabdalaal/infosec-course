@@ -189,8 +189,8 @@ D['notes'] = notes(
     (T('المصطلح', 'Terminology'), [
         T('من المسرد: بروتوكول تحليل العناوين (ARP)، وتسميم ARP، وعنوان MAC، والمبدّل، والموجّه، والبوابة الافتراضية، وبروتوكول التهيئة الديناميكية للمضيف (DHCP)، وأمن المنافذ، والتنصّت النشط، وتشفير الطرف إلى الطرف.',
           'In the glossary: بروتوكول تحليل العناوين (ARP), تسميم ARP (ARP poisoning), عنوان MAC (MAC address), المبدّل (switch), الموجّه (router), البوابة الافتراضية (default gateway), بروتوكول التهيئة الديناميكية للمضيف (DHCP), أمن المنافذ (port security), التنصّت النشط (active sniffing) and تشفير الطرف إلى الطرف (end-to-end encryption).'),
-        T('الفحص الديناميكي لـARP (Dynamic ARP Inspection) وحماية DHCP (DHCP Snooping) وذاكرة ARP المؤقتة (ARP Cache) ليست في المسرد؛ والمقابلات من نصّ الكتاب في القسمين 6.1 و6.2.',
-          'Dynamic ARP Inspection, DHCP snooping and ARP cache are not in the glossary; the Arabic terms come from the book text in Sections 6.1 and 6.2.'),
+        T('ومن المسرد أيضاً: الفحص الديناميكي لـARP (Dynamic ARP Inspection)، وحماية DHCP (DHCP Snooping)، وذاكرة ARP المؤقتة (ARP Cache).',
+          'Also in the glossary: الفحص الديناميكي لـARP (Dynamic ARP Inspection), حماية DHCP (DHCP snooping) and ذاكرة ARP المؤقتة (ARP cache).'),
     ]),
 )
 
