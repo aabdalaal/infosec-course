@@ -10,9 +10,9 @@ import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 # ملفّات بيانات المشاهد، نسبةً إلى مجلّد scenes/
-SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js']
+SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js', 'arp/scene_data_arp_ch6.js']
 # [موضع المخطّط في DIAGRAMS، معرّفه، المشهد]: إن وُجد مخطّطٌ بالمعرّف نفسه حلّ المشهد محلّه، وإلّا أُضيف
-SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5']]
+SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5'], [2, 'arp_mitm', 'arp_ch6']]
 # مكان المشهد الجديد في الفصل الخامس (الفهرس 4)، بعد مخطّط التبادل مباشرة
 MAP_OLD, MAP_NEW = "[4, 'dh_exchange'], ", "[4, 'dh_exchange'], [4, 'dh_mitm'], "
 

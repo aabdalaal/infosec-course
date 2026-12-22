@@ -20,7 +20,7 @@ PROBE = r"""
   const hit = (a, b, m = 0) => a.left < b.right - m && b.left < a.right - m && a.top < b.bottom - m && b.top < a.bottom - m;
   const vis = e => { for (let x = e; x && x !== svg; x = x.parentNode) { const cs = getComputedStyle(x); if (cs.display === 'none' || +cs.opacity === 0 || x.classList.contains('gone')) return false; } return true; };
   // الشارات واللوحات الظاهرة في الحالة النهائية للخطوة
-  const pills = [...svg.querySelectorAll('g.fx.on')].map(g => ({ id: g.id, r: R(g.querySelector('rect') || g), g }));
+  const pills = [...svg.querySelectorAll('g.fx.on')].filter(g => /-b-/.test(g.id)).map(g => ({ id: g.id, r: R(g.querySelector('rect') || g), g }));
   const plates = [...svg.querySelectorAll('g.tag')].filter(vis).map(g => ({ id: g.id, r: R(g.querySelector('path')), g }));
   const objs = [...svg.querySelectorAll('g.obj')].filter(vis).map(g => ({ id: g.id, r: R(g), g }));
   const labels = pills.concat(plates);

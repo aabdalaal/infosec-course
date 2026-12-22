@@ -297,9 +297,13 @@ var SC = (function () {
     [.62, .74, .86].forEach(function (t) { var p = lerp(bx.left, bx.front, t); s += slot(p[0], p[1] - h * .5, 2.4, 3.6, '#2C4A70'); });
     return s + printTop(x + 1, y - h + .5, 'ROUTER', 9.5, 38, '#3B5B85');
   }
-  function switchDev(x, y) {
-    var h = 7, bx = isoBox(x, y, 50, 20, h, { t: '#EEF1F6', l: '#CDD5E0', r: '#AEB9C8', s: '#64748B' });
+  function switchDev(x, y, k) {
+    var h = 7, bx = isoBox(x, y, 50, 20, h, { t: '#EEF1F6', l: '#CDD5E0', r: '#AEB9C8', s: '#64748B' }), t = bx.up;
     var s = contact(x, y, 30) + bx.svg;
+    /* طبقة الحماية: تظهر حين تذكر الخطوة هذا الجهاز في def (مصفوفة مفاتيح)؛ ولا أثر لها في المشاهد القديمة */
+    if (k) s += '<g id="' + X + 'def-' + k + '" class="fx"><polygon points="' + pts([t(bx.back), t(bx.right), t(bx.front), t(bx.left)]) + '" fill="#CCEFE7" stroke="#0F766E" stroke-width="1.2"/>'
+      + '<polygon points="' + pts([bx.left, bx.front, t(bx.front), t(bx.left)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/>'
+      + '<polygon points="' + pts([bx.front, bx.right, t(bx.right), t(bx.front)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/></g>';
     for (var i = 0; i < 5; i++) { var p = lerp(bx.left, bx.front, .17 + i * .155); s += slot(p[0], p[1] - h * .46, 2, 2.8, '#2A3647'); }
     return s + printTop(x, y - h + .5, 'SWITCH', 10, 42, '#46566D');
   }
@@ -486,7 +490,7 @@ var SC = (function () {
       else if (h.kind === 'server') body = serverDev(x, y);
       else if (h.kind === 'router') body = routerDev(x, y);
       else if (h.kind === 'cloud') body = cloudDev(x, y, rtl);
-      else body = switchDev(x, y);
+      else body = switchDev(x, y, k);
       s += '<g id="' + X + 'o-' + k + '" class="obj">' + body + '</g>';
     });
     s += '<g id="' + X + 'pkl"></g>' + badges(D, rtl);
@@ -597,7 +601,10 @@ var SC = (function () {
       ['o-', 't-', 'cb-'].forEach(function (pre) { var el = q(pre + k); if (!el) return; if (pre !== 'cb-') el.classList.toggle('dim', dim && !gone); el.classList.toggle('gone', gone); });
     });
     ['clock', 'full', 'noack', 'okA', 'cookie'].concat(pkeys).forEach(function (b) { var el = q('b-' + b); if (el) el.classList.toggle('on', (st.badges || []).indexOf(b) >= 0); });
-    var sd = q('sv-def'); if (sd) sd.classList.toggle('on', !!st.def);
+    /* def: true للخادم كما في المشاهد السابقة، أو مصفوفة مفاتيح الأجهزة المحميّة في هذه الخطوة */
+    var defs = Array.isArray(st.def) ? st.def : [];
+    var sd = q('sv-def'); if (sd) sd.classList.toggle('on', !!st.def && !Array.isArray(st.def));
+    Object.keys(D.pos).forEach(function (k) { var el = q('def-' + k); if (el) el.classList.toggle('on', defs.indexOf(k) >= 0); });
     /* إبراز الكابلات: لون الحزمة الأولى التي تعبره، أو لونٌ محايد تحدّده الخطوة */
     var cab = {};
     var hub = D.hub || 'S';
