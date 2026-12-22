@@ -15,3 +15,4 @@ __pycache__/
 
 # صور اختبار المشاهد (يولّدها test.py)
 scenes/*/shots/
+scenes/**/__pycache__/

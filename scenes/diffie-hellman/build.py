@@ -5,7 +5,7 @@
 حسابٍ وكلّ قيمةٍ مسمّاة في النصوص والبطاقات، ثمّ يكتب ملفّات البيانات وصفحة المراجعة
 في هذا المجلّد. يتوقّف (assert) عند أوّل رقمٍ يخالف الحساب.
 """
-import json, re, os
+import json, re, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(HERE, 'src'), HERE
@@ -269,15 +269,10 @@ assert 'okB' in mi['pills'] and mi['steps'][3]['flows'][0].get('sg')
 print('مشهد الوسيط: %d حساباً و%d قيمةً مسمّاة، كلّها صحيحة' % n2)
 
 # ================================================================ الإخراج
-data = {}
-for d in (dh, mi):
-    js = 'SCENES.%s = %s;\n' % (d['id'], json.dumps(d, ensure_ascii=False, separators=(',', ':')))
-    open(os.path.join(OUT, 'scene_data_%s.js' % d['id']), 'w').write(js); data[d['id']] = js
-engine = open(os.path.join(SRC, 'scene_engine.js')).read()
-css = open(os.path.join(SRC, 'scene_css.css')).read()
-open(os.path.join(OUT, 'scene_engine.js'), 'w').write(engine)
-open(os.path.join(OUT, 'scene_css.css'), 'w').write(css)
-page = open(os.path.join(SRC, 'review_template.html')).read()
-page = page.replace('/*CSS*/', css).replace('/*ENGINE*/', engine).replace('/*DATA*/', data['dh_ch5'] + data['mitm_ch5'])
-open(os.path.join(OUT, 'index.html'), 'w').write(page)
+sys.path.insert(0, os.path.join(HERE, '..', 'engine'))
+import common
+for d in (dh, mi): common.check_structure(d)
+common.write_page(OUT, 'مشهدا Diffie–Hellman — صفحة المراجعة',
+                  {'ar': 'صفحة مراجعة · أساسيات أمن المعلومات', 'en': 'Review page · Fundamentals of Information Security'},
+                  [(dh, 'التبادل · القسم 5.5', 'Exchange · Sec. 5.5'), (mi, 'هجوم الوسيط · الشكل 5.6', 'Man-in-the-middle · Fig. 5.6')])
 print('كُتبت الملفّات في', OUT)
