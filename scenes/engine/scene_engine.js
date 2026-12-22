@@ -172,6 +172,16 @@ var SC = (function () {
       + '<polygon points="' + pts([bx.front, bx.right, t(bx.right), t(bx.front)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/></g>';
     return s + (pr ? printTop(x, y - h + .5, pr[0], pr[1], pr[2], '#3B5B85') : printTop(x, y - h + .5, 'SERVER', 9.5, 40, '#3B5B85'));
   }
+  /* هاتفٌ قائم على المنصّة، على شاشته بصمة؛ وطبقة الحماية باسمه */
+  function phoneDev(x, y, k) {
+    var s = '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="13" ry="5" fill="#0F172A" opacity=".16" filter="' + U('soft') + '"/>'
+      + '<rect x="' + (x - 6.6) + '" y="' + (y - 29) + '" width="17" height="31" rx="3.4" fill="#0B1220"/>'
+      + '<rect x="' + (x - 9) + '" y="' + (y - 30) + '" width="17" height="31" rx="3.4" fill="#334155" stroke="#0F172A" stroke-width=".8"/>'
+      + '<rect x="' + (x - 7.2) + '" y="' + (y - 27.4) + '" width="13.4" height="25" rx="1.8" fill="#E8F0FB"/>';
+    s += '<g fill="none" stroke="#2563EB" stroke-width="1" stroke-linecap="round">' + [1.4, 3, 4.6].map(function (r) {
+      return '<path d="M' + f1(x - .5 - r) + ',' + (y - 12.5) + ' A' + r + ',' + r + ' 0 0 1 ' + f1(x - .5 + r) + ',' + (y - 12.5) + ' V' + f1(y - 10.6 + r * .5) + '"/>'; }).join('') + '</g>';
+    return s + '<g id="' + X + 'def-' + k + '" class="fx"><rect x="' + (x - 9) + '" y="' + (y - 30) + '" width="17" height="31" rx="3.4" fill="none" stroke="#14B8A6" stroke-width="2"/></g>';
+  }
   /* قاعدة البيانات: أسطوانةٌ بثلاث طبقات، وطبقة حمايةٍ باسمها */
   function dbDev(x, y, k) {
     var rx = 27, ry = 11.5, h = 34, b = y + 4, t = b - h, w = ' stroke="#4A6A93" stroke-width=".9"';
@@ -352,6 +362,7 @@ var SC = (function () {
       else if (h.kind === 'token') body = token(h.char, x, y);
       else if (h.kind === 'server') body = serverDev(x, y, many ? k : '', h.print);
       else if (h.kind === 'db') body = dbDev(x, y, k);
+      else if (h.kind === 'phone') body = phoneDev(x, y, k);
       else if (h.kind === 'router') body = routerDev(x, y);
       else if (h.kind === 'cloud') body = cloudDev(x, y, rtl);
       else body = switchDev(x, y, k);
