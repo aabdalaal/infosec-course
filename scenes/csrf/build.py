@@ -192,8 +192,8 @@ D['notes'] = notes(
     (T('المصطلح', 'Terminology'), [
         T('من المسرد: تزوير الطلبات عبر المواقع (CSRF)، وسياسة المصدر الواحد، وحقن السكربتات عبر المواقع (XSS).',
           'In the glossary: تزوير الطلبات عبر المواقع (cross-site request forgery, CSRF), سياسة المصدر الواحد (same-origin policy) and حقن السكربتات عبر المواقع (cross-site scripting, XSS).'),
-        T('الرمز المضاد للتزوير (Anti-CSRF Token) وملفّ الجلسة (Session Cookie) ليسا في المسرد؛ والصيغتان من نصّ القسم 8.8.',
-          'الرمز المضاد للتزوير (anti-CSRF token) and ملفّ الجلسة (session cookie) are not in the glossary; the wording comes from Section 8.8.'),
+        T('ومن المسرد أيضاً: الرمز المضاد للتزوير (Anti-CSRF Token)، وملفّ الجلسة (Session Cookie).',
+          'Also in the glossary: الرمز المضاد للتزوير (anti-CSRF token) and ملفّ الجلسة (session cookie).'),
     ]),
 )
 
