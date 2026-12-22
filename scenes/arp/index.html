@@ -322,6 +322,16 @@ var SC = (function () {
       + '<polygon points="' + pts([bx.front, bx.right, t(bx.right), t(bx.front)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/></g>';
     return s + (pr ? printTop(x, y - h + .5, pr[0], pr[1], pr[2], '#3B5B85') : printTop(x, y - h + .5, 'SERVER', 9.5, 40, '#3B5B85'));
   }
+  /* قاعدة البيانات: أسطوانةٌ بثلاث طبقات، وطبقة حمايةٍ باسمها */
+  function dbDev(x, y, k) {
+    var rx = 27, ry = 11.5, h = 34, b = y + 4, t = b - h, w = ' stroke="#4A6A93" stroke-width=".9"';
+    function side(c, extra) { return '<path d="M' + (x - rx) + ',' + t + ' V' + b + ' A' + rx + ',' + ry + ' 0 0 0 ' + (x + rx) + ',' + b + ' V' + t + '" fill="' + c + '"' + extra + '/>'; }
+    var s = contact(x, y + 6, 32) + side('#B4C6DD', w);
+    [.36, .68].forEach(function (f) { s += '<path d="M' + (x - rx) + ',' + f1(t + h * f) + ' A' + rx + ',' + ry + ' 0 0 0 ' + (x + rx) + ',' + f1(t + h * f) + '" fill="none"' + w + ' opacity=".7"/>'; });
+    s += '<ellipse cx="' + x + '" cy="' + t + '" rx="' + rx + '" ry="' + ry + '" fill="#E6EDF6"' + w + '/>';
+    s += '<g id="' + X + 'def-' + k + '" class="fx">' + side('none', ' stroke="#0F766E" stroke-width="1.4"') + '<ellipse cx="' + x + '" cy="' + t + '" rx="' + rx + '" ry="' + ry + '" fill="#CCEFE7" stroke="#0F766E" stroke-width="1.4"/></g>';
+    return s + '<text x="' + x + '" y="' + (t + .5) + '" text-anchor="middle" dominant-baseline="central" direction="ltr" font-family="' + FE + '" font-size="11" font-weight="800" fill="#3B5B85">DB</text>';
+  }
   /* سحابة الإنترنت: خارج المنصّة، يصلها الموجّه بوصلةٍ متقطّعة */
   function cloudDev(x, y, rtl) {
     var P = [[-19, 3, 11.5], [-4, -6, 15], [14, -2, 12.5], [26, 5, 8.5]];
@@ -416,7 +426,7 @@ var SC = (function () {
         + '<path d="M' + x + ',' + (y - 6) + ' V' + y + ' L' + (x + 4.2) + ',' + (y + 2.6) + '" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>';
     }
     if (bp.full) {
-      var ft = rtl ? 'ممتلئ' : 'FULL', fx = bp.full[0], fy = bp.full[1], fw = Math.ceil(tw(ft, 10.5, 800, fam)) + 16;
+      var ft = (D.words && (rtl ? D.words.full : D.words.full_en)) || (rtl ? 'ممتلئ' : 'FULL'), fx = bp.full[0], fy = bp.full[1], fw = Math.ceil(tw(ft, 10.5, 800, fam)) + 16;
       s += '<g id="' + X + 'b-full" class="fx"><g id="' + X + 'b-full-a"><rect x="' + f1(fx - fw / 2) + '" y="' + (fy - 8) + '" width="' + fw + '" height="16" rx="8" fill="#DC2626" stroke="#fff" stroke-width="1.3" filter="' + U('tag') + '"/>'
         + '<text x="' + fx + '" y="' + (fy + .6) + '" text-anchor="middle" dominant-baseline="middle" font-family="' + fam + '" font-size="10.5" font-weight="800" fill="#fff">' + ft + '</text></g></g>';
     }
@@ -485,12 +495,13 @@ var SC = (function () {
     /* الأجسام من الخلف إلى الأمام، والطابور واحدٌ منها */
     var objs = Object.keys(P).map(function (k) { return [k, P[k]]; });
     if (D.queue) objs.push(['Q', D.queue.pos]);
-    var many = Object.keys(H).filter(function (k) { return H[k].kind === 'server'; }).length > 1;
+    var many = Object.keys(H).filter(function (k) { return H[k].kind === 'server'; }).length > 1 || Object.keys(H).some(function (k) { return H[k].kind === 'db'; });
     objs.sort(function (p, q) { return p[1][1] - q[1][1] || p[1][0] - q[1][0]; }).forEach(function (o) {
       var k = o[0], x = o[1][0], y = o[1][1], h = H[k], body;
       if (k === 'Q') body = queueDev(x, y, D.queue.size || 5);
       else if (h.kind === 'token') body = token(h.char, x, y);
       else if (h.kind === 'server') body = serverDev(x, y, many ? k : '', h.print);
+      else if (h.kind === 'db') body = dbDev(x, y, k);
       else if (h.kind === 'router') body = routerDev(x, y);
       else if (h.kind === 'cloud') body = cloudDev(x, y, rtl);
       else body = switchDev(x, y, k);
