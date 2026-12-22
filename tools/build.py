@@ -11,7 +11,7 @@ inputs:
   content/en/chNN.json     الترجمة الإنجليزية واختيارات التطبيق (المربعات والبطاقات والمعامل)
   content/sims.js          محاكيات الطرفية
 outputs:
-  index.html  sw.js  version.json  qr/lab-NN.svg|png  l/NN/index.html  docs/سجل-المعامل.md  content/en/reviewed.json
+  index.html  sw.js  version.json  qr/lab-NN.svg|png  l/NN/index.html  qr/fig-CC-NN.svg|png  l/C.N/index.html  docs/سجل-المعامل.md  content/en/reviewed.json
 """
 import datetime
 import hashlib
@@ -522,7 +522,63 @@ def make_qr_and_links(modules):
     return qr_inline
 
 
+# ------------------------------------------------------------------ scene links: one per printed figure that has a scene
+def fig_scenes():
+    """FIG_SCENES in src/template.html is the single source: figure number -> scene id."""
+    tpl = open(J('src', 'template.html'), encoding='utf-8').read()
+    figs = json.loads(re.search(r'^var FIG_SCENES = (\{.*?\});$', tpl, re.M).group(1))
+    titles = {}
+    for sid in figs.values():
+        m = re.search(r'^SCENES\.%s = (\{.*\});?$' % re.escape(sid), tpl, re.M)
+        if not m:
+            raise SystemExit('FIG_SCENES names a scene that is not in the template: %s' % sid)
+        titles[sid] = json.loads(m.group(1))['title']
+    return figs, titles
+
+
+def make_scene_links():
+    import segno
+    figs, titles = fig_scenes()
+    rows = []
+    for f, sid in figs.items():
+        ch, num = f.split('.')
+        short, name = SITE + 'l/%s/' % f, 'fig-%02d-%02d' % (int(ch), int(num))
+        q = segno.make(short, error='m', micro=False)
+        q.save(J('qr', name + '.svg'), border=4, dark='#12263F', light='#FFFFFF', scale=10)
+        s = open(J('qr', name + '.svg'), encoding='utf-8').read()
+        s = re.sub(r'<svg xmlns="http://www.w3.org/2000/svg" width="(\d+)" height="(\d+)"',
+                   r'<svg xmlns="http://www.w3.org/2000/svg" width="\1" height="\2" viewBox="0 0 \1 \2"', s, count=1)
+        open(J('qr', name + '.svg'), 'w', encoding='utf-8').write(s)
+        q.save(J('qr', name + '.png'), border=4, dark='#12263F', light='#FFFFFF', scale=12)
+        os.makedirs(J('l', f), exist_ok=True)
+        open(J('l', f, 'index.html'), 'w', encoding='utf-8').write(
+            '<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">\n'
+            '<title>مشهد الشكل %s · أساسيات أمن المعلومات</title>\n'
+            '<meta name="robots" content="noindex">\n'
+            '<meta http-equiv="refresh" content="0; url=../../#f=%s">\n'
+            '<script>location.replace("../../#f=%s");</script>\n'
+            '</head><body><p><a href="../../#f=%s">شاهد الشكل %s خطوةً خطوة: %s</a></p></body></html>\n' % (f, f, f, f, f, titles[sid]))
+        rows.append('| %s | %s | %s | `qr/%s.svg` |' % (f, titles[sid], short, name))
+    begin, end = '<!-- روابط المشاهد: بداية -->', '<!-- روابط المشاهد: نهاية -->'
+    table = '\n'.join([begin, '| الشكل | المشهد | الرابط القصير (تحت الشكل في الكتاب) | الرمز |', '|---|---|---|---|'] + rows + [end])
+    path = J('docs', 'سجل-المعامل.md')
+    text = open(path, encoding='utf-8').read()
+    if begin in text:
+        text = text[:text.index(begin)] + table + text[text.index(end) + len(end):]
+    else:
+        head = '## اختبار الرموز'
+        note = ('## روابط المشاهد\n\nلكل شكل مطبوع له مشهد متدرّج في التطبيق رابط قصير برقم الشكل، يُطبع تحته مع رمزه ويفتح المشهد نفسه (`#f=<رقم الشكل>`). '
+                'ومصدر الجدول الخريطة `FIG_SCENES` في `src/template.html`. فإن تغيّر رقم شكل قبل الطباعة عُدّل في الخريطة وأُعيد البناء؛ أما بعد الطباعة فلا يُغيَّر رابط مطبوع.\n\n')
+        assert text.count(head) == 1
+        text = text.replace(head, note + table + '\n\n' + head)
+    open(path, 'w', encoding='utf-8').write(text)
+    return list(figs)
+
+
 def main():
+    if '--scene-links' in sys.argv:      # needs no book text: only the template
+        print('scene links: %s' % '، '.join(make_scene_links()))
+        return
     modules, bank, exam, labsets, cases, unit_names = build()
     fp_path = J('content', 'en', 'reviewed.json')
     if '--accept' in sys.argv or not os.path.exists(fp_path):
@@ -575,7 +631,7 @@ def main():
     json.dump({'ver': CFG['version'], 'build': h, 'built': BUILT}, open(J('version.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
     # service worker: the cache name changes with every new build id, so a new deploy replaces the old cache
-    lab_pages = json.dumps(['./l/%02d/' % n for n in range(1, N_CH + 1)])
+    lab_pages = json.dumps(['./l/%02d/' % n for n in range(1, N_CH + 1)] + ['./l/%s/' % f for f in make_scene_links()])
     sw = open(J('src', 'sw.template.js'), encoding='utf-8').read().replace('@@CACHE@@', 'isf-' + CFG['version'] + '-' + h).replace('@@LAB_PAGES@@', lab_pages)
     open(J('sw.js'), 'w', encoding='utf-8').write(sw)
 
