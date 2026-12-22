@@ -128,7 +128,7 @@ D['steps'] = [
          T('تضع الجامعة أمام البوابة جدار حماية تطبيقات الويب (WAF)، فيتعرّف على شكل المحاولة المعروف ويُسقطها. فتعيد مالوري إرسال المضمون نفسه بترميزٍ مختلف، فيمرّ. الجدار يعرف أشكال الهجمات، ولا يعرف أنّ في الشيفرة خللاً.',
            'The university places a web application firewall (WAF) in front of the portal. It recognises the known shape of the attempt and drops it. Mallory sends the same content in a different encoding, and it passes. The firewall knows the shapes of attacks; it does not know that the code has a flaw.'),
          dim=['A'], badges=['waf', 'full', 'in'], at={'in': {'f': 2}},
-         flows=[{'p': ['M', 'W'], 'c': 'red', 'label': 'HTTP', 'd': 0.25, 'drop': 0.45, 'rm': False},
+         flows=[{'p': ['M', 'W'], 'c': 'red', 'label': 'HTTP', 'd': 0.25, 'drop': 0.56, 'rm': False},
                 {'p': ['M', 'W'], 'c': 'red', 'label': 'HTTP', 'd': 2.0, 'rm': 0.78},
                 {'p': ['W', 'D'], 'c': 'red', 'label': 'SQL', 'd': 3.4, 'rm': 0.62}],
          gauge={'ev': rows_at(4.75, 'M', SIZE)}, period=6.6,

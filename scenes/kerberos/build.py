@@ -132,7 +132,7 @@ D['steps'] = [
          T('التقطت مالوري من الشبكة تذكرة أليس ومُوثِّقها، وأعادت إرسالهما بعد عشرين دقيقة. التذكرة صحيحة، لكنّ الختم الزمني قديم، فيرفضه الخادم. ولا تستطيع مالوري أن تصنع ختماً جديداً، لأنّها لا تملك مفتاح الجلسة.',
            'Mallory captured Alice\'s ticket and authenticator from the network and resends them twenty minutes later. The ticket is valid, but the timestamp is old, so the server rejects it. Mallory cannot make a new stamp, because she does not hold the session key.'),
          dim=['A', 'K'], badges=['late'], at={'late': {'f': 0}},
-         flows=[{'p': ['M', 'S', 'F'], 'c': 'red', 'label': 'ticket + stamp', 'd': 0.25, 'lk': True, 'drop': 0.5, 'rm': 0.66}],
+         flows=[{'p': ['M', 'S', 'F'], 'c': 'red', 'label': 'ticket + stamp', 'd': 0.25, 'lk': True, 'drop': 0.6, 'rm': 0.62}],
          state=[chip(T('إعادة التشغيل', 'The replay'), T('مرفوضة', 'rejected'), 'ok'),
                 chip(T('الشرط', 'The condition'), T('ساعاتٌ متقاربة', 'clocks in step'), 'warn')],
          calc=calc(T('فحص الختم الزمني', 'Checking the timestamp'), [
