@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """يدمج المشاهد المتدرّجة في مصادر التطبيق: src/template.html وtools/build.py.
 
-يُشغَّل بعد build.py في هذا المجلّد، ثمّ يُبنى التطبيق كالمعتاد (tools/build.py في الجذر).
+يُشغَّل بعد سكربتات build.py في مجلّدات المشاهد، ثمّ يُبنى التطبيق كالمعتاد (tools/build.py في الجذر).
 كلّ تعديلٍ محصورٌ بين علامتين، فإعادة التشغيل تستبدل الكتل ولا تكرّرها.
 ومع --check-html <مسار> يطبّق التعديلات نفسها على نسخةٍ من index.html المبنيّ للاختبار فقط.
 """
@@ -9,9 +9,10 @@ import os, re, sys, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SCENE_FILES = ['scene_data_dh_ch5.js', 'scene_data_mitm_ch5.js']
+# ملفّات بيانات المشاهد، نسبةً إلى مجلّد scenes/
+SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js']
 # [موضع المخطّط في DIAGRAMS، معرّفه، المشهد]: إن وُجد مخطّطٌ بالمعرّف نفسه حلّ المشهد محلّه، وإلّا أُضيف
-SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5']]
+SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5']]
 # مكان المشهد الجديد في الفصل الخامس (الفهرس 4)، بعد مخطّط التبادل مباشرة
 MAP_OLD, MAP_NEW = "[4, 'dh_exchange'], ", "[4, 'dh_exchange'], [4, 'dh_mitm'], "
 
@@ -39,7 +40,7 @@ def once(text, old, new):
 
 def patch_template(t):
     css = read(os.path.join(HERE, 'scene_css.css'))
-    js = read(os.path.join(HERE, 'scene_engine.js')) + '\n' + ''.join(read(os.path.join(HERE, f)) for f in SCENE_FILES)
+    js = read(os.path.join(HERE, 'scene_engine.js')) + '\n' + ''.join(read(os.path.join(HERE, '..', f)) for f in SCENE_FILES)
     # 1) التنسيق والمحرّك والبيانات: كتلتان معرَّفتان قبل شيفرة التطبيق
     t = block(t, '<style id="scene-css">\n', '</style><!-- /scene-css -->\n', css, '</head>')
     t = block(t, '<script id="scene-engine">\n', '</script><!-- /scene-engine -->\n', js, '<script>\n/* ===== معلومات النسخة')

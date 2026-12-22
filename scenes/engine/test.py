@@ -6,10 +6,11 @@
 import sys, os, json
 from playwright.sync_api import sync_playwright
 
-PAGE = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), 'index.html'))
-SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots')
+# الاستعمال: python3 test.py <مجلّد المشهد>  (فيه index.html المبنيّ)، وتُحفظ الصور في <المجلّد>/shots
+DIR = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
+PAGE = 'file://' + os.path.join(DIR, 'index.html')
+SHOTS = os.path.join(DIR, 'shots')
 os.makedirs(SHOTS, exist_ok=True)
-SCENES = ['dh_ch5', 'mitm_ch5']
 WIDTHS = [820, 390, 360]
 
 PROBE = r"""
@@ -81,11 +82,13 @@ def main():
     problems, bidi = [], 0
     with sync_playwright() as pw:
         br = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        _p = br.new_page(); _p.goto(PAGE); scenes = _p.evaluate('Object.keys(SCENES)'); _p.close()
+        print('المشاهد:', scenes)
         for lang in ('ar', 'en'):
             for w in WIDTHS:
                 for motion in ('no-preference', 'reduce'):
                     ctx = br.new_context(viewport={'width': w, 'height': 820 if w > 500 else 760}, reduced_motion=motion, device_scale_factor=1)
-                    for sc in SCENES:
+                    for sc in scenes:
                         pg = ctx.new_page(); errs = []
                         pg.on('pageerror', lambda e: errs.append(str(e)))
                         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)

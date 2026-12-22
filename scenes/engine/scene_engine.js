@@ -539,7 +539,7 @@ var SceneUI = (function () {
       queue: 'Half-open queue', at: 'on the server', empty: 'empty', of: function (n, m) { return n + ' of ' + m; }, about: 'About this scene',
       know: 'Who knows what', klg: 'Shaded values are secrets that never leave their owner; “?” is what that party cannot compute; “—” is what has not reached them.', q: '?' }
   };
-  var ISL = /[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ₀₁₂₃₄₅₆₇₈₉](?:[A-Za-z0-9….:\/_\-–·→↔=+−×⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ₀₁₂₃₄₅₆₇₈₉ ?]*[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ₀₁₂₃₄₅₆₇₈₉?])?/g;
+  var ISL = /[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉](?:[A-Za-z0-9….:\/_\-–·→↔=+−×⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉ ?]*[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉?])?/g;
   var LK = '<svg class="lk" viewBox="-4 -4.6 8 9" aria-hidden="true"><rect x="-3" y="-.6" width="6" height="4.4" rx=".9" fill="#B45309"/><path d="M-1.8,-.6 V-2 A1.8,1.8 0 0 1 1.8,-2 V-.6" fill="none" stroke="#B45309" stroke-width="1.3"/></svg>';
   var seq = 0;
   var esc = SC.esc;

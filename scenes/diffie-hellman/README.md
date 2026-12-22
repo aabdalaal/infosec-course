@@ -7,29 +7,20 @@
 
 ## الملفّات
 
-- `index.html`: صفحة المراجعة، مستقلّة وفيها كلّ شيء مضمَّن. فيها زرّ للانتقال بين المشهدين وزرّ لتبديل اللغة.
-- `scene_engine.js` و`scene_css.css`: المحرّك والتنسيق، وكلّ قواعد التنسيق تحت الفئة `.scn`.
-- `scene_data_dh_ch5.js` و`scene_data_mitm_ch5.js`: بيانات المشهدين، يولّدهما `build.py`.
-- `build.py`: يقرأ البيانات الأصلية من `src/` ويطبّق أرقام الكتاب وإحالاته، ثمّ يتحقّق من كلّ حسابٍ وقيمةٍ مسمّاة في النصوص والبطاقات، ويتوقّف عند أوّل خطأ. ويكتب الناتج في هذا المجلّد.
-- `test.py`: اختبار Playwright على المصفوفة كلّها: اللغتان × العروض 820 و390 و360 × الحركة العادية والمخفّفة.
+- `index.html`: صفحة المراجعة، مستقلّة وفيها كلّ شيء مضمَّن.
+- `scene_data_dh_ch5.js` و`scene_data_mitm_ch5.js`: بيانات المشهدين.
+- `build.py`: يقرأ البيانات الأصلية من `src/` ويطبّق أرقام الكتاب وإحالاته، ويتحقّق من كلّ حسابٍ وقيمةٍ مسمّاة، ويكتب الناتج في هذا المجلّد.
+
+المحرّك والتنسيق والدمج والاختبار في `scenes/engine/` (انظر `scenes/README.md`).
 
 ```
-python3 build.py
-python3 test.py      # يحتاج: pip install playwright، ومتصفّح Chromium أو Chrome
+python3 scenes/diffie-hellman/build.py
+python3 scenes/engine/test.py scenes/diffie-hellman
 ```
-
-## ما أُضيف إلى المحرّك
-
-كلّ إضافةٍ اختيارية، ولم يتغيّر بكسلٌ واحد في المشهد القديم عند مقارنته بالمحرّك السابق.
-
-- **`tint: true` في بيانات المشهد:** يأخذ قرص كلّ شخصية لونَ مضيفها، أي الألوان الثابتة في المخطّط.
-- **التنقّل بالأسهم باتّجاه اللغة:** في العربية يتقدّم السهم الأيسر. ويكفي أن يكون التركيز داخل المشهد.
-- **حفظ الخطوة واستعادتها:** تُحفظ في `localStorage` إن أتاحت البيئة ذلك، ويُعطَّل الحفظ بـ `SceneUI.config({ store: false })`.
-- **`SceneUI.config({ topBar: '<محدِّد>' })`:** محدِّد الشريط العلويّ الملتصق في التطبيق. القيمة الافتراضية `#view-module .tabs`.
 
 ## الدمج في التطبيق
 
-دُمج المشهدان في مصادر التطبيق بالسكربت `integrate.py`، ولم يُبنَ `index.html` بعد، لأنّ البناء يجري على جهاز المؤلف:
+دُمج المشهدان في مصادر التطبيق بالسكربت `scenes/engine/integrate.py`، ونُشرا في الإصدار 1.1.0:
 
 - **`src/template.html`:** كتلتان معرَّفتان قبل شيفرة التطبيق، هما `<style id="scene-css">` و`<script id="scene-engine">` وفيها المحرّك ثمّ بيانات المشهدين. وكتلةٌ تسجّل المشهدين في `DIAGRAMS`، وثلاثة خطافات: النوع `scene` في `loadModuleDiagrams`، وفرعٌ في `renderDiagramsInLesson` يضع العنصر النائب، واستدعاء `SceneUI.mountAll` بعد إدراج الدرس.
 - **`tools/build.py`:** أُضيف المشهد `dh_mitm` إلى `DIAGRAM_MAP[4]` بعد `dh_exchange`.
@@ -41,6 +32,6 @@ python3 test.py      # يحتاج: pip install playwright، ومتصفّح Chrom
 
 ```
 python3 scenes/diffie-hellman/build.py       # البيانات وصفحة المراجعة، مع التحقّق من الأرقام
-python3 scenes/diffie-hellman/integrate.py   # يستبدل الكتل في المصادر ولا يكرّرها
+python3 scenes/engine/integrate.py   # يستبدل الكتل في المصادر ولا يكرّرها
 python3 tools/build.py                       # بناء التطبيق كالمعتاد
 ```
