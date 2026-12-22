@@ -41,6 +41,9 @@ PROBE = r"""
       for (const o of labels.concat(cloud, toks)) if (hit(pk[i].r, o.r, 1)) out.push('لافتة حزمة تغطّي: ' + pk[i].id + ' ← ' + o.id);
     }
   }
+  // لافتةٌ أو شارة تتجاوز حدود الرسم فتُقصّ
+  const box = R(svg);
+  for (const l of labels) if (l.r.left < box.left - .5 || l.r.right > box.right + .5 || l.r.top < box.top - .5 || l.r.bottom > box.bottom + .5) out.push('لافتة مقصوصة عند حافة الرسم: ' + l.id);
   // اتّساع النصّ داخل إطاره
   for (const l of labels) for (const t of l.g.querySelectorAll('text')) {
     const tr = R(t), fr = l.r;
@@ -56,6 +59,7 @@ PROBE = r"""
     let n, checked = 0;
     while ((n = w.nextNode())) {
       const s = n.data; let i = -1;
+      if (/\d\u2069,\u2066\d/.test(s) || (/[\u0621-\u064A]/.test(s) && /\d,\d/.test(s.replace(/\u2066[^\u2069]*\u2069/g, '')))) out.push('عددٌ قسمته الفاصلة فانقلب: «' + s.slice(0, 60) + '»');
       while ((i = s.indexOf('\u2066', i + 1)) >= 0) {
         const j = s.indexOf('\u2069', i); if (j < 0) break;
         const seg = s.slice(i + 1, j); if (seg.replace(/[\s.…]/g, '').length < 2) continue;

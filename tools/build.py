@@ -105,7 +105,7 @@ CASE_TITLE_EN = {
 }
 DIAGRAM_MAP = {0: [[0, 'cia_triad'], [10, 'defense_depth']], 2: [[7, 'malware_lifecycle']],
                4: [[3, 'sym_asym_m4'], [4, 'dh_exchange'], [4, 'dh_mitm'], [8, 'tls_handshake']],
-               5: [[1, 'osi_stack'], [1, 'tcp_handshake'], [2, 'arp_mitm']], 6: [[9, 'aaa_flow']],
+               5: [[1, 'osi_stack'], [1, 'tcp_handshake'], [2, 'arp_mitm'], [2, 'dos_reflection']], 6: [[9, 'aaa_flow']],
                7: [[6, 'sqli_flow'], [5, 'integrative_matrix']]}
 
 

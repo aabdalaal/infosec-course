@@ -158,7 +158,7 @@ var SC = (function () {
     return s + printTop(x, y - h + .5, 'SWITCH', 10, 42, '#46566D');
   }
   /* خادمٌ بوحدتَين في الرفّ؛ وفي خطوتَي الدفاع يكتسي سطحه بلون التدبير المضاد */
-  function serverDev(x, y) {
+  function serverDev(x, y, k, pr) {
     var h = 22, bx = isoBox(x, y, 46, 30, h, { t: '#E6EDF6', l: '#C2CFE0', r: '#A0B3CC', s: '#4A6A93' }), t = bx.up;
     var s = contact(x, y, 34) + bx.svg;
     s += '<path d="M' + pts([[bx.left[0], bx.left[1] - h / 2]]) + ' L' + pts([[bx.front[0], bx.front[1] - h / 2]]) + ' L' + pts([[bx.right[0], bx.right[1] - h / 2]]) + '" fill="none" stroke="#4A6A93" stroke-width=".9" opacity=".75"/>';
@@ -166,10 +166,11 @@ var SC = (function () {
       [.13, .29, .45].forEach(function (k) { var p = lerp(bx.left, bx.front, k); s += slot(p[0], p[1] - yy, 3.6, 3.4, '#2C4A70'); });
       [.78, .87].forEach(function (k, i) { var p = lerp(bx.left, bx.front, k); s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1] - yy) + '" r="1.25" fill="' + (i ? '#22C55E' : '#38BDF8') + '"/>'; });
     });
-    s += '<g id="' + X + 'sv-def" class="fx"><polygon points="' + pts([t(bx.back), t(bx.right), t(bx.front), t(bx.left)]) + '" fill="#CCEFE7" stroke="#0F766E" stroke-width="1.2"/>'
+    /* حين يجتمع أكثر من خادم في المشهد يأخذ كلٌّ منها طبقة حمايةٍ باسمه (def مصفوفة) */
+    s += '<g id="' + X + (k ? 'def-' + k : 'sv-def') + '" class="fx"><polygon points="' + pts([t(bx.back), t(bx.right), t(bx.front), t(bx.left)]) + '" fill="#CCEFE7" stroke="#0F766E" stroke-width="1.2"/>'
       + '<polygon points="' + pts([bx.left, bx.front, t(bx.front), t(bx.left)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/>'
       + '<polygon points="' + pts([bx.front, bx.right, t(bx.right), t(bx.front)]) + '" fill="none" stroke="#0F766E" stroke-width="1.2"/></g>';
-    return s + printTop(x, y - h + .5, 'SERVER', 9.5, 40, '#3B5B85');
+    return s + (pr ? printTop(x, y - h + .5, pr[0], pr[1], pr[2], '#3B5B85') : printTop(x, y - h + .5, 'SERVER', 9.5, 40, '#3B5B85'));
   }
   /* سحابة الإنترنت: خارج المنصّة، يصلها الموجّه بوصلةٍ متقطّعة */
   function cloudDev(x, y, rtl) {
@@ -211,6 +212,7 @@ var SC = (function () {
     if (k === 'q') return o + '<path d="M-1.6,-1.5 A1.7,1.7 0 1 1 .6,.2 Q0,.5 0,1.2"/></g><circle cy="2.7" r=".75" fill="#fff"/>';
     if (k === 'x') return o + '<path d="M-2.2,-2.2 L2.2,2.2 M2.2,-2.2 L-2.2,2.2"/></g>';
     if (k === 'ok') return o + '<path d="M-2.6,.1 L-.8,1.9 L2.7,-1.9"/></g>';
+    if (k === 'up') return o + '<path d="M0,3 V-2.6 M-2.4,-.4 L0,-2.8 L2.4,-.4"/></g>';
     if (k === 'pen') return penG('#fff');
     if (k === 'cert') return '<rect x="-3" y="-2.6" width="5.4" height="4.2" rx=".6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M-1.8,-1 H.9" stroke="#fff" stroke-width="1"/><circle cx="1.7" cy="1.8" r="1.5" fill="#fff"/>';
     return '';
@@ -333,11 +335,12 @@ var SC = (function () {
     /* الأجسام من الخلف إلى الأمام، والطابور واحدٌ منها */
     var objs = Object.keys(P).map(function (k) { return [k, P[k]]; });
     if (D.queue) objs.push(['Q', D.queue.pos]);
+    var many = Object.keys(H).filter(function (k) { return H[k].kind === 'server'; }).length > 1;
     objs.sort(function (p, q) { return p[1][1] - q[1][1] || p[1][0] - q[1][0]; }).forEach(function (o) {
       var k = o[0], x = o[1][0], y = o[1][1], h = H[k], body;
       if (k === 'Q') body = queueDev(x, y, D.queue.size || 5);
       else if (h.kind === 'token') body = token(h.char, x, y);
-      else if (h.kind === 'server') body = serverDev(x, y);
+      else if (h.kind === 'server') body = serverDev(x, y, many ? k : '', h.print);
       else if (h.kind === 'router') body = routerDev(x, y);
       else if (h.kind === 'cloud') body = cloudDev(x, y, rtl);
       else body = switchDev(x, y, k);
@@ -357,7 +360,7 @@ var SC = (function () {
   }
 
   /* ---------- الحزم: مكعّباتٌ تحمل اسم أعلامها، وتتوالى بترتيبها في دورةٍ واحدة ---------- */
-  function cube(col) { return isoBox(0, 0, 10, 10, 7, { t: shade(col, .5), l: col, r: shade(col, -.25), s: shade(col, -.35) }).svg; }
+  function cube(col, big) { var z = big ? 1.9 : 1; return isoBox(0, 0, 10 * z, 10 * z, 7 * z, { t: shade(col, .5), l: col, r: shade(col, -.25), s: shade(col, -.35) }).svg; }
   function pill(col, txt, ck, lk, sg) {
     var ic = ck || lk || sg, tt = tw(txt, 9.5, 800, FE), w = 12 + tt + (ic ? 12 : 0), tx = ic ? 6 : 0;
     return '<g transform="translate(0,-22)"><rect x="' + f1(-w / 2) + '" y="-7.5" width="' + f1(w) + '" height="15" rx="7.5" fill="' + col + '" stroke="#fff" stroke-width="1.3"/>'
@@ -394,11 +397,11 @@ var SC = (function () {
       if (red) {
         if (f.rm === false) return;
         var m = at(it.p, f.rm != null ? f.rm : items.length > 1 ? .3 + .4 * n / (items.length - 1) : .55), tr = '<g transform="translate(' + f1(m[0]) + ',' + f1(m[1]) + ')" opacity="' + op + '">';
-        low += tr + cube(col) + '</g>'; if (lab) high += tr + lab + '</g>';
+        low += tr + cube(col, f.big) + '</g>'; if (lab) high += tr + lab + '</g>';
         return;
       }
       var t0 = it.d / P, t1 = (it.d + it.T) / P, e = .12 / P, span = t1 - t0, end = f.drop ? .72 : (f.pe || .86);
-      low += anim(it, f.drop ? [0, t0, t0 + e, t0 + span * .8, t1, 1] : [0, t0, t0 + e, t1, t1 + e, 1], op, cube(col));
+      low += anim(it, f.drop ? [0, t0, t0 + e, t0 + span * .8, t1, 1] : [0, t0, t0 + e, t1, t1 + e, 1], op, cube(col, f.big));
       if (lab) high += anim(it, [0, t0 + span * .08, t0 + span * .08 + e, t0 + span * end, t0 + span * end + e, 1], op, lab);
     });
     return { low: low, high: high, items: items, P: P };
@@ -406,7 +409,7 @@ var SC = (function () {
 
   /* ---------- الطابور عبر الزمن: من يشغل كلّ موقعٍ، ومتى يمتلئ ---------- */
   function timeline(st, items, n) {
-    var Q = st.queue || {}, occ = [], ev = [];
+    var Q = st.gauge || st.queue || {}, occ = [], ev = [];
     for (var i = 0; i < n; i++) occ.push((Q.init || [])[i] || '');
     (Q.ev || []).forEach(function (e) { ev.push({ t: e.f != null ? items[e.f].d + items[e.f].T : e.t, e: e }); });
     ev.sort(function (a, b) { return a.t - b.t; });
@@ -546,7 +549,8 @@ var SceneUI = (function () {
       queue: 'Half-open queue', at: 'on the server', empty: 'empty', of: function (n, m) { return n + ' of ' + m; }, about: 'About this scene',
       know: 'Who knows what', klg: 'Shaded values are secrets that never leave their owner; “?” is what that party cannot compute; “—” is what has not reached them.', q: '?' }
   };
-  var ISL = /[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉](?:[A-Za-z0-9….:\/_\-–·→↔=+−×⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉ ?]*[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉?])?/g;
+  /* الفاصلة بين رقمين (51,200) جزءٌ من العدد فلا تقسمه */
+  var ISL = /[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉](?:(?:[A-Za-z0-9….:\/_\-–·→↔=+−×⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉ ?]|,(?=\d))*[A-Za-z0-9…⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᵐ₀₁₂₃₄₅₆₇₈₉?])?/g;
   var LK = '<svg class="lk" viewBox="-4 -4.6 8 9" aria-hidden="true"><rect x="-3" y="-.6" width="6" height="4.4" rx=".9" fill="#B45309"/><path d="M-1.8,-.6 V-2 A1.8,1.8 0 0 1 1.8,-2 V-.6" fill="none" stroke="#B45309" stroke-width="1.3"/></svg>';
   var seq = 0;
   var esc = SC.esc;
@@ -659,7 +663,7 @@ var SceneUI = (function () {
         return '<tr><th>' + (r.s ? '<b class="sym">' + esc(r.s) + '</b><wbr>' : '') + '<span class="kl">' + esc(iso(t(r, 'k'))) + '</span></th>'
           + r.c.map(function (x) { return '<td>' + cell(x) + '</td>'; }).join('') + '</tr>';
       }).join('');
-      return '<div class="ac kc"><div class="ac-h"><i style="background:#7C3AED"></i>' + c.know + '</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>'
+      return '<div class="ac kc"><div class="ac-h"><i style="background:#7C3AED"></i>' + (K.h ? esc(t(K, 'h')) : c.know) + '</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>'
         + '<div class="blg">' + esc(iso(K.foot ? t(K, 'foot') : c.klg)) + '</div></div>';
     }
     function cards(st) {

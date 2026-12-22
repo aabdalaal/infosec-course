@@ -10,11 +10,12 @@ import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 # ملفّات بيانات المشاهد، نسبةً إلى مجلّد scenes/
-SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js', 'arp/scene_data_arp_ch6.js', 'tcp/scene_data_tcp_ch6.js']
+SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js', 'arp/scene_data_arp_ch6.js', 'tcp/scene_data_tcp_ch6.js', 'reflection/scene_data_reflect_ch6.js']
 # [موضع المخطّط في DIAGRAMS، معرّفه، المشهد]: إن وُجد مخطّطٌ بالمعرّف نفسه حلّ المشهد محلّه، وإلّا أُضيف
-SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5'], [2, 'arp_mitm', 'arp_ch6'], [1, 'tcp_handshake', 'tcp_ch6']]
-# مكان المشهد الجديد في الفصل الخامس (الفهرس 4)، بعد مخطّط التبادل مباشرة
-MAP_OLD, MAP_NEW = "[4, 'dh_exchange'], ", "[4, 'dh_exchange'], [4, 'dh_mitm'], "
+SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5'], [2, 'arp_mitm', 'arp_ch6'], [1, 'tcp_handshake', 'tcp_ch6'], [2, 'dos_reflection', 'reflect_ch6']]
+# المشاهد التي لا مخطّط قديماً لها: موضعها في DIAGRAM_MAP بعد ما يسبقها في الفصل
+MAP = [("[4, 'dh_exchange'], ", "[4, 'dh_exchange'], [4, 'dh_mitm'], "),
+       ("[2, 'arp_mitm']]", "[2, 'arp_mitm'], [2, 'dos_reflection']]")]
 
 
 def read(p): return open(p, encoding='utf-8').read()
@@ -72,13 +73,15 @@ def patch_template(t):
 
 
 def patch_build(b):
-    return once(b, MAP_OLD, MAP_NEW)
+    for old, new in MAP: b = once(b, old, new)
+    return b
 
 
 def patch_built_html(h):
     """للاختبار فقط: index.html المبنيّ فيه DIAGRAM_MAP بصيغة JSON."""
     h = patch_template(h)
-    return once(h, '[4, "dh_exchange"], ', '[4, "dh_exchange"], [4, "dh_mitm"], ')
+    for old, new in MAP: h = once(h, old.replace("'", '"'), new.replace("'", '"'))
+    return h
 
 
 if __name__ == '__main__':
