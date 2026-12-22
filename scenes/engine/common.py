@@ -25,7 +25,7 @@ def check_structure(d):
         p = st.get('predict')
         assert p and p.get('q_en') and p.get('why_en') and len(p['opts']) == 3, (d['id'], i, 'predict')
         assert sum(1 for o in p['opts'] if o.get('ok')) == 1 and all(o.get('t_en') for o in p['opts']), (d['id'], i, 'opts')
-        for b in st.get('badges', []) + list(st.get('at', {})): assert b in d.get('pills', {}), (d['id'], i, b)
+        for b in st.get('badges', []) + list(st.get('at', {})): assert b in d.get('pills', {}) or b in d.get('badgePos', {}), (d['id'], i, b)
         for f in st.get('flows', []):
             for h in f['p']: assert h in d['pos'], (d['id'], i, h)
             if isinstance(f.get('d'), (int, float)) is False: raise AssertionError((d['id'], i, 'd'))
