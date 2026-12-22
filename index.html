@@ -619,7 +619,7 @@ details.lab-acc.done>summary .ln{background:var(--secondary);color:#fff}
 .bio-chart{width:100%;height:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-top:8px}
 .acts-head{display:flex;align-items:center;gap:8px;margin:22px 0 8px;font-size:15px;font-weight:800;color:var(--primary)}
 .act-card{background:var(--surface);border:1.5px solid var(--border);border-inline-start:5px solid var(--accent);border-radius:var(--radius-xs);padding:12px 14px;margin:10px 0;scroll-margin-top:120px}
-.act-card.flash{box-shadow:0 0 0 3px var(--accent)}
+.act-card.flash,.scn.flash{box-shadow:0 0 0 3px var(--accent)}
 .act-card .ah{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .act-card .ac{background:var(--accent);color:var(--primary-d);font-weight:800;font-size:11.5px;border-radius:100px;padding:2px 10px}
 .act-card .as{font-size:11px;color:var(--text3);font-weight:700}
@@ -1767,7 +1767,7 @@ SCENES.csrf_ch8 = {"id":"csrf_ch8","type":"scene","hub":"C","tint":true,"pos":{"
 <script>
 /* ===== معلومات النسخة، build.py يحقن تاريخ البناء مكان 2026-11-01 ===== */
 /* لتغيير رقم النسخة: عدّل ver فقط. */
-var APP_VERSION = {"ver":"1.11.0","built":"2026-12-22","build":"38cd713cb4","repo":"aabdalaal/infosec-course","branch":"main","site":"https://aabdalaal.github.io/infosec-course/"};
+var APP_VERSION = {"ver":"1.12.0","built":"2026-12-22","build":"9e298e581e","repo":"aabdalaal/infosec-course","branch":"main","site":"https://aabdalaal.github.io/infosec-course/"};
 
 /* ===== المحرّك (مُعاد حرفياً من النموذج المتحقَّق) ===== */
 /* ================= host stubs (what the real app provides) ================= */
@@ -4741,20 +4741,32 @@ document.documentElement.dir = state.language==='ar'?'rtl':'ltr'; document.docum
 applyI18n();
 
 /* ===== الروابط العميقة لرموز QR في الكتاب: #u=<1..11>&tab=concept|lab|quiz =====
-   الترقيم 1–11 كما يراه الطالب والكتاب؛ يُحوَّل داخلياً إلى معرّف المصفوفة (u-1). */
+   الترقيم 1–11 كما يراه الطالب والكتاب؛ يُحوَّل داخلياً إلى معرّف المصفوفة (u-1).
+   #f=<رقم الشكل> يفتح مشهد الشكل المطبوع في الكتاب، مثل #f=6.3؛ ومن هذه الخريطة يولّد البناء روابط المشاهد ورموزها. */
+var FIG_SCENES = {"5.6":"dh_ch5","5.12":"tls13_ch5","6.3":"tcp_ch6","6.5":"arp_ch6","6.6":"reflect_ch6","7.5":"passkey_ch7","7.6":"kerb_ch7","8.2":"sqli_ch8","8.3":"xss_ch8","8.4":"csrf_ch8"};
+function _showFigScene(f){
+  var el = document.querySelector('#diagram-mount .scn[data-scene="'+FIG_SCENES[f]+'"]'); if(!el) return false;
+  var bar = document.querySelector('#view-module .tabs');
+  el.style.scrollMarginTop = ((bar ? bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0) : 0) + 12) + 'px';
+  el.scrollIntoView({block:'start'});
+  el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 2400);
+  return true;
+}
 function _applyDeepLink(){
   try{
     var h = (location.hash||'').replace(/^#/,''); if(!h) return false;
     var pr = {}; h.split('&').forEach(function(kv){ var p=kv.split('='); pr[decodeURIComponent(p[0]||'').toLowerCase()] = decodeURIComponent(p[1]||'').toLowerCase(); });
-    var u = parseInt(pr.u || pr.c || pr.ch, 10);
+    var fig = Object.prototype.hasOwnProperty.call(FIG_SCENES, pr.f||'') ? pr.f : '';
+    var u = parseInt(fig || pr.u || pr.c || pr.ch, 10);
     if(!(u>=1 && u<=11) || !MODULES[u-1]) return false;
     openModule(u-1);
     var tab = pr.tab || 'concept';
     if(['concept','lab','quiz'].indexOf(tab) < 0) tab = 'concept';
     if(tab==='quiz'){ var q=document.getElementById('tab-quiz'); if(q && q.disabled) tab = 'concept'; } /* الاختبار مقفل → الشرح */
-    if(pr.a){ tab='lab'; }
+    if(fig){ tab='concept'; } else if(pr.a){ tab='lab'; }
     showStage(tab);
     window.scrollTo(0,0);
+    if(fig){ _showFigScene(fig); setTimeout(function(){ _showFigScene(fig); }, 300); return true; }  /* الثانية بعد اكتمال الخطوط والتخطيط */
     if(pr.a){ setTimeout(function(){ var el=document.getElementById('act-'+String(pr.a).replace('.','-')); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); },2400); } }, 250); }
     return true;
   }catch(e){ return false; }
