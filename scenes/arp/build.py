@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """سكربت بناء مشهد تسميم ARP (الشكل 6.5، القسم 6.2 من «أساسيات أمن المعلومات»).
 
-عنوان البوابة 192.168.10.1 من مثال القسم 6.1، وعنوان MAC 00:1A:2B:3C:4D:5E هو المثال الذي يضربه الكتاب
-لعنوان MAC وجُعل للبوابة؛ وبقية العناوين من اختيار المشهد. ويتحقّق السكربت من أنّ كلّ عنوانٍ في النصوص
-والبطاقات كاملٌ ومطابقٌ لصاحبه، ثمّ يكتب ملفّ البيانات وصفحة المراجعة.
+العناوين هي عناوين الشكل 6.5 المطبوع، ليرى الطالب القيم نفسها في الكتاب والمشهد؛ وعنوان IP لمالوري وحده من
+اختيار المشهد، لأنّ الشكل لا يذكره. ويتحقّق السكربت من أنّ كلّ عنوانٍ في النصوص والبطاقات كاملٌ ومطابقٌ لصاحبه،
+ثمّ يكتب ملفّ البيانات وصفحة المراجعة.
 """
 import os, re, sys
 
@@ -12,10 +12,9 @@ sys.path.insert(0, os.path.join(HERE, '..', 'engine'))
 import common
 from common import T, tx, step, pred, chip, row, calc, cell, krow, notes
 
-IP = {'A': '192.168.10.23', 'G': '192.168.10.1', 'M': '192.168.10.66'}
-MAC = {'A': '3C:52:82:17:A4:C1', 'G': '00:1A:2B:3C:4D:5E', 'M': '9E:6B:1D:F0:22:7A'}
-# عنوان مالوري مُدارٌ محلياً (البتّ الثاني في البايت الأوّل)، كالعناوين التي تُضبط برمجياً؛ والأوّلان عالميّان
-assert int(MAC['M'][:2], 16) & 2 and not int(MAC['A'][:2], 16) & 2 and not int(MAC['G'][:2], 16) & 2
+IP = {'A': '192.168.10.25', 'G': '192.168.10.1', 'M': '192.168.10.66'}
+MAC = {'A': '00:1A:2B:3C:4D:5E', 'G': '00:1A:2B:00:00:01', 'M': '00:1A:2B:9F:7C:12'}
+assert len(set(MAC.values())) == 3 and len(set(IP.values())) == 3
 assert all(not int(m[:2], 16) & 1 for m in MAC.values())          # لا عنوان بثّ جماعي
 gip, aip, mmac, gmac, amac = IP['G'], IP['A'], MAC['M'], MAC['G'], MAC['A']
 
@@ -166,10 +165,10 @@ for i in (3, 4):
 
 D['notes'] = notes(
     (T('الدقّة والحدود', 'Accuracy and limits'), [
-        T('عنوان البوابة %s من مثال القسم 6.1، وعنوان MAC %s هو المثال الذي يضربه الكتاب لعنوان MAC، وجُعل هنا للبوابة. وبقية العناوين من اختيار المشهد.' % (gip, gmac),
-          'The gateway address %s comes from the example in Section 6.1, and the MAC address %s is the book\'s example of a MAC address, given here to the gateway. The other addresses are the scene\'s own choice.' % (gip, gmac)),
-        T('عنوان مالوري %s من العناوين المُدارة محلياً، التي تُضبط برمجياً كما تفعل الهواتف حين تختار عنواناً عشوائياً لكلّ شبكة؛ فلا يكشف شكله شيئاً.' % mmac,
-          "Mallory's address %s is a locally administered one, set in software just as phones pick a random address for each network, so its form reveals nothing." % mmac),
+        T('العناوين هي عناوين الشكل 6.5 في الكتاب: أليس هي الضحية، ومالوري هي المهاجم. وعنوان IP لمالوري، %s، من اختيار المشهد.' % IP['M'],
+          "The addresses are those of Figure 6.5 in the book: Alice is the victim and Mallory the attacker. Mallory's IP address, %s, is the scene's own choice." % IP['M']),
+        T('تبدأ عناوين MAC الثلاثة بالبايتات الثلاثة نفسها، كأنّها من شركةٍ واحدة، فلا يكشف شكل العنوان صاحبه.',
+          'The three MAC addresses begin with the same three bytes, as if from one manufacturer, so the form of an address does not reveal its owner.'),
         T('يكرّر المهاجم الردّين المزوّرين على فتراتٍ قصيرة، لأنّ مدخلات ذاكرة ARP تنتهي صلاحيتها وقد يصحّحها جوابٌ صادق. ويعرض المشهد إرسالهما مرّةً واحدة.',
           'An attacker repeats the forged replies at short intervals, because ARP cache entries expire and a genuine answer may correct them. The scene shows them sent once.'),
         T('في الخطوة الرابعة يُسقط المبدّل الردّين كليهما؛ ويعرض الرسم واحداً منهما.',
