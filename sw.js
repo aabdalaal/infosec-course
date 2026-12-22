@@ -1,7 +1,7 @@
 /* أساسيات أمن المعلومات: عامل الخدمة للعمل دون إنترنت.
    يُولَّد sw.js من هذا القالب عند البناء (tools/build.py)، ويتغيّر اسم الذاكرة المؤقتة مع كل بناء،
    فيُثبَّت الإصدار الجديد في الخلفية عند أول اتصال ويظهر عند الفتح التالي. */
-var CACHE = 'isf-1.5.0-23f6846d71';
+var CACHE = 'isf-1.6.0-5dba8e5ef1';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png'
