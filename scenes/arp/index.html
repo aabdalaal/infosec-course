@@ -431,8 +431,8 @@ var SC = (function () {
     }
     if (bp.cookie) {
       /* لوحة التدبير المضاد بجوار الخادم: كعكةٌ واسم الآلية، وذيلٌ يميل إليه */
-      var ct = rtl ? 'كوكيز SYN' : 'SYN cookies', cx = bp.cookie[0], cy = bp.cookie[1], cw = Math.ceil(tw(ct, 11.5, 800, fam)) + 38, x0 = cx - cw / 2, ic = cx - a * (cw / 2 - 14);
-      s += '<g id="' + X + 'b-cookie" class="fx"><path d="' + callout(x0, cy - 10, cw, 20, 10, cx + 18, 'up', 9, bp.cookie[2]) + '" fill="#ECFDF8" stroke="#0F766E" stroke-width="1.1" filter="' + U('tag') + '"/>'
+      var ct = (D.words && D.words.cookies) || (rtl ? 'كوكيز SYN' : 'SYN cookies'), cx = bp.cookie[0], cy = bp.cookie[1], cw = Math.ceil(tw(ct, 11.5, 800, fam)) + 38, x0 = cx - cw / 2, ic = cx - a * (cw / 2 - 14);
+      s += '<g id="' + X + 'b-cookie" class="fx"><path d="' + callout(x0, cy - 10, cw, 20, 10, cx + 18, bp.cookie[3] || 'up', bp.cookie[4] || 9, bp.cookie[2]) + '" fill="#ECFDF8" stroke="#0F766E" stroke-width="1.1" filter="' + U('tag') + '"/>'
         + cookie(ic, cy, 6.2)
         + '<text x="' + f1(ic + a * 10) + '" y="' + (cy + .6) + '" direction="' + dir + '" text-anchor="start" dominant-baseline="middle" font-family="' + fam + '" font-size="11.5" font-weight="800" fill="#0F766E">' + ct + '</text></g>';
     }
@@ -748,7 +748,7 @@ var SceneUI = (function () {
       var end = function (k, x) { return '<span class="addr' + ch(k) + '">' + esc(ep(x)) + '</span>' + (typeof x !== 'string' && x.spoof ? '<span class="spf">' + c.spoofed + '</span>' : ''); };
       var val = function (k, v) {
         if (v == null) return '<span class="nil">— ' + c.notset + '</span>';
-        if (k === 'seq' && g.cookie) return '<span class="ckv">' + CK + '<span class="addr' + ch(k) + '">' + esc(v) + '</span></span><span class="gl">' + c.cookie + '</span>';
+        if (k === 'seq' && g.cookie) return '<span class="ckv">' + CK + '<span class="addr' + ch(k) + '">' + esc(v) + '</span></span><span class="gl">' + esc(D.words ? t(D.words, 'cookie') : c.cookie) + '</span>';
         return '<span class="addr' + ch(k) + '">' + esc(v) + '</span>';
       };
       var sender = g.by || g.src, sh = typeof sender === 'string' ? host(sender) : host('V');
@@ -775,7 +775,7 @@ var SceneUI = (function () {
         return '<tr class="xr"><th>' + icon(r) + '</th><td><span class="addr">' + esc(r.ep) + '</span></td><td><span class="qs q-' + r.t + '">' + esc(iso(t(r, 's'))) + '</span></td></tr>';
       }).join('');
       var slots = ''; for (var i = 0; i < size; i++) slots += '<i class="' + (rows[i] ? (rows[i].who || 'M') : '') + '"></i>';
-      var card2 = '<div class="ac qc"><div class="ac-h"><i style="background:#B91C1C"></i>' + c.queue + ' <small>' + c.at + '</small></div><table><tbody>'
+      var card2 = '<div class="ac qc"><div class="ac-h"><i style="background:#B91C1C"></i>' + esc(D.words ? t(D.words, 'queue') : c.queue) + ' <small>' + c.at + '</small></div><table><tbody>'
         + body + extra + '</tbody></table>'
         + '<div class="blg"><span class="slots" aria-hidden="true">' + slots + '</span><span><b>' + c.of(rows.length, size) + '</b> · ' + esc(t(Q, 'note')) + '</span></div></div>';
       return card2;
