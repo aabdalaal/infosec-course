@@ -193,7 +193,7 @@ D['steps'] = [
          T('يطبّق مزوّد خدمة مالوري ترشيح الدخول: يُسقط كلّ حزمةٍ تأتي من شبكة عميله بعنوانٍ لا ينتمي إليها، فلا يخرج السؤال المزوّر أصلاً. ويغلق أصحاب الخوادم خدماتهم المكشوفة، فلا تجيب إلا من يحقّ له أن يسأل.',
            "Mallory's provider applies ingress filtering: it drops every packet that comes from a customer's network with an address that does not belong there, so the forged question never gets out. And the owners of the servers close their exposed services, so that they answer only those entitled to ask."),
          badges=['bcp'],
-         flows=[{'p': ['M', 'C'], 'c': 'red', 'label': 'query', 'd': 0.25, 'drop': 0.52, 'rm': False},
+         flows=[{'p': ['M', 'C'], 'c': 'red', 'label': 'query', 'd': 0.25, 'drop': 0.57, 'rm': False},
                 {'p': ['C', 'V'], 'c': 'blue', 'label': 'HTTPS', 'd': 1.8, 'lk': True, 'rm': 0.8}],
          gauge={'ev': [{'f': 1, 'op': '+', 'who': 'A'}]},
          state=[chip(T('السؤال المزوّر', 'The forged question'), T('لا يغادر شبكته', 'does not leave its network'), 'ok'),

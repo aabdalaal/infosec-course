@@ -44,6 +44,11 @@ PROBE = r"""
   // لافتةٌ أو شارة تتجاوز حدود الرسم فتُقصّ
   const box = R(svg);
   for (const l of labels) if (l.r.left < box.left - .5 || l.r.right > box.right + .5 || l.r.top < box.top - .5 || l.r.bottom > box.bottom + .5) out.push('لافتة مقصوصة عند حافة الرسم: ' + l.id);
+  // أسهم الاتّجاه: موجودةٌ حيث توجد حزم، ولا تقع تحت شارة أو لافتة أو علامة إسقاط
+  const dirs = [...svg.querySelectorAll('path.dir')].map(d => ({ id: 'سهم', r: R(d) }));
+  if (svg.querySelector('[id$="pk"]').children.length && !dirs.length) out.push('خطوةٌ فيها حزم بلا سهم اتّجاه');
+  const drops = [...svg.querySelectorAll('[id$="b-drop"] circle')].map(c => ({ id: 'علامة ✕', r: R(c) }));
+  for (const d of dirs) for (const o of labels.concat(drops)) if (hit(d.r, o.r, 3)) out.push('سهم اتّجاه تحت: ' + o.id);
   // اتّساع النصّ داخل إطاره
   for (const l of labels) for (const t of l.g.querySelectorAll('text')) {
     const tr = R(t), fr = l.r;

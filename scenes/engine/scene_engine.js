@@ -351,7 +351,7 @@ var SC = (function () {
         : '<path id="' + X + 'cb-' + k + '" d="' + d2 + '" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" fill="none"/>';
       s += '<path id="' + X + 'ch-' + k + '" class="ch" d="' + d2 + '" filter="' + U('glow') + '"/>';
     });
-    s += '<g id="' + X + 'pk"></g>';
+    s += '<g id="' + X + 'dir"></g><g id="' + X + 'pk"></g>';
     /* الأجسام من الخلف إلى الأمام، والطابور واحدٌ منها */
     var objs = Object.keys(P).map(function (k) { return [k, P[k]]; });
     if (D.queue) objs.push(['Q', D.queue.pos]);
@@ -465,6 +465,56 @@ var SC = (function () {
     el.appendChild(an);
   }
 
+  /* ---------- أسهم الاتّجاه: على كلّ وصلةٍ تعبرها حزمة سهمٌ بلونها، وسهمان متجاوران للذهاب والإياب ----------
+   * يبدأ السهم باهتاً، وحين تعبره حزمته يضيء ويندفع قليلاً ثمّ يستقرّ مضيئاً حتى نهاية الدورة، فيُعرف الاتّجاه والترتيب.
+   * وعند تفضيل الحركة المخفّفة تظهر الأسهم كلّها مضيئةً ثابتة. */
+  var DIM = .35, PUSH = .4;   /* شفافيّة السهم قبل حزمته، ومدّة اندفاعه بالثواني */
+  var REACH = { token: 25, server: 42, 'switch': 27, router: 27, cloud: 35, db: 28, phone: 9 };
+  function arrows(D, st, items, P) {
+    var seen = {}, list = [], out = '', red = reduced();
+    (st.flows || []).forEach(function (f, n) {
+      if (f.faint) return;
+      for (var i = 1; i < f.p.length; i++) {
+        var k = f.p[i - 1] + '>' + f.p[i], d = i === f.p.length - 1 && f.drop ? f.drop : 0;
+        /* d موضع الإسقاط إن وُجد، وthru: عبرت الوصلةَ حزمةٌ لم تُسقَط، فلها اللون */
+        if (seen[k]) { if (d) seen[k].d = d; else if (!seen[k].thru) { seen[k].thru = true; seen[k].c = fc(f.c); seen[k].by = []; } if (!d || !seen[k].thru) seen[k].by.push([n, i]); continue; }
+        list.push(seen[k] = { a: f.p[i - 1], b: f.p[i], c: fc(f.c), d: d, thru: !d, by: [[n, i]] });
+      }
+    });
+    list.forEach(function (o) {
+      var p = D.pos[o.a], q = D.pos[o.b], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L,
+          /* المبدّل مستطيل، فمداه أطول على محور طوله */
+          reach = function (k) { var kd = D.hosts[k].kind; return kd === 'switch' && dx * dy > 0 ? 36 : REACH[kd] || 26; },
+          ra = reach(o.a), rb = L - reach(o.b), m = (ra + rb) / 2, two = seen[o.b + '>' + o.a];
+      /* علامة ✕ على الوصلة: السهم قبلها، أو بعدها إن عبرت حزمةٌ أخرى وكان ما بعدها أوسع؛ فإن ضاق المكان كفت العلامة */
+      var xd = o.d ? L * o.d : two && two.d ? L - L * two.d : 0;
+      if (xd) {
+        var x0 = xd - 9, x1 = xd + 9;
+        if ((o.thru || !o.d) && rb - x1 > x0 - ra) { ra = x1; } else rb = x0;
+        if (rb - ra < 5) return;
+        m = (ra + rb) / 2;
+      }
+      /* كلّ اتّجاهٍ عن يمين مسيره، فلا يتراكب السهمان */
+      var off = two ? 6.5 : 0, k = two ? 1.1 : 1.3, x = p[0] + ux * m - uy * off, y = p[1] + uy * m + ux * off;
+      /* لحظات عبور حزم هذا السهم: ما قطعته الحزمة حتى موضعه، وبعده بقليلٍ لينكشف من تحت مكعّبها */
+      var ts = o.by.map(function (h) {
+        var it = items[h[0]];
+        return it.d + (plen(it.p.slice(0, h[1])) + m) / plen(it.p) * it.T + .13;
+      }).sort(function (a, b) { return a - b; }).filter(function (t, i, all) { return t + PUSH < P && (!i || t - all[i - 1] > PUSH + .1); });
+      var an = '', mv = '';
+      if (!red && ts.length) {
+        var kt = [0], vs = ['0 0'];
+        ts.forEach(function (t) { kt.push(t / P, (t + PUSH * .4) / P, (t + PUSH) / P); vs.push('0 0', '5 0', '0 0'); });
+        kt.push(1); vs.push('0 0');
+        an = '<animate attributeName="opacity" values="' + DIM + ';' + DIM + ';1;1" keyTimes="0;' + r4(ts[0] / P) + ';' + r4((ts[0] + .12) / P) + ';1" dur="' + P + 's" repeatCount="indefinite"/>';
+        mv = '<animateTransform attributeName="transform" type="translate" values="' + vs.join(';') + '" keyTimes="' + kt.map(r4).join(';') + '" dur="' + P + 's" repeatCount="indefinite"/>';
+      }
+      out += '<g transform="translate(' + f1(x) + ',' + f1(y) + ') rotate(' + f1(Math.atan2(dy, dx) * 180 / Math.PI) + ')"' + (an ? ' opacity="' + DIM + '"' : '') + '>' + an
+        + '<g>' + mv + '<path class="dir" d="M-4.6,-4.6 L5.4,0 L-4.6,4.6 L-2.4,0 Z" transform="scale(' + k + ')" fill="' + o.c + '" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/></g></g>';
+    });
+    return out;
+  }
+
   /* ---------- تطبيق الخطوة على المشهد ---------- */
   function apply(svg, D, st) {
     X = svg.__pre || X;
@@ -493,6 +543,7 @@ var SC = (function () {
       if (cab[k]) el.setAttribute('stroke', fc(cab[k]));
     });
     var pk = packets(D, st), P = pk.P, items = pk.items;
+    q('dir').innerHTML = arrows(D, st, items, P);
     q('pk').innerHTML = pk.low;
     q('pkl').innerHTML = pk.high;
     /* الطابور: لون كلّ موقعٍ بحسب شاغله عبر الدورة، وشارة الامتلاء */
