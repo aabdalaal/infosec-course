@@ -10,14 +10,15 @@ import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 # ملفّات بيانات المشاهد، نسبةً إلى مجلّد scenes/
-SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js', 'arp/scene_data_arp_ch6.js', 'tcp/scene_data_tcp_ch6.js', 'reflection/scene_data_reflect_ch6.js', 'sqli/scene_data_sqli_ch8.js', 'kerberos/scene_data_kerb_ch7.js', 'passkeys/scene_data_passkey_ch7.js', 'xss/scene_data_xss_ch8.js']
+SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js', 'arp/scene_data_arp_ch6.js', 'tcp/scene_data_tcp_ch6.js', 'reflection/scene_data_reflect_ch6.js', 'sqli/scene_data_sqli_ch8.js', 'kerberos/scene_data_kerb_ch7.js', 'passkeys/scene_data_passkey_ch7.js', 'xss/scene_data_xss_ch8.js', 'csrf/scene_data_csrf_ch8.js']
 # [موضع المخطّط في DIAGRAMS، معرّفه، المشهد]: إن وُجد مخطّطٌ بالمعرّف نفسه حلّ المشهد محلّه، وإلّا أُضيف
-SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5'], [2, 'arp_mitm', 'arp_ch6'], [1, 'tcp_handshake', 'tcp_ch6'], [2, 'dos_reflection', 'reflect_ch6'], [6, 'sqli_flow', 'sqli_ch8'], [9, 'kerberos_flow', 'kerb_ch7'], [9, 'passkey_phishing', 'passkey_ch7'], [6, 'xss_flow', 'xss_ch8']]
+SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5'], [2, 'arp_mitm', 'arp_ch6'], [1, 'tcp_handshake', 'tcp_ch6'], [2, 'dos_reflection', 'reflect_ch6'], [6, 'sqli_flow', 'sqli_ch8'], [9, 'kerberos_flow', 'kerb_ch7'], [9, 'passkey_phishing', 'passkey_ch7'], [6, 'xss_flow', 'xss_ch8'], [6, 'csrf_flow', 'csrf_ch8']]
 # المشاهد التي لا مخطّط قديماً لها: موضعها في DIAGRAM_MAP بعد ما يسبقها في الفصل
 MAP = [("[4, 'dh_exchange'], ", "[4, 'dh_exchange'], [4, 'dh_mitm'], "),
        ("[2, 'arp_mitm']]", "[2, 'arp_mitm'], [2, 'dos_reflection']]"),
        ("[[9, 'aaa_flow'], [9, 'kerberos_flow']]", "[[9, 'aaa_flow'], [9, 'passkey_phishing'], [9, 'kerberos_flow']]"),
-       ("[[6, 'sqli_flow'], ", "[[6, 'sqli_flow'], [6, 'xss_flow'], ")]
+       ("[[6, 'sqli_flow'], ", "[[6, 'sqli_flow'], [6, 'xss_flow'], "),
+       ("[6, 'xss_flow'], [5, ", "[6, 'xss_flow'], [6, 'csrf_flow'], [5, ")]
 
 
 def read(p): return open(p, encoding='utf-8').read()
