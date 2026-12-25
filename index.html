@@ -1767,7 +1767,7 @@ SCENES.csrf_ch8 = {"id":"csrf_ch8","type":"scene","hub":"C","tint":true,"pos":{"
 <script>
 /* ===== معلومات النسخة، build.py يحقن تاريخ البناء مكان 2026-11-01 ===== */
 /* لتغيير رقم النسخة: عدّل ver فقط. */
-var APP_VERSION = {"ver":"1.12.0","built":"2026-12-22","build":"eb906682b6","repo":"aabdalaal/infosec-course","branch":"main","site":"https://aabdalaal.github.io/infosec-course/"};
+var APP_VERSION = {"ver":"1.13.0","built":"2026-12-25","build":"2a1b7855bc","repo":"aabdalaal/infosec-course","branch":"main","site":"https://aabdalaal.github.io/infosec-course/"};
 
 /* ===== المحرّك (مُعاد حرفياً من النموذج المتحقَّق) ===== */
 /* ================= host stubs (what the real app provides) ================= */
@@ -2811,15 +2811,22 @@ var NARR = {
 
 };
 
-/* ===== محاضرات الفيديو لكلّ وحدة (يوتيوب)، تضمينٌ خفيفٌ يحفظ مبدأ «يعمل بلا إنترنت» =====
-   المفتاح = رقم الوحدة (0–10)؛ القيمة = مصفوفة محاضرات، كلٌّ: { url, title_ar, title_en }
-   url: رابط يوتيوب كامل أو معرّف الفيديو (11 محرفاً). تُملأ لاحقاً من روابط المستخدم.
-   مثال:
-     VIDEOS[1] = [{ url:"https://youtu.be/XXXXXXXXXXX", title_ar:"أساسيات الشبكات", title_en:"Networking Basics" }];
-*/
-/* محاضرات الفصول المرئية (اختيارية): المفتاح رقم الفصل ناقص واحد (0–10)، والقيمة مصفوفة { url, title_ar, title_en }.
-   مثال: VIDEOS[0] = [{ url:"https://youtu.be/XXXXXXXXXXX", title_ar:"الفصل الأول", title_en:"Chapter 1" }]; */
-var VIDEOS = {};
+/* ===== محاضرات الفصول المرئية (يوتيوب)، تضمينٌ خفيفٌ لا يُحمَّل مشغّله إلا عند النقر =====
+   المفتاح رقم الفصل ناقص واحد (0–10)، والقيمة مصفوفة { url, title_ar, title_en }: الرابط بأيّ صيغة أو معرّف الفيديو، والعنوان اختياري.
+   مصدر الروابط قائمة التشغيل: https://www.youtube.com/playlist?list=PLbDknfgdM0Js */
+var VIDEOS = {
+  /* الفصل 1 · أمن نظم المعلومات */                                    0: [{ url:"https://youtu.be/ff3XO-krA9w" }],
+  /* الفصل 2 · التقنيات الناشئة وتوسّع سطح الهجوم */                   1: [{ url:"https://youtu.be/-LixIUEXkko" }],
+  /* الفصل 3 · التهديدات والهجمات والبرمجيات الخبيثة */                2: [{ url:"https://youtu.be/cTy9kyEFhyk" }],
+  /* الفصل 4 · إدارة الأخطار والتخطيط لاستمرارية الأعمال */            3: [{ url:"https://youtu.be/p6TVGF_1KZc" }],
+  /* الفصل 5 · علم التشفير وتطبيقاته */                                4: [{ url:"https://youtu.be/_VO1edxe05s" }],
+  /* الفصل 6 · أمن الشبكات والاتصالات */                               5: [{ url:"https://youtu.be/Wyda0pbCOLo" }],
+  /* الفصل 7 · التحكّم بالوصول وإدارة الهوية */                        6: [{ url:"https://youtu.be/7yf3QAqAkg8" }],
+  /* الفصل 8 · أمن التطبيقات وتطوير البرمجيات الآمن */                 7: [{ url:"https://youtu.be/zoLbfruZ7mM" }],
+  /* الفصل 9 · عمليات الأمن */                                         8: [{ url:"https://youtu.be/wpew5eThNxU" }],
+  /* الفصل 10 · الاستجابة للحوادث والتعافي والتحليل الجنائي الرقمي */  9: [{ url:"https://youtu.be/34yoSDL_8po" }],
+  /* الفصل 11 · المعايير والقوانين والأخلاقيات المهنية */             10: [{ url:"https://youtu.be/YDXTif3-QmQ" }]
+};
 
 /* استخراج معرّف يوتيوب من رابطٍ بأيّ صيغة، أو إرجاعه كما هو إن كان معرّفاً */
 function _vidId(u){
@@ -2845,7 +2852,7 @@ function renderModuleVideos(moduleId){
     if(!id){ return; }
     html += '<div class="vid-card">'
       + (label ? ('<div class="vid-title" dir="auto">'+_escHtml(label)+'</div>') : '')
-      + '<div class="vid-frame" data-vid="'+id+'" onclick="_vidPlay(this)" role="button" tabindex="0" aria-label="'+(L?'تشغيل الفيديو':'Play video')+'">'
+      + '<div class="vid-frame" data-vid="'+id+'" onclick="_vidPlay(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();_vidPlay(this);}" role="button" tabindex="0" aria-label="'+(L?'تشغيل الفيديو':'Play video')+'">'
       +   '<img class="vid-thumb" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="_vidOffline(this)">'
       +   '<span class="vid-play">▶</span>'
       + '</div></div>';
@@ -2854,11 +2861,19 @@ function renderModuleVideos(moduleId){
   mount.innerHTML = html;
 }
 
+/* الإطار بعد التشغيل (أو بعد رسالة الانقطاع) لم يعد زراً، فلا يعيد مفتاحٌ تشغيله من أوّله */
+function _vidUnbutton(frame){
+  frame.onclick = frame.onkeydown = null;
+  ['role','tabindex','aria-label'].forEach(function(a){ frame.removeAttribute(a); });
+}
+
 /* النقر: استبدال الصورة المصغّرة بمشغّل يوتيوب (نطاق nocookie، لا يُحمَّل إلا الآن) */
 function _vidPlay(frame){
   var id = frame.getAttribute('data-vid'); if(!id) return;
-  frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" '
+  _vidUnbutton(frame);
+  frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" '
     + 'title="lecture" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  frame.firstChild.focus({preventScroll:true});
 }
 
 /* فشل تحميل الصورة المصغّرة (غالباً انقطاع الشبكة) → بديلٌ لطيفٌ برابطٍ مباشر */
@@ -2867,7 +2882,7 @@ function _vidOffline(img){
   var frame = img.parentNode; if(!frame) return;
   var id = frame.getAttribute('data-vid');
   frame.classList.add('vid-off');
-  frame.onclick = null; frame.removeAttribute('role'); frame.removeAttribute('tabindex');
+  _vidUnbutton(frame);
   frame.innerHTML = '<div class="vid-offline">'
     + (L?'المحاضرة تتطلّب اتصالاً بالإنترنت.':'This lecture needs an internet connection.')
     + '<br><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">'
@@ -2912,6 +2927,7 @@ function navigate(s){
   currentScreen=s;
   if(typeof stopExamTimer==='function') stopExamTimer();
   document.getElementById('view-module').classList.add('hidden');
+  document.getElementById('video-mount').innerHTML='';  /* يوقف المحاضرة عند مغادرة الفصل، ويعيد openModule رسمها */
   var va=document.getElementById('view-assess'); if(va) va.classList.add('hidden');
   var ve=document.getElementById('view-exam'); if(ve) ve.classList.add('hidden');
   document.getElementById('bottom-nav').style.display='flex';
