@@ -45,7 +45,7 @@ MODELS.keys = {
       if (v.res <= .02) S.tag('kB', { at: [-140 * a, -50, 0], cls: 'sm', ay: 0, html: M.X(T('بوب', 'Bob')) + key(K.k, 1) + key(K.b, 1) + key(K.b, 0) });
       if (v.res <= .02) S.tag('kE', { at: [-34 * a, 72, 78], ay: 1, cls: 'sm', html: M.X(T('إيف', 'Eve')) + key(K.al, 0) + key(K.b, 0) });
       if (v.res > .02) {
-        S.tag('rB', { at: [-140 * a, -50, 0], ay: 0, cls: (r[0] ? 'ok' : 'bad') + ' sm', a: v.res, html: M.X(T('بوب', 'Bob')) + ' <span>' + (r[0] ? '✓ ' : '✕ ') + M.X(r[1]) + '</span>' });
+        S.tag('rB', { at: [-140 * a, -50, 0], ay: 0, cls: (r[0] ? 'ok' : 'bad') + ' sm two', a: v.res, html: M.X(T('بوب', 'Bob')) + ' <span>' + (r[0] ? '✓ ' : '✕ ') + M.X(r[1]) + '</span>' });
         S.tag('rE', { at: [-34 * a, 72, 78], ay: 1, cls: (r[2] ? 'ok' : 'bad') + ' sm', a: v.res, html: M.X(T('إيف', 'Eve')) + ' <span>' + (r[2] ? '✓ ' : '✕ ') + M.X(r[3]) + '</span>' });
       }
     }
@@ -61,7 +61,7 @@ MODELS.keys = {
       var size = n < 14 ? 11 : n < 26 ? 7.5 : 5.4, L = pts.map(function (p, i) { return [p[0], p[1], function () { S.at(p[0], p[1], 0, function () { S.blob(0, 0, .3, size * 1.6, size * 1.4, .22); S.cyl(size, 0, size * .8, { c: '#274B7D' }); S.ball([0, 0, size * 1.75], size * .82, { c: '#4E7FC0' }); if (v.sym < .6 && n < 14) S.icon([size + 5, -6, 5], .62, glyph(K.b), 1 - v.sym); }); }]; });
       if (v.sym < .98) L.push([0, 0, function () { S.at(0, 0, 0, function () { S.blob(0, 0, .3, 40, 34, .24 * (1 - v.sym)); S.box(66, 20, 0, 40 * (1 - v.sym), { c: '#0F766E', r: 4, a: 1 - v.sym }); if (v.sym < .3) { S.front(T('المفاتيح العامة', 'Public keys'), 0, -10.4, 25, 10.4, { c: '#fff', fit: 58 }); S.front(T('منشورة', 'published'), 0, -10.4, 12, 8.4, { c: 'rgba(255,255,255,.82)', fit: 56 }); } }); }]);
       S.sorted(L);
-      S.tag('cnt', { at: [0, 0, 0], dx: 118 * a, dy: -146, cls: 'count', html: '<span>' + (m.mode === 'sym' ? H('مفاتيح سرّية مشتركة', 'shared secret keys') : H('أزواج مفاتيح', 'key pairs')) + '</span><bdi class="mdl-big" dir="ltr">' + M.num(count()) + '</bdi>' });
+      S.tag('cnt', { at: [0, 0, 0], dx: 118 * a, dy: -146, py: S.W < 400 && !M.ar ? 32 : 0, cls: 'count', html: '<span>' + (m.mode === 'sym' ? H('مفاتيح سرّية مشتركة', 'shared secret keys') : H('أزواج مفاتيح', 'key pairs')) + '</span><bdi class="mdl-big" dir="ltr">' + M.num(count()) + '</bdi>' });
     }
     function glyph(c) { return function (g) { g.strokeStyle = c; g.lineWidth = 2.8; g.beginPath(); g.arc(-5, 0, 4.4, 0, 7); g.moveTo(-.6, 0); g.lineTo(9, 0); g.moveTo(5.4, 0); g.lineTo(5.4, 4); g.stroke(); }; }
     function count() { return m.mode === 'sym' ? m.n * (m.n - 1) / 2 : m.n; }

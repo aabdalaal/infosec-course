@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = 'file://' + os.path.abspath(os.path.join(HERE, '..', 'index.html'))
-WIDTHS = [820, 390, 360]
+WIDTHS = [820, 390, 360, 328]  # 328 تعطي عرض المسرح نفسه داخل التطبيق على هاتفٍ عرضه 375
 
 HELP = r"""
 window.TXT = s => (s || '').replace(/[\u2066-\u2069\u2060]/g, '').replace(/\u00A0/g, ' ');
@@ -65,7 +65,7 @@ WALK = {
     'keys': [(f"B('{a}');B('أرسل الصندوق')", f'B("{e}");B("Send the box")', 2500) for a, e in (('المفتاح المشترك', 'The shared key'), ('مفتاح بوب العام', "Bob's public key"), ('مفتاح أليس الخاص', "Alice's private key"), ('مفتاح أليس العام', "Alice's public key"))]
             + [("B('كم مفتاحاً')", "B('How many keys')", 700), ("B('30,000')", "B('30,000')", 500), ("B('غير متناظر')", "B('Asymmetric')", 900)],
     'layers': [("B('الطبقة التالية')", "B('Next layer')", 700)] * 6 + [("for(let i=0;i<7;i++)B('الطبقة التالية')", "for(let i=0;i<7;i++)B('Next layer')", 800), ("B('TCP/IP: أربع')", "B('TCP/IP: four')", 900), ("for(let i=0;i<3;i++)B('الطبقة التالية')", "for(let i=0;i<3;i++)B('Next layer')", 700),
-               ("B('من يقرأ')", "B('Who reads')", 1300), ("B('الموجّه')", "B('Router')", 1300), ("B('جدار ترشيح الحزم')", "B('Packet-filtering')", 1300), ("B('الفحص العميق')", "B('Deep packet')", 1400)],
+               ("B('من يقرأ')", "B('Who reads')", 1300), ("B('الموجّه')", "B('Router')", 1300), ("B('جدار الحماية القائم على تصفية الحزم')", "B('Packet-filtering')", 1300), ("B('الفحص العميق')", "B('Deep packet')", 1400)],
     'access': [("PICK(0,'anon');B('أرسل الطلب')", "PICK(0,'anon');B('Send the request')", 1700), ("PICK(0,'reg');PICK(3,'no');B('أرسل الطلب')", "PICK(0,'reg');PICK(3,'no');B('Send the request')", 2800), ("PICK(3,'ok');PICK(0,'yousef');B('أرسل الطلب')", "PICK(3,'ok');PICK(0,'yousef');B('Send the request')", 4000), ("PICK(0,'bak');PICK(2,'s');B('أرسل الطلب')", "PICK(0,'bak');PICK(2,'s');B('Send the request')", 4600),
                ("B('تعريف السياسة')", "B('Defining the policy')", 700), ("B('عموداً عموداً')", "B('By column')", 900), ("B('صفّاً صفّاً')", "B('By row')", 900), ("B('كاملةً')", "B('Whole')", 900), ("B('الكتابة')", "B('Write')", 500)],
     'threatmap': [("B('التهديد التالي')", "B('Next threat')", 800), ("B('كلّ طلبٍ مشروع')", "B('Every request')", 300), ("B('لا أحد يسمع')", "B('Nobody hears')", 400), ("B('TLS وHTTPS')", "B('TLS and HTTPS')", 800), ("B('8. ')", "B('8. ')", 800), ("B('أظهر المصفوفة')", "B('Show the whole matrix')", 400)],

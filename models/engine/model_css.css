@@ -107,7 +107,7 @@
 .mdl .mdl-pdu .data{flex-grow:1.5}
 .mdl .mdl-pdu .data.on{background:#274B7D}.mdl .mdl-pdu .tcp.on{background:#0F7F7B}.mdl .mdl-pdu .ip.on{background:#9A5F00}.mdl .mdl-pdu .eth.on,.mdl .mdl-pdu .trl.on{background:#7A5B22}
 .mdl .mdl-pdu .off{background:repeating-linear-gradient(-45deg,#E9EEF5 0 6px,#F4F7FB 6px 12px);color:#8291A7}
-@media (max-width:480px){.mdl .mdl-pdu div{font-size:10.5px;padding:4px 1px}.mdl .mdl-pdu div small{font-size:10px}}
+@media (max-width:480px){.mdl .mdl-pdu div{font-size:10.5px;padding:4px 1px}.mdl .mdl-pdu div small{font-size:10px}.mdl .mdl-pdu{gap:2px}.mdl .mdl-pdu .data{flex-grow:1.1}.mdl .mdl-tag.two{flex-direction:column;gap:0;white-space:normal;max-width:136px;text-align:center;line-height:1.4}.mdl .mdl-tag.two.dev{max-width:124px;padding:3px 6px}}
 /* جملة الطلب: قوائم اختيارٍ بلغة الجهاز */
 .mdl .mdl-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mdl .mdl-pick{display:grid;gap:4px;font-size:13px;font-weight:800;color:#334155}

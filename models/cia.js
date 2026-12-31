@@ -81,7 +81,7 @@ MODELS.cia = {
       var ask = m.ph === 'ask';
       [['C', 0, 142, top('C') + 34, .5, 1], ['I', 108, -46, 40, 0, .5], ['A', -108, -46, 40, 1, .5]].forEach(function (g) {
         var k = g[0], dn = m.down === k;
-        S.tag(k, { at: [g[1], g[2], g[3]], ax: g[4], ay: g[5], px: k === 'C' && !M.ar && S.W < 400 ? -28 : 0, on: function () { guess(k); }, off: !ask,
+        S.tag(k, { at: [g[1], g[2], g[3]], ax: g[4], ay: g[5], px: k === 'C' && !M.ar && S.W < 400 ? -46 : 0, on: function () { guess(k); }, off: !ask,
           cls: dn ? 'bad' : v.ring === k && m.ph === 'done' ? 'ok' : ask ? 'ask' : '', html: '<i style="color:' + P[k].c + '"></i>' + M.X(P[k].n) });
       });
     }
