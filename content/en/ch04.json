@@ -84,13 +84,13 @@
     {"k": "T", "ar": "شراء وثيقة تأمين سيبراني تغطي تكاليف الاستجابة", "en": "Buying a cyber insurance policy covering response costs", "why_ar": "ينقل الأثر المالي لا الخطر نفسه.", "why_en": "It shifts the financial impact, not the risk itself."},
     {"k": "A", "ar": "يوقّع مالك الخطر على قبول خطر منخفض في نظام داخلي، مع موعد لمراجعته", "en": "The risk owner signs off a low risk on an internal system, with a review date", "why_ar": "قبول عن علم من صاحب الصلاحية، مكتوب ومؤقّت.", "why_en": "Informed, written and time-limited acceptance by the person with authority."},
     {"k": "V", "ar": "إلغاء خطة تخزين صور جوازات سفر الطلبة لأن الحاجة إليها ضعيفة", "en": "Cancelling a plan to store students' passport scans because the need is weak", "why_ar": "تُرك النشاط الذي يولّد الخطر.", "why_en": "The activity that creates the risk was abandoned."},
-    {"k": "M", "ar": "عزل نظام قديم في شبكة مستقلة إلى أن يُستبدل", "en": "Isolating a legacy system on a separate network until it is replaced", "why_ar": "تدبير تعويضي يخفّض الخطر حين يتعذّر الترقيع.", "why_en": "A compensating control that reduces the risk when patching is impossible."},
+    {"k": "M", "ar": "عزل نظام قديم في شبكة مستقلة إلى أن يُستبدل", "en": "Isolating a legacy system on a separate network until it is replaced", "why_ar": "تدبير بديل يخفّض الخطر حين يتعذّر الترقيع.", "why_en": "A compensating control that reduces the risk when patching is impossible."},
     {"k": "T", "ar": "إسناد معالجة المدفوعات إلى مزوّد معتمد وفق PCI DSS بعقد يحدّد المسؤولية", "en": "Outsourcing payment processing to a PCI DSS-certified provider under a contract that sets liability", "why_ar": "نقل بعقد، مع بقاء المساءلة على المؤسسة.", "why_en": "A contractual transfer, while accountability stays with the organisation."}
    ]},
   {"type": "sort", "id": "controlfn",
    "title_ar": "ما وظيفة التدبير؟", "title_en": "What is the control's function?",
    "intro_ar": "صنّف كل تدبير بحسب وظيفته.", "intro_en": "Classify each control by its function.",
-   "cats": [{"k": "P", "ar": "وقائي", "en": "Preventive"}, {"k": "D", "ar": "رادع", "en": "Deterrent"}, {"k": "E", "ar": "كشفي", "en": "Detective"}, {"k": "C", "ar": "تصحيحي", "en": "Corrective"}, {"k": "M", "ar": "تعويضي", "en": "Compensating"}],
+   "cats": [{"k": "P", "ar": "وقائي", "en": "Preventive"}, {"k": "D", "ar": "رادع", "en": "Deterrent"}, {"k": "E", "ar": "كشفي", "en": "Detective"}, {"k": "C", "ar": "تصحيحي", "en": "Corrective"}, {"k": "M", "ar": "بديل", "en": "Compensating"}],
    "items": [
     {"k": "P", "ar": "جدار حماية يمنع الاتصالات غير المسموح بها", "en": "A firewall that blocks unauthorised connections", "why_ar": "يمنع الحادثة قبل وقوعها.", "why_en": "It stops the incident before it happens."},
     {"k": "D", "ar": "لافتة تنبّه إلى أن الدخول مراقب وأن المخالفة يُعاقب عليها", "en": "A banner warning that access is monitored and violations are punished", "why_ar": "يثني المعتدي عن المحاولة ولا يمنعه.", "why_en": "It discourages the attempt without preventing it."},
