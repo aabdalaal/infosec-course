@@ -750,7 +750,14 @@ var SC = (function () {
     return { P: P };
   }
 
-  return { build: build, apply: apply, esc: esc };
+  /* صورةٌ مستقلّة لشخصيةٍ على قرصها؛ يرسمها محرّك النماذج (models/) فتبقى الشخصيات واحدةً في التطبيق */
+  function charSVG(k) {
+    var px = X, pt = TINT, s; X = 'c-'; TINT = {};
+    s = '<svg xmlns="' + NS + '" width="256" height="352" viewBox="-32 -72 64 88">' + defs([k]) + token(k, 0, 0) + '</svg>';
+    X = px; TINT = pt; return s;
+  }
+
+  return { build: build, apply: apply, esc: esc, charSVG: charSVG };
 })();
 
 /* ============================================================================
