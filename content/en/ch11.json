@@ -75,17 +75,17 @@
  "labs": [
   {"type": "sort", "id": "iso27002",
    "title_ar": "في أيّ محور من ISO/IEC 27002:2022؟", "title_en": "Which ISO/IEC 27002:2022 theme?",
-   "intro_ar": "ضع كل ضابط في محوره من المحاور الأربعة.", "intro_en": "Place each control in one of the four themes.",
+   "intro_ar": "ضع كل تدبير مضاد في محوره من المحاور الأربعة.", "intro_en": "Place each control in one of the four themes.",
    "cats": [{"k": "O", "ar": "تنظيمية (5)", "en": "Organisational (5)"}, {"k": "P", "ar": "الأشخاص (6)", "en": "People (6)"}, {"k": "Y", "ar": "مادية (7)", "en": "Physical (7)"}, {"k": "T", "ar": "تقنية (8)", "en": "Technological (8)"}],
    "items": [
-    {"k": "O", "ar": "سياسات أمن المعلومات", "en": "Policies for information security", "why_ar": "الضابط 5.1.", "why_en": "Control 5.1."},
-    {"k": "O", "ar": "معلومات التهديدات", "en": "Threat intelligence", "why_ar": "الضابط 5.7، من الضوابط الجديدة في إصدار 2022.", "why_en": "Control 5.7, one of the new controls in the 2022 edition."},
-    {"k": "P", "ar": "التحرّي عن الخلفيات قبل التوظيف", "en": "Screening before employment", "why_ar": "الضابط 6.1.", "why_en": "Control 6.1."},
-    {"k": "P", "ar": "التوعية والتعليم والتدريب في أمن المعلومات", "en": "Information security awareness, education and training", "why_ar": "الضابط 6.3.", "why_en": "Control 6.3."},
-    {"k": "Y", "ar": "ضبط الدخول المادي إلى المباني", "en": "Physical entry controls", "why_ar": "الضابط 7.2.", "why_en": "Control 7.2."},
-    {"k": "Y", "ar": "المكتب النظيف والشاشة النظيفة", "en": "Clear desk and clear screen", "why_ar": "الضابط 7.7.", "why_en": "Control 7.7."},
-    {"k": "T", "ar": "المصادقة الآمنة", "en": "Secure authentication", "why_ar": "الضابط 8.5.", "why_en": "Control 8.5."},
-    {"k": "T", "ar": "مزامنة الساعات", "en": "Clock synchronisation", "why_ar": "الضابط 8.17 (القسم 9.4).", "why_en": "Control 8.17 (Section 9.4)."}
+    {"k": "O", "ar": "سياسات أمن المعلومات", "en": "Policies for information security", "why_ar": "التدبير المضاد 5.1.", "why_en": "Control 5.1."},
+    {"k": "O", "ar": "معلومات التهديدات", "en": "Threat intelligence", "why_ar": "التدبير المضاد 5.7، من التدابير المضادة الجديدة في إصدار 2022.", "why_en": "Control 5.7, one of the new controls in the 2022 edition."},
+    {"k": "P", "ar": "التحرّي عن الخلفيات قبل التوظيف", "en": "Screening before employment", "why_ar": "التدبير المضاد 6.1.", "why_en": "Control 6.1."},
+    {"k": "P", "ar": "التوعية والتعليم والتدريب في أمن المعلومات", "en": "Information security awareness, education and training", "why_ar": "التدبير المضاد 6.3.", "why_en": "Control 6.3."},
+    {"k": "Y", "ar": "ضبط الدخول المادي إلى المباني", "en": "Physical entry controls", "why_ar": "التدبير المضاد 7.2.", "why_en": "Control 7.2."},
+    {"k": "Y", "ar": "المكتب النظيف والشاشة النظيفة", "en": "Clear desk and clear screen", "why_ar": "التدبير المضاد 7.7.", "why_en": "Control 7.7."},
+    {"k": "T", "ar": "المصادقة الآمنة", "en": "Secure authentication", "why_ar": "التدبير المضاد 8.5.", "why_en": "Control 8.5."},
+    {"k": "T", "ar": "مزامنة الساعات", "en": "Clock synchronisation", "why_ar": "التدبير المضاد 8.17 (القسم 9.4).", "why_en": "Control 8.17 (Section 9.4)."}
    ]},
   {"type": "sort", "id": "law",
    "title_ar": "أيّ قانون يحكم الحالة؟", "title_en": "Which law governs the case?",
