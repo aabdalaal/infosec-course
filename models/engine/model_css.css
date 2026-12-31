@@ -1,0 +1,136 @@
+/* ── النماذج التفاعلية (Models): كلّ القواعد محصورةٌ في .mdl ── */
+.mdl{display:block;background:#fff;color:#0F172A;border:1px solid var(--border,#E2E8F0);border-radius:var(--radius-sm,12px);padding:16px;margin:0 0 12px;font-family:Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;line-height:1.7;text-align:start}
+.mdl[lang=en]{font-family:Outfit,'Segoe UI',Tahoma,sans-serif;line-height:1.6}
+.mdl *{box-sizing:border-box;min-width:0}
+.mdl [hidden]{display:none!important}
+.mdl button,.mdl select,.mdl input{font:inherit;color:inherit}
+.mdl .mdl-name{margin-bottom:2px;font-size:16px}
+.mdl .mdl-lead{margin:0 0 10px;font-size:14px;color:#475569;line-height:1.75}
+.mdl .mth{font-family:Outfit,'Segoe UI',Tahoma,sans-serif;font-weight:700;white-space:nowrap}
+/* المسرح */
+.mdl .mdl-stage{position:relative;direction:ltr;overflow:hidden;border-radius:16px;background:radial-gradient(120% 90% at 30% 0%,#FFFFFF 0%,#F1F6FC 46%,#E2EAF5 100%);box-shadow:inset 0 0 0 1px #DAE4F0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mdl .mdl-stage canvas{display:block;margin:0 auto;cursor:grab}
+.mdl .mdl-stage.turning,.mdl .mdl-stage.turning *{cursor:grabbing!important}
+.mdl .mdl-ov{position:absolute;inset:0 0 auto 0;pointer-events:none}
+.mdl .mdl-tag{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;max-width:210px;padding:4px 10px;border:0;border-radius:9px;background:#fff;color:#1B365D;font-size:12.5px;font-weight:800;line-height:1.45;white-space:nowrap;box-shadow:0 1px 2px rgba(15,34,68,.12),0 4px 12px rgba(15,34,68,.1);will-change:transform}
+.mdl[lang=ar] .mdl-tag{direction:rtl}
+.mdl .mdl-tag i{width:9px;height:9px;border-radius:3px;background:currentColor;flex:none}
+.mdl button.mdl-tag{pointer-events:auto;cursor:pointer;min-height:34px;padding:5px 12px}
+.mdl button.mdl-tag:disabled{cursor:default;opacity:1}
+.mdl .mdl-tag.sm{font-size:11.5px;padding:3px 8px;border-radius:8px}
+.mdl .mdl-tag.mdl-w{white-space:normal;text-align:center}
+.mdl .mdl-tag.ghost{background:rgba(255,255,255,.72);box-shadow:none;color:#475569}
+.mdl .mdl-tag.ask{box-shadow:0 0 0 2px #1B365D,0 6px 16px rgba(15,34,68,.18)}
+.mdl .mdl-tag.ok{background:#E3F5F1;color:#0B5A53;box-shadow:0 0 0 1.5px #16938F}
+.mdl .mdl-tag.bad{background:#FBE9EA;color:#8E1A21;box-shadow:0 0 0 1.5px #B3232B}
+.mdl .mdl-tag.navy{background:#1B365D;color:#fff}
+.mdl .mdl-zone{position:absolute;left:0;top:0;padding:0;border:0;background:none;border-radius:8px;pointer-events:none}
+.mdl .mdl-zone:focus-visible,.mdl button:focus-visible,.mdl select:focus-visible,.mdl input:focus-visible,.mdl summary:focus-visible{outline:3px solid #7FB0EE;outline-offset:2px}
+.mdl .mdl-hint{position:absolute;top:8px;right:11px;display:flex;align-items:center;gap:6px;direction:ltr;font-size:11.5px;font-weight:700;color:#64748B;pointer-events:none;transition:opacity .4s}
+.mdl[lang=ar] .mdl-hint{direction:rtl;left:11px;right:auto}
+.mdl .mdl-hint.off{opacity:0}
+/* أدوات التحكّم */
+.mdl .mdl-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px}
+.mdl .mdl-top:empty{display:none}
+.mdl .mdl-body{display:grid;gap:10px;margin-top:12px}
+.mdl .mdl-row{display:grid;gap:5px}
+.mdl .mdl-lab{font-size:13px;font-weight:800;color:#334155;line-height:1.5}
+.mdl .mdl-seg{display:flex;flex-wrap:wrap;gap:6px}
+.mdl .mdl-seg button,.mdl .mdl-btn{min-height:42px;padding:8px 14px;border-radius:11px;border:1.5px solid #D5DFEB;background:#fff;color:#1E293B;font-size:14px;font-weight:700;line-height:1.4;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.mdl .mdl-seg button:hover:not(:disabled),.mdl .mdl-btn:hover:not(:disabled){border-color:#1B365D}
+.mdl .mdl-seg button[aria-checked=true],.mdl .mdl-seg button[aria-pressed=true]{background:#1B365D;border-color:#1B365D;color:#fff}
+.mdl .mdl-seg.def button[aria-pressed=true]{background:#0F766E;border-color:#0F766E}
+.mdl .mdl-seg button:disabled,.mdl .mdl-btn:disabled{opacity:.45;cursor:default}
+.mdl .mdl-seg.mdl-tabs{flex-wrap:nowrap;gap:0;padding:4px;border-radius:13px;background:#E9EFF7;width:100%}
+.mdl .mdl-seg.mdl-tabs button{flex:1;border:0;background:none;border-radius:10px;min-height:38px;padding:6px 8px;color:#475569}
+.mdl .mdl-seg.mdl-tabs button[aria-checked=true]{background:#fff;color:#1B365D;box-shadow:0 1px 4px rgba(15,34,68,.16)}
+.mdl .mdl-top .mdl-row{flex:1 1 100%}
+.mdl .mdl-btns{display:flex;flex-wrap:wrap;gap:8px}
+.mdl .mdl-btn.go{background:#1B365D;border-color:#1B365D;color:#fff;flex:1 1 150px}
+.mdl .mdl-btn.go:hover:not(:disabled){background:#12263F}
+.mdl .mdl-btn.hit{background:#B3232B;border-color:#B3232B;color:#fff;flex:1 1 150px}
+.mdl .mdl-btn.hit:hover:not(:disabled){background:#8E1A21;border-color:#8E1A21}
+.mdl .mdl-opts{display:grid;gap:7px}
+.mdl .mdl-opts button{width:100%;text-align:start}
+.mdl .mdl-opts button.right{border-color:#16938F;background:#E3F5F1;color:#0B5A53;opacity:1}
+.mdl .mdl-opts button.wrong{border-color:#B3232B;background:#FBE9EA;color:#8E1A21;opacity:1}
+/* سطر النتيجة */
+.mdl .mdl-say{padding:11px 14px;border-radius:12px;font-size:14.5px;line-height:1.8;background:#F2F6FB;color:#334155;border-inline-start:4px solid #1B365D}
+.mdl .mdl-say.ok{background:#E9F7F4;border-color:#16938F;color:#134E48}
+.mdl .mdl-say.bad{background:#FCEFEF;border-color:#B3232B;color:#6E1B20}
+.mdl .mdl-say.ask{background:#FFF8E6;border-color:#F2A900;color:#5B4300}
+.mdl .mdl-say b{font-weight:800}
+.mdl .mdl-say p{margin:0}.mdl .mdl-say p+p{margin-top:5px}
+/* التقدّم */
+.mdl .mdl-dots{display:flex;align-items:center;gap:9px;font-size:13px;color:#475569}
+.mdl .mdl-dots span{display:inline-flex;gap:5px}
+.mdl .mdl-dots b{font-weight:700}
+.mdl .mdl-dots i{width:18px;height:6px;border-radius:6px;background:#D8E1EC;transition:background .25s}
+.mdl .mdl-dots.many span{gap:3px}.mdl .mdl-dots.many i{width:11px}
+.mdl .mdl-dots i.cur{background:#7FA3D1}
+.mdl .mdl-dots i.on{background:#16938F}
+.mdl .mdl-event{margin:0;font-size:16px;font-weight:800;line-height:1.6;color:#12263F}
+/* جدولٌ صغير داخل النموذج */
+.mdl .mdl-tab{width:100%;border-collapse:collapse;font-size:13.5px}
+.mdl .mdl-tab th,.mdl .mdl-tab td{padding:7px 9px;text-align:start;vertical-align:top;border:0;border-top:1px solid #E7EDF5;background:none;line-height:1.6}
+.mdl .mdl-tab th{width:1%;white-space:nowrap;font-weight:800;color:#475569}
+.mdl .mdl-tab tr:first-child th,.mdl .mdl-tab tr:first-child td{border-top:0}
+.mdl .mdl-card{border:1px solid #DFE7F1;border-radius:12px;overflow:hidden}
+.mdl .mdl-card h5{margin:0;padding:8px 12px;font-size:14px;font-weight:800;color:#1B365D;background:#F4F7FB;border-bottom:1px solid #E3EAF3}
+/* عن هذا النموذج */
+.mdl .mdl-notes{margin-top:12px;border:1px solid #E2E8F0;border-radius:12px;background:#FBFCFE}
+.mdl .mdl-notes summary{cursor:pointer;padding:10px 14px;font-weight:800;font-size:14px;color:#1B365D;min-height:44px;display:flex;align-items:center}
+.mdl .mdl-notes-b{padding:0 14px 12px}
+.mdl .mdl-notes h5{margin:10px 0 4px;font-size:13.5px;font-weight:800;color:#0F172A}
+.mdl .mdl-notes ul{margin:0;padding-inline-start:18px}
+.mdl .mdl-notes li{margin:5px 0;font-size:13px;color:#475569;line-height:1.7}
+@media (max-width:480px){.mdl{padding:12px}.mdl .mdl-stage{margin-inline:-4px}.mdl .mdl-seg button,.mdl .mdl-btn{font-size:13.5px;padding:7px 11px}.mdl .mdl-tag{font-size:12px;padding:3px 9px}.mdl button.mdl-tag{padding:4px 10px}.mdl .mdl-event{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.mdl *{transition:none!important;animation:none!important}}
+/* المفاتيح والعدّاد */
+.mdl .mdl-key{width:19px;height:19px;flex:none;vertical-align:-4px;margin-inline-end:6px}
+.mdl .mdl-tag .mdl-key{margin:0;width:17px;height:17px}
+.mdl .mdl-big{font:800 22px/1.25 Outfit,'Segoe UI',Tahoma,sans-serif;letter-spacing:0}
+.mdl .mdl-tag.count{flex-direction:column;gap:0;padding:7px 16px;font-size:12px;color:#475569}
+.mdl .mdl-tag.count .mdl-big{color:#1B365D}
+.mdl .mdl-range{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.mdl .mdl-range input{flex:1 1 180px;height:36px;margin:0;accent-color:#1B365D;cursor:pointer}
+.mdl .mdl-range output{min-width:34px;font:800 17px Outfit,'Segoe UI',Tahoma,sans-serif;color:#1B365D;text-align:center}
+.mdl .mdl-pre{display:flex;gap:8px}
+.mdl .mdl-range .mdl-btn{min-height:38px;padding:5px 13px}
+.mdl .mdl-seg button[aria-checked=true] .mdl-key{filter:brightness(0) invert(1)}
+/* وحدة البيانات: ترويساتٌ تُضاف وتُنزع، بترتيبها على السلك من اليسار */
+.mdl .mdl-pdu{display:flex;gap:3px;direction:ltr;min-height:52px;align-items:stretch}
+.mdl .mdl-pdu div{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:5px 3px;border-radius:8px;background:#EDF2F8;color:#94A3B8;font-size:12px;font-weight:800;line-height:1.35;text-align:center;overflow:hidden;transition:flex-grow .35s,opacity .3s,background .25s,color .25s,padding .35s}
+.mdl .mdl-pdu div small{font-size:11px;font-weight:600;opacity:.85}
+.mdl .mdl-pdu div.no{flex-grow:.0001;padding-inline:0;opacity:0}
+.mdl .mdl-pdu div.on{color:#fff}
+.mdl .mdl-pdu .data{flex-grow:1.5}
+.mdl .mdl-pdu .data.on{background:#274B7D}.mdl .mdl-pdu .tcp.on{background:#0F7F7B}.mdl .mdl-pdu .ip.on{background:#9A5F00}.mdl .mdl-pdu .eth.on,.mdl .mdl-pdu .trl.on{background:#7A5B22}
+.mdl .mdl-pdu .off{background:repeating-linear-gradient(-45deg,#E9EEF5 0 6px,#F4F7FB 6px 12px);color:#8291A7}
+@media (max-width:480px){.mdl .mdl-pdu div{font-size:10.5px;padding:4px 1px}.mdl .mdl-pdu div small{font-size:10px}}
+/* جملة الطلب: قوائم اختيارٍ بلغة الجهاز */
+.mdl .mdl-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mdl .mdl-pick{display:grid;gap:4px;font-size:13px;font-weight:800;color:#334155}
+.mdl .mdl-pick select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding-block:6px;padding-inline:11px 28px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231B365D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:12px 8px!important;background-position:right 11px center!important;border:1.5px solid #D5DFEB;border-radius:11px;background-color:#fff;color:#1E293B;font-size:14px;font-weight:700;cursor:pointer}
+.mdl[lang=ar] .mdl-pick select{background-position:left 11px center!important}
+.mdl .mdl-pick select:hover{border-color:#1B365D}
+.mdl .mdl-act{width:19px;height:19px;flex:none;vertical-align:-4px;margin-inline-end:6px}
+.mdl .mdl-seg button[aria-pressed=true] .mdl-act{filter:brightness(0) invert(1)}
+.mdl .mdl-rights{padding:10px 12px}
+.mdl .mdl-rights .mdl-undo{margin-inline-start:auto;border-style:dashed;color:#475569}
+.mdl .mdl-x{color:#94A3B8;margin:0 3px}
+.mdl .mdl-tab tr.no td b{color:#A11F27}
+.mdl .mdl-tab td b{color:#0B5A53}
+@media (max-width:560px){.mdl .mdl-picks{grid-template-columns:1fr 1fr}.mdl .mdl-pick select{font-size:13px;padding-inline:9px 23px}}
+@media (max-width:480px){.mdl .mdl-tab{font-size:12.5px}.mdl .mdl-tab th,.mdl .mdl-tab td{padding:6px 7px}}
+/* المصفوفة التكاملية */
+.mdl .mdl-q{display:grid;gap:8px;padding:12px}
+.mdl .mdl-q p{margin:0;font-size:14.5px;font-weight:800;color:#12263F}
+.mdl .mdl-mx{margin:0;padding:4px 12px 10px;font-size:13.5px;line-height:1.75}
+.mdl .mdl-mx h6{margin:10px 0 2px;font-size:13px;font-weight:800;color:#64748B;display:flex;align-items:center;gap:7px}
+.mdl .mdl-mx h6 i{width:10px;height:10px;border-radius:3px;flex:none}
+.mdl .mdl-mx div{padding:6px 0;border-top:1px solid #EEF2F7}
+.mdl .mdl-mx h6+div{border-top:0}
+.mdl .mdl-mx small{display:block;font-size:13px;color:#475569}
+.mdl .mdl-mx em{font-style:normal;font-weight:700;color:#94A3B8}
+.mdl .mdl-pill{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:20px;background:#E8EFF8;color:#1B365D;font-size:12px;font-weight:700;line-height:1.7}

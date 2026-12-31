@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>النماذج التفاعلية: صفحة المراجعة</title>
+<style>
+:root{color-scheme:light;--border:#E4DECE;--radius-sm:12px}
+html,body{margin:0;background:#F7F1E3}
+body{font-family:Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;color:#0F172A}
+.wrap{max-width:788px;margin:0 auto;padding:12px 16px 40px;background:#fff;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.top b{font-size:16px;color:#1B365D}
+.top button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;color:#1B365D;font:700 14px Tajawal,Cairo,'Segoe UI',Tahoma,sans-serif;cursor:pointer}
+.ch{margin:22px 0 8px;font-size:15px;font-weight:800;color:#475569}
+.diagram-title{font-weight:800;font-size:17px;color:#1B365D}
+/*CSS*/
+</style></head>
+<body><div class="wrap"><div class="top"><b id="ttl"></b><button type="button" id="lang"></button></div><div id="list"></div></div>
+<script>window.state = { language: 'ar' };
+try { var _l = localStorage.getItem('mdl:lang'); if (_l === 'en' || _l === 'ar') state.language = _l; } catch (e) {}
+if (location.hash.indexOf('en') > 0) state.language = 'en';</script>
+<script>
+/*SCENE*/
+</script>
+<script>
+/*MODELS*/
+</script>
+<script>
+(function () {
+  var LIST = /*LIST*/, only = (location.hash.match(/m=(\w+)/) || [])[1];
+  function render() {
+    var L = state.language, h = document.documentElement, html = '', ch = 0; h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('ttl').textContent = L === 'ar' ? 'النماذج التفاعلية' : 'Interactive models';
+    document.getElementById('lang').textContent = L === 'ar' ? 'English' : 'العربية';
+    LIST.forEach(function (m) {
+      if (only && m[0] !== only) return;
+      if (m[1] !== ch) { ch = m[1]; html += '<h2 class="ch">' + (L === 'ar' ? 'الفصل ' : 'Chapter ') + ch + '</h2>'; }
+      html += ModelUI.placeholder(m[0], { model: m[0] });
+    });
+    document.getElementById('list').innerHTML = html; ModelUI.mountAll(document.getElementById('list'));
+  }
+  document.getElementById('lang').addEventListener('click', function () { state.language = state.language === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('mdl:lang', state.language); } catch (e) {} render(); });
+  render();
+})();
+</script>
+</body></html>

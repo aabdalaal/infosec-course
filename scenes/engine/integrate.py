@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 # ملفّات بيانات المشاهد، نسبةً إلى مجلّد scenes/
 SCENE_FILES = ['diffie-hellman/scene_data_dh_ch5.js', 'diffie-hellman/scene_data_mitm_ch5.js', 'tls13/scene_data_tls13_ch5.js', 'arp/scene_data_arp_ch6.js', 'tcp/scene_data_tcp_ch6.js', 'reflection/scene_data_reflect_ch6.js', 'sqli/scene_data_sqli_ch8.js', 'kerberos/scene_data_kerb_ch7.js', 'passkeys/scene_data_passkey_ch7.js', 'xss/scene_data_xss_ch8.js', 'csrf/scene_data_csrf_ch8.js']
-# [موضع المخطّط في DIAGRAMS، معرّفه، المشهد]: إن وُجد مخطّطٌ بالمعرّف نفسه حلّ المشهد محلّه، وإلّا أُضيف
+# [الفهرس الداخليّ في DIAGRAMS، معرّف المخطّط في DIAGRAM_MAP، المشهد]
 SLOTS = [[4, 'dh_exchange', 'dh_ch5'], [4, 'dh_mitm', 'mitm_ch5'], [8, 'tls_handshake', 'tls13_ch5'], [2, 'arp_mitm', 'arp_ch6'], [1, 'tcp_handshake', 'tcp_ch6'], [2, 'dos_reflection', 'reflect_ch6'], [6, 'sqli_flow', 'sqli_ch8'], [9, 'kerberos_flow', 'kerb_ch7'], [9, 'passkey_phishing', 'passkey_ch7'], [6, 'xss_flow', 'xss_ch8'], [6, 'csrf_flow', 'csrf_ch8']]
 # المشاهد التي لا مخطّط قديماً لها: موضعها في DIAGRAM_MAP بعد ما يسبقها في الفصل
 MAP = [("[4, 'dh_exchange'], ", "[4, 'dh_exchange'], [4, 'dh_mitm'], "),
@@ -48,30 +48,18 @@ def patch_template(t):
     # 1) التنسيق والمحرّك والبيانات: كتلتان معرَّفتان قبل شيفرة التطبيق
     t = block(t, '<style id="scene-css">\n', '</style><!-- /scene-css -->\n', css, '</head>')
     t = block(t, '<script id="scene-engine">\n', '</script><!-- /scene-engine -->\n', js, '<script>\n/* ===== معلومات النسخة')
-    # 2) تسجيل المشاهد في DIAGRAMS قبل إعادة توزيع المخطّطات على الفصول؛ يبقى المخطّط القديم إن تعذّر تحميل المحرّك
+    # 2) تسجيل المشاهد في DIAGRAMS قبل إعادة توزيع المخطّطات على الفصول
     reg = ('(function(){\n'
-           '  if (typeof SCENES === \'undefined\' || typeof SceneUI === \'undefined\') return;\n'
            '  ' + json.dumps(SLOTS) + '.forEach(function(s){\n'
-           '    var D = SCENES[s[2]]; if (!D) return;\n'
-           '    var list = DIAGRAMS[s[0]] || (DIAGRAMS[s[0]] = []);\n'
-           '    var def = { id: s[1], type: \'scene\', scene: s[2], title_ar: D.title, title_en: D.title_en || D.title };\n'
-           '    var i = -1; list.forEach(function(d, k){ if (d.id === s[1]) i = k; });\n'
-           '    if (i >= 0) list[i] = def; else list.push(def);\n'
+           '    var D = SCENES[s[2]];\n'
+           '    (DIAGRAMS[s[0]] || (DIAGRAMS[s[0]] = [])).push({ id: s[1], type: \'scene\', scene: s[2], title_ar: D.title, title_en: D.title_en || D.title });\n'
            '  });\n'
            '})();\n')
-    t = block(t, '/* ===== مشاهد متدرّجة (scenes/): تحلّ محلّ المخطّط المقابل إن حُمّل المحرّك ===== */\n',
+    t = block(t, '/* ===== مشاهد متدرّجة (scenes/) ===== */\n',
               '/* ===== /مشاهد متدرّجة ===== */\n', reg, '/* ===== إعادة توزيع المخطّطات التفاعلية')
-    # 3) النوع scene يمرّ في دالّة التحميل
-    t = once(t, "return { id:d.id, title:(L?d.title_ar:d.title_en), type:'interactive', steps:d.steps,",
-                "return { id:d.id, title:(L?d.title_ar:d.title_en), type:(d.type==='scene'?'scene':'interactive'), scene:d.scene, steps:d.steps,")
-    # 4) فرعٌ في دالّة العرض يضع العنصر النائب
-    t = once(t, "    } else if (d.type === 'steps' || d.type === 'legacy' || !d.type) {",
-                "    } else if (d.type === 'scene' && typeof SceneUI !== 'undefined') {\n      html += SceneUI.placeholder(key, d);\n\n"
-                "    } else if (d.type === 'steps' || d.type === 'legacy' || !d.type) {")
-    # 5) تركيب المشاهد بعد إدراج الدرس (ويُعاد عند تبديل اللغة، لأنّ toggleLang يستدعي openModule)
-    t = once(t, "document.getElementById('diagram-mount').innerHTML=renderDiagramsInLesson(id);",
-                "document.getElementById('diagram-mount').innerHTML=renderDiagramsInLesson(id);\n"
-                "  if(typeof SceneUI!=='undefined') SceneUI.mountAll(document.getElementById('diagram-mount'));")
+    # 3) العرض والتركيب في القالب نفسه (وتُستدعى mountAll ثانيةً عند تبديل اللغة، لأنّ toggleLang يستدعي openModule)
+    for need in ("if (d.type === 'scene') html += SceneUI.placeholder(key, d);", "SceneUI.mountAll(document.getElementById('diagram-mount'));"):
+        assert need in t, 'ينقص القالب: %s' % need
     return t
 
 
