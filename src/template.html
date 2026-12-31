@@ -785,7 +785,7 @@ details.lab-acc.done>summary .ln{background:var(--secondary);color:#fff}
 .mdl .mdl-pdu .data{flex-grow:1.5}
 .mdl .mdl-pdu .data.on{background:#274B7D}.mdl .mdl-pdu .tcp.on{background:#0F7F7B}.mdl .mdl-pdu .ip.on{background:#9A5F00}.mdl .mdl-pdu .eth.on,.mdl .mdl-pdu .trl.on{background:#7A5B22}
 .mdl .mdl-pdu .off{background:repeating-linear-gradient(-45deg,#E9EEF5 0 6px,#F4F7FB 6px 12px);color:#8291A7}
-@media (max-width:480px){.mdl .mdl-pdu div{font-size:10.5px;padding:4px 1px}.mdl .mdl-pdu div small{font-size:10px}}
+@media (max-width:480px){.mdl .mdl-pdu div{font-size:10.5px;padding:4px 1px}.mdl .mdl-pdu div small{font-size:10px}.mdl .mdl-pdu{gap:2px}.mdl .mdl-pdu .data{flex-grow:1.1}.mdl .mdl-tag.two{flex-direction:column;gap:0;white-space:normal;max-width:136px;text-align:center;line-height:1.4}.mdl .mdl-tag.two.dev{max-width:124px;padding:3px 6px}}
 /* جملة الطلب: قوائم اختيارٍ بلغة الجهاز */
 .mdl .mdl-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mdl .mdl-pick{display:grid;gap:4px;font-size:13px;font-weight:800;color:#334155}
@@ -2349,7 +2349,7 @@ MODELS.cia = {
       var ask = m.ph === 'ask';
       [['C', 0, 142, top('C') + 34, .5, 1], ['I', 108, -46, 40, 0, .5], ['A', -108, -46, 40, 1, .5]].forEach(function (g) {
         var k = g[0], dn = m.down === k;
-        S.tag(k, { at: [g[1], g[2], g[3]], ax: g[4], ay: g[5], px: k === 'C' && !M.ar && S.W < 400 ? -28 : 0, on: function () { guess(k); }, off: !ask,
+        S.tag(k, { at: [g[1], g[2], g[3]], ax: g[4], ay: g[5], px: k === 'C' && !M.ar && S.W < 400 ? -46 : 0, on: function () { guess(k); }, off: !ask,
           cls: dn ? 'bad' : v.ring === k && m.ph === 'done' ? 'ok' : ask ? 'ask' : '', html: '<i style="color:' + P[k].c + '"></i>' + M.X(P[k].n) });
       });
     }
@@ -2777,7 +2777,7 @@ MODELS.keys = {
       if (v.res <= .02) S.tag('kB', { at: [-140 * a, -50, 0], cls: 'sm', ay: 0, html: M.X(T('بوب', 'Bob')) + key(K.k, 1) + key(K.b, 1) + key(K.b, 0) });
       if (v.res <= .02) S.tag('kE', { at: [-34 * a, 72, 78], ay: 1, cls: 'sm', html: M.X(T('إيف', 'Eve')) + key(K.al, 0) + key(K.b, 0) });
       if (v.res > .02) {
-        S.tag('rB', { at: [-140 * a, -50, 0], ay: 0, cls: (r[0] ? 'ok' : 'bad') + ' sm', a: v.res, html: M.X(T('بوب', 'Bob')) + ' <span>' + (r[0] ? '✓ ' : '✕ ') + M.X(r[1]) + '</span>' });
+        S.tag('rB', { at: [-140 * a, -50, 0], ay: 0, cls: (r[0] ? 'ok' : 'bad') + ' sm two', a: v.res, html: M.X(T('بوب', 'Bob')) + ' <span>' + (r[0] ? '✓ ' : '✕ ') + M.X(r[1]) + '</span>' });
         S.tag('rE', { at: [-34 * a, 72, 78], ay: 1, cls: (r[2] ? 'ok' : 'bad') + ' sm', a: v.res, html: M.X(T('إيف', 'Eve')) + ' <span>' + (r[2] ? '✓ ' : '✕ ') + M.X(r[3]) + '</span>' });
       }
     }
@@ -2793,7 +2793,7 @@ MODELS.keys = {
       var size = n < 14 ? 11 : n < 26 ? 7.5 : 5.4, L = pts.map(function (p, i) { return [p[0], p[1], function () { S.at(p[0], p[1], 0, function () { S.blob(0, 0, .3, size * 1.6, size * 1.4, .22); S.cyl(size, 0, size * .8, { c: '#274B7D' }); S.ball([0, 0, size * 1.75], size * .82, { c: '#4E7FC0' }); if (v.sym < .6 && n < 14) S.icon([size + 5, -6, 5], .62, glyph(K.b), 1 - v.sym); }); }]; });
       if (v.sym < .98) L.push([0, 0, function () { S.at(0, 0, 0, function () { S.blob(0, 0, .3, 40, 34, .24 * (1 - v.sym)); S.box(66, 20, 0, 40 * (1 - v.sym), { c: '#0F766E', r: 4, a: 1 - v.sym }); if (v.sym < .3) { S.front(T('المفاتيح العامة', 'Public keys'), 0, -10.4, 25, 10.4, { c: '#fff', fit: 58 }); S.front(T('منشورة', 'published'), 0, -10.4, 12, 8.4, { c: 'rgba(255,255,255,.82)', fit: 56 }); } }); }]);
       S.sorted(L);
-      S.tag('cnt', { at: [0, 0, 0], dx: 118 * a, dy: -146, cls: 'count', html: '<span>' + (m.mode === 'sym' ? H('مفاتيح سرّية مشتركة', 'shared secret keys') : H('أزواج مفاتيح', 'key pairs')) + '</span><bdi class="mdl-big" dir="ltr">' + M.num(count()) + '</bdi>' });
+      S.tag('cnt', { at: [0, 0, 0], dx: 118 * a, dy: -146, py: S.W < 400 && !M.ar ? 32 : 0, cls: 'count', html: '<span>' + (m.mode === 'sym' ? H('مفاتيح سرّية مشتركة', 'shared secret keys') : H('أزواج مفاتيح', 'key pairs')) + '</span><bdi class="mdl-big" dir="ltr">' + M.num(count()) + '</bdi>' });
     }
     function glyph(c) { return function (g) { g.strokeStyle = c; g.lineWidth = 2.8; g.beginPath(); g.arc(-5, 0, 4.4, 0, 7); g.moveTo(-.6, 0); g.lineTo(9, 0); g.moveTo(5.4, 0); g.lineTo(5.4, 4); g.stroke(); }; }
     function count() { return m.mode === 'sym' ? m.n * (m.n - 1) / 2 : m.n; }
@@ -2868,7 +2868,7 @@ MODELS.layers = {
     var UP = { 6: H('تعيد الطبقة الفيزيائية الإشارات بتاتٍ فإطاراً.', 'The physical layer turns the signals back into bits, then a frame.'), 5: H('تفحص طبقة الوصلة عنوان MAC والتذييل، ثمّ تنزع ما أضافته نظيرتها.', 'The link layer checks the MAC address and the trailer, then removes what its counterpart added.'), 4: H('تفحص طبقة الشبكة عنوان IP، ثمّ تنزع ترويستها.', 'The network layer checks the IP address, then removes its header.'),
       3: H('تعرف طبقة النقل التطبيق المقصود من المنفذ، ثمّ تنزع ترويستها.', 'The transport layer learns from the port which application is meant, then removes its header.'), 2: H('يستمرّ الحوار بين التطبيقين.', 'The dialogue between the two applications goes on.'), 1: H('تعود البيانات إلى صيغةٍ يقرؤها التطبيق.', 'The data returns to a form the application reads.'), 0: H('يتسلّم خادم الويب الطلب كما كتبه المتصفح: لم تتغيّر **الحمولة** في الطريق.', 'The web server receives the request exactly as the browser wrote it: the **payload** did not change on the way.') };
     var DEV = { sw: [2, T('المبدّل', 'Switch'), H('يصعد المبدّل إلى الطبقة 2: يقرأ عنوان MAC ليعرف من أيّ منفذٍ يُخرج الإطار.', 'The switch goes up to layer 2: it reads the MAC address to know which port the frame leaves by.')], rt: [3, T('الموجّه', 'Router'), H('يصعد الموجّه إلى الطبقة 3: يقرأ عنوان IP ليختار للحزمة طريقها.', 'The router goes up to layer 3: it reads the IP address to choose the packet\'s route.')],
-      pf: [4, T('جدار ترشيح الحزم', 'Packet-filtering firewall'), H('يصعد إلى الطبقة 4: يقرأ ترويستَي الشبكة والنقل، ولا يرى ما في الداخل. فهجومٌ يدخل من منفذٍ مسموحٍ به يمرّ.', 'It goes up to layer 4: it reads the network and transport headers but not what is inside. An attack that comes through an allowed port gets by.')], dpi: [7, T('الفحص العميق للحزم', 'Deep packet inspection'), H('يصعد إلى الطبقة 7: يقرأ الحمولة نفسها. فإن كانت مشفّرةً لم يرَ إلا نصّاً مشفَّراً.', 'It goes up to layer 7: it reads the payload itself. If the payload is encrypted, all it sees is ciphertext.')] };
+      pf: [4, T('جدار الحماية القائم على تصفية الحزم', 'Packet-filtering firewall'), H('يصعد إلى الطبقة 4: يقرأ ترويستَي الشبكة والنقل، ولا يرى ما في الداخل. فهجومٌ يدخل من منفذٍ مسموحٍ به يمرّ.', 'It goes up to layer 4: it reads the network and transport headers but not what is inside. An attack that comes through an allowed port gets by.')], dpi: [7, T('الفحص العميق للحزم', 'Deep packet inspection'), H('يصعد إلى الطبقة 7: يقرأ الحمولة نفسها. فإن كانت مشفّرةً لم يرَ إلا نصّاً مشفَّراً.', 'It goes up to layer 7: it reads the payload itself. If the payload is encrypted, all it sees is ciphertext.')] };
 
     var m = M.mem; if (!m.tab) { m.tab = 'trip'; m.net = 'osi'; m.p = 0; m.dev = 'sw'; }
     var v = { g: m.net === 'tcp' ? 1 : 0, px: 0, pz: 0, h4: 0, h3: 0, h2: 0, bits: 0, bx: 0, act: [], dv: [], look: 0, fall: 1 }, play = null, focus = null;
@@ -2928,7 +2928,7 @@ MODELS.layers = {
       S.blob(0, 0, .4, 40, 36, .24); stack(S, 0, z, { mid: 1, w: 56, al: v.dv });
       var top = 7 - DEV[m.dev][0], zt = z[top] + TH;
       S.beam([[(SX - 52) * a, -D / 2 - 3, 8], [34 * a, -D / 2 - 3, 8]], { c: '#5B21B6', w: 2, thin: true, head: true, a: v.look }); S.beam([[-34 * a, -D / 2 - 3, 8], [-(SX - 52) * a, -D / 2 - 3, 8]], { c: '#5B21B6', w: 2, thin: true, head: true, a: v.look });
-      S.tag('dev', { at: [0, 0, zt + 12 + (1 - v.look) * 14], ay: 1, cls: 'navy sm', a: v.look, html: M.X(DEV[m.dev][1]) });
+      S.tag('dev', { at: [0, 0, zt + 12 + (1 - v.look) * 14], ay: 1, cls: 'navy sm' + (m.dev === 'pf' ? ' two dev' : ''), a: v.look, html: M.X(DEV[m.dev][1]) });
     }
     function unit() { var s = seq(), i = s[m.p], snd = side() > 0; if (m.net === 'tcp') return snd ? [0, 0, 0, 1, 2, 3][i] : [0, 0, 0, 0, 1, 2][i]; return snd ? [0, 0, 0, 1, 2, 3, 4][i] : [0, 0, 0, 0, 1, 2, 3][i]; }
 
