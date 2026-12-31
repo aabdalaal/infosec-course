@@ -240,8 +240,8 @@ D['notes'] = notes(
     (T('المصطلح', 'Terminology'), [
         T('من المسرد: الانعكاس والتضخيم، وحجب الخدمة الموزّع، وانتحال IP، وترشيح الدخول، والتوافر. و«هجوم الانعكاس» في المسرد مفهومٌ آخر من الفصل 7: عكس تحدّي الضحية إليها في المصادقة.',
           'In the glossary: الانعكاس والتضخيم (reflection and amplification), حجب الخدمة الموزّع (distributed denial of service), انتحال IP (IP spoofing), ترشيح الدخول (ingress filtering) and التوافر (availability). The glossary\'s هجوم الانعكاس (reflection attack) is a different idea, from Chapter 7: turning the victim\'s own challenge back on it during authentication.'),
-        T('محلّل DNS المفتوح وتنقية الحركة ليسا في المسرد؛ والصيغتان من نصّ الكتاب.',
-          'Open DNS resolver (محلّل DNS المفتوح) and traffic scrubbing (تنقية الحركة) are not in the glossary; the Arabic wording comes from the book text.'),
+        T('ومن المسرد أيضاً: محلّل DNS المفتوح (Open DNS Resolver)، وتنقية الحركة (Traffic Scrubbing).',
+          'Also in the glossary: محلّل DNS المفتوح (open DNS resolver) and تنقية الحركة (traffic scrubbing).'),
     ]),
 )
 
